@@ -2,8 +2,8 @@
 <html lang="hi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAHUL | Vocal Artist & Karaoke Performer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RAHUL | Rising Star Vocal Studio & Reel Maker</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Orbitron, Rajdhani, Inter & Noto Sans Devanagari -->
@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google AdSense Main Script (यहाँ अपनी ca-pub-XXXXXXXXXXXXXXXX ID डालें) -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 
     <script>
         tailwind.config = {
@@ -37,7 +40,7 @@
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
+                            '50%': { transform: 'translateY(-8px)' },
                         }
                     }
                 }
@@ -50,10 +53,11 @@
             background-color: #050811;
             color: #f8fafc;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .glass-card {
-            background: rgba(11, 17, 32, 0.72);
+            background: rgba(11, 17, 32, 0.78);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(56, 189, 248, 0.16);
@@ -61,14 +65,14 @@
         }
 
         .glass-card:hover {
-            border-color: rgba(0, 243, 255, 0.45);
-            box-shadow: 0 12px 40px -10px rgba(0, 243, 255, 0.2);
+            border-color: rgba(0, 243, 255, 0.42);
         }
 
         .glass-nav {
-            background: rgba(5, 8, 17, 0.85);
+            background: rgba(5, 8, 17, 0.9);
             backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
         }
 
         .neon-text-cyan {
@@ -77,31 +81,33 @@
 
         .neon-glow-btn {
             box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
         .neon-glow-btn:hover {
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.65);
-            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(0, 243, 255, 0.65);
+            transform: translateY(-1px);
         }
 
+        /* Touch-friendly Range Sliders */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
             background: transparent;
             cursor: pointer;
+            height: 24px;
         }
         input[type="range"]::-webkit-slider-runnable-track {
             height: 6px;
             border-radius: 999px;
-            background: rgba(148, 163, 184, 0.25);
+            background: rgba(148, 163, 184, 0.28);
         }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            margin-top: -4px;
+            margin-top: -5px;
             background-color: #00f3ff;
-            height: 14px;
-            width: 14px;
+            height: 16px;
+            width: 16px;
             border-radius: 50%;
             box-shadow: 0 0 10px #00f3ff;
         }
@@ -121,131 +127,164 @@
             100% { height: 18px; }
         }
 
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #050811; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyanNeon selection:text-obsidian pb-28">
+<body class="font-sans antialiased selection:bg-cyanNeon selection:text-obsidian pb-32 sm:pb-28">
 
     <!-- Background Ambient Glow Orbs -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyanSky/15 rounded-full blur-[120px] animate-pulse-slow"></div>
-        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-magentaWave/15 rounded-full blur-[130px] animate-pulse-slow"></div>
-        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-purplePulse/10 rounded-full blur-[120px]"></div>
+        <div class="absolute -top-32 -left-32 w-72 sm:w-96 h-72 sm:h-96 bg-cyanSky/15 rounded-full blur-[110px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-72 sm:w-96 h-72 sm:h-96 bg-magentaWave/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/3 w-72 sm:w-96 h-72 sm:h-96 bg-purplePulse/10 rounded-full blur-[110px]"></div>
     </div>
 
     <!-- Navigation Bar -->
     <header class="sticky top-0 z-40 glass-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-cyanSky to-magentaWave p-[2px] shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-cyanSky to-magentaWave p-[2px] shadow-lg shadow-cyanNeon/20 flex-shrink-0">
                     <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
-                        <i class="fa-solid fa-microphone-lines text-cyanNeon text-lg"></i>
+                        <i class="fa-solid fa-microphone-lines text-cyanNeon text-base sm:text-lg"></i>
                     </div>
                 </div>
-                <div>
-                    <span class="font-orbitron font-bold text-xl sm:text-2xl tracking-wider text-white group-hover:text-cyanNeon transition">RISING STAR</span>
-                    <span class="hidden sm:inline-block text-xs font-rajdhani uppercase tracking-widest text-cyanSky ml-2 px-2 py-0.5 rounded-full bg-cyanSky/10 border border-cyanSky/20">Vocal Studio</span>
+                <div class="truncate">
+                    <span class="font-orbitron font-bold text-base sm:text-2xl tracking-wider text-white group-hover:text-cyanNeon transition">RISING STAR</span>
+                    <span class="hidden lg:inline-block text-xs font-rajdhani uppercase tracking-widest text-cyanSky ml-2 px-2 py-0.5 rounded-full bg-cyanSky/10 border border-cyanSky/20">Vocal Studio</span>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 font-rajdhani text-lg font-semibold tracking-wide">
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-rajdhani text-base lg:text-lg font-semibold tracking-wide">
                 <a href="#audio-section" class="text-slate-300 hover:text-cyanNeon transition">Audio Songs</a>
+                <a href="#studio-section" class="text-cyanNeon hover:text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-xs"></i> Practice & Reel Studio
+                </a>
                 <a href="#video-section" class="text-slate-300 hover:text-cyanNeon transition">Video Songs</a>
-                <a href="#about-section" class="text-slate-300 hover:text-cyanNeon transition">About Me</a>
                 <a href="#contact-section" class="text-slate-300 hover:text-cyanNeon transition">Contact</a>
             </nav>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button id="admin-login-btn" onclick="openLoginModal()" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark/90 hover:bg-slate-800 text-slate-300 hover:text-cyanNeon border border-slate-700/80 transition flex items-center gap-2">
+            <!-- Right Actions (Admin + Mobile Menu Toggle) -->
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+                <a href="#studio-section" class="md:hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-magentaWave/20 text-magentaWave border border-magentaWave/40 flex items-center gap-1">
+                    <i class="fa-solid fa-film"></i>
+                    <span>Reel Studio</span>
+                </a>
+
+                <button id="admin-login-btn" onclick="openLoginModal()" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark/90 hover:bg-slate-800 text-slate-300 hover:text-cyanNeon border border-slate-700/80 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-lock text-cyanSky"></i>
-                    <span>Admin Login</span>
+                    <span class="hidden sm:inline">Admin Login</span>
                 </button>
 
-                <div id="admin-controls" class="hidden flex items-center gap-2">
-                    <button onclick="openManageModal()" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-2">
+                <div id="admin-controls" class="hidden flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="openManageModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-plus"></i>
-                        <span>+ Add / Manage Songs</span>
+                        <span class="hidden sm:inline">Manage</span>
                     </button>
-                    <button onclick="adminLogout()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition flex items-center gap-1.5" title="Admin Logout">
+                    <button onclick="adminLogout()" class="px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition" title="Logout">
                         <i class="fa-solid fa-right-from-bracket"></i>
-                        <span class="hidden sm:inline">Logout</span>
                     </button>
                 </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-xl bg-slateDark border border-slate-700 text-slate-200 flex items-center justify-center" aria-label="Menu">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
+                </button>
             </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-800 bg-obsidian/95 px-4 py-4 space-y-2 font-rajdhani text-base font-semibold">
+            <a href="#audio-section" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-cyanNeon">
+                <i class="fa-solid fa-music w-6 text-cyanSky"></i> Audio Songs (ऑडियो गीत)
+            </a>
+            <a href="#studio-section" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/25">
+                <i class="fa-solid fa-microphone-lines w-6"></i> Vocal Practice & Reel Maker Studio
+            </a>
+            <a href="#video-section" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80 hover:text-magentaWave">
+                <i class="fa-solid fa-video w-6 text-magentaWave"></i> Video Songs (वीडियो सांग्स)
+            </a>
+            <a href="#about-section" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80">
+                <i class="fa-solid fa-user w-6 text-purplePulse"></i> About Me
+            </a>
+            <a href="#contact-section" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-slate-800/80">
+                <i class="fa-brands fa-whatsapp w-6 text-emerald-400"></i> Contact & Song Request
+            </a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="relative z-10 pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+    <section class="relative z-10 pt-6 pb-10 sm:pt-14 sm:pb-16 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 sm:p-10 lg:p-12 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyanNeon to-magentaWave"></div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs sm:text-sm font-rajdhani font-semibold tracking-wider uppercase">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-[11px] sm:text-sm font-rajdhani font-semibold tracking-wider uppercase">
                         <span class="w-2 h-2 rounded-full bg-cyanNeon animate-ping"></span>
-                        Soulful Melodies & Karaoke Covers
+                        Soulful Melodies, Practice & Reel Studio
                     </div>
 
-                    <h1 class="font-orbitron text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                    <h1 class="font-orbitron text-2xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
                         RISING STAR <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanNeon via-cyanSky to-magentaWave neon-text-cyan text-2xl sm:text-4xl lg:text-5xl">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanNeon via-cyanSky to-magentaWave neon-text-cyan text-xl sm:text-4xl lg:text-5xl">
                             Vocal Studio
                         </span>
                     </h1>
 
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        नमस्ते! मैं <strong class="text-white">राहुल (RAHUL)</strong> हूँ। संगीत मेरी आत्मा है और Karaoke ट्रैक के साथ दिल को छू लेने वाले सदाबहार और रोमांटिक गीतों को अपनी आवाज़ देना मेरा जुनून है। यहाँ आप मेरे गाए हुए चुनिंदा <span class="text-cyanSky font-medium">Audio</span> और <span class="text-magentaWave font-medium">Video</span> गीतों का आनंद ले सकते हैं।
+                    <p class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        नमस्ते! मैं <strong class="text-white">राहुल (RAHUL)</strong> हूँ। यहाँ आप मेरे गाए हुए चुनिंदा <span class="text-cyanSky font-medium">Audio</span> और <span class="text-magentaWave font-medium">Video</span> गीतों का आनंद ले सकते हैं, और हमारे इन-बिल्ट <strong class="text-cyanNeon">Vocal Practice & Reel Maker Studio</strong> में खुद रियाज़ व 9:16 रील्स भी बना सकते हैं।
                     </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#audio-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-sm tracking-wider neon-glow-btn flex items-center justify-center gap-3">
-                            <i class="fa-solid fa-headphones text-lg"></i>
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#audio-section" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-xs sm:text-sm tracking-wider neon-glow-btn flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-headphones text-base"></i>
                             <span>Listen Audio Tracks</span>
                         </a>
-                        <a href="#video-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slateDark/80 hover:bg-magentaWave/20 text-white border border-magentaWave/40 font-orbitron font-semibold text-sm tracking-wider transition flex items-center justify-center gap-3">
-                            <i class="fa-solid fa-circle-play text-magentaWave text-lg"></i>
-                            <span>Watch Video Songs</span>
+                        <a href="#studio-section" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-magentaWave/20 to-purplePulse/20 hover:from-magentaWave/30 hover:to-purplePulse/30 text-white border border-magentaWave/50 font-orbitron font-bold text-xs sm:text-sm tracking-wider transition flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-clapperboard text-magentaWave text-base"></i>
+                            <span>Open Practice & Reel Maker</span>
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
                         <div>
-                            <div id="stat-audio-count" class="font-orbitron text-2xl sm:text-3xl font-bold text-cyanNeon">00</div>
-                            <div class="text-xs sm:text-sm text-slate-400 font-rajdhani">Audio Covers</div>
+                            <div id="stat-audio-count" class="font-orbitron text-xl sm:text-3xl font-bold text-cyanNeon">00</div>
+                            <div class="text-[11px] sm:text-sm text-slate-400 font-rajdhani">Audio Covers</div>
                         </div>
                         <div>
-                            <div id="stat-video-count" class="font-orbitron text-2xl sm:text-3xl font-bold text-magentaWave">00</div>
-                            <div class="text-xs sm:text-sm text-slate-400 font-rajdhani">Video Songs</div>
+                            <div id="stat-video-count" class="font-orbitron text-xl sm:text-3xl font-bold text-magentaWave">00</div>
+                            <div class="text-[11px] sm:text-sm text-slate-400 font-rajdhani">Video Songs</div>
                         </div>
                         <div>
-                            <div class="font-orbitron text-2xl sm:text-3xl font-bold text-purplePulse">100%</div>
-                            <div class="text-xs sm:text-sm text-slate-400 font-rajdhani">Live Passion</div>
+                            <div class="font-orbitron text-xl sm:text-3xl font-bold text-purplePulse">9:16</div>
+                            <div class="text-[11px] sm:text-sm text-slate-400 font-rajdhani">Reel Studio</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Dynamic Audio Visualizer & Singer Emblem -->
+                <!-- Right Dynamic Real-Time Audio Visualizer -->
                 <div class="lg:col-span-5 flex flex-col items-center justify-center">
-                    <div class="relative w-full max-w-sm aspect-square rounded-3xl bg-gradient-to-b from-slateDark to-obsidian border border-cyanSky/25 p-6 flex flex-col items-center justify-between shadow-2xl">
-                        <div class="w-full flex items-center justify-between text-xs font-rajdhani text-slate-400">
+                    <div class="relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-slateDark to-obsidian border border-cyanSky/25 p-5 sm:p-6 flex flex-col items-center justify-between gap-4 shadow-2xl">
+                        <div class="w-full flex items-center justify-between text-[11px] font-rajdhani text-slate-400">
                             <span class="flex items-center gap-1.5 text-cyanNeon">
-                                <i class="fa-solid fa-wave-square"></i> VOCAL STUDIO
+                                <i class="fa-solid fa-wave-square"></i> LIVE SPECTRUM
                             </span>
                             <span id="hero-player-status">READY TO PLAY</span>
                         </div>
 
-                        <div class="relative my-4">
-                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-cyanNeon/20 via-purplePulse/20 to-magentaWave/20 border border-cyanNeon/40 flex items-center justify-center animate-float shadow-[0_0_45px_rgba(0,243,255,0.25)]">
-                                <i class="fa-solid fa-microphone-lines text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-white via-cyanNeon to-magentaWave"></i>
+                        <div class="relative my-1">
+                            <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-cyanNeon/20 via-purplePulse/20 to-magentaWave/20 border border-cyanNeon/40 flex items-center justify-center animate-float shadow-[0_0_40px_rgba(0,243,255,0.22)]">
+                                <i class="fa-solid fa-microphone-lines text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-white via-cyanNeon to-magentaWave"></i>
                             </div>
                         </div>
 
                         <div class="w-full">
-                            <canvas id="heroVisualizer" class="w-full h-20 rounded-xl bg-obsidian/70 border border-slate-800/80"></canvas>
+                            <canvas id="heroVisualizer" class="w-full h-16 sm:h-20 rounded-xl bg-obsidian/70 border border-slate-800/80"></canvas>
                             <p id="hero-now-playing" class="text-center text-xs sm:text-sm font-rajdhani text-cyanSky mt-2 truncate">
                                 नीचे दिए किसी भी गाने पर Click करके सुनें
                             </p>
@@ -257,89 +296,352 @@
     </section>
 
     <!-- AUDIO TRACKS SECTION -->
-    <section id="audio-section" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <section id="audio-section" class="relative z-10 py-8 sm:py-10 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-                <div class="text-cyanNeon font-rajdhani font-bold tracking-widest uppercase text-sm mb-1">
+                <div class="text-cyanNeon font-rajdhani font-bold tracking-widest uppercase text-xs sm:text-sm mb-1">
                     <i class="fa-solid fa-music mr-1"></i> Studio & Karaoke Recordings
                 </div>
-                <h2 class="font-orbitron text-2xl sm:text-4xl font-bold text-white">
-                    Audio Songs <span class="text-slate-400 font-rajdhani text-xl sm:text-2xl font-normal">(ऑडियो गीत)</span>
+                <h2 class="font-orbitron text-xl sm:text-4xl font-bold text-white">
+                    Audio Songs <span class="text-slate-400 font-rajdhani text-lg sm:text-2xl font-normal">(ऑडियो गीत)</span>
                 </h2>
             </div>
 
-            <div id="audio-filters" class="flex flex-wrap gap-2">
-                <button data-filter="All" onclick="setAudioFilter('All')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon text-obsidian transition">All</button>
-                <button data-filter="Romantic" onclick="setAudioFilter('Romantic')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">Romantic</button>
-                <button data-filter="90s Classics" onclick="setAudioFilter('90s Classics')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">90s Classics</button>
-                <button data-filter="Unplugged" onclick="setAudioFilter('Unplugged')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">Unplugged</button>
+            <div id="audio-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                <button data-filter="All" onclick="setAudioFilter('All')" class="filter-btn active flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon text-obsidian transition">All</button>
+                <button data-filter="Romantic" onclick="setAudioFilter('Romantic')" class="filter-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">Romantic</button>
+                <button data-filter="90s Classics" onclick="setAudioFilter('90s Classics')" class="filter-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">90s Classics</button>
+                <button data-filter="Unplugged" onclick="setAudioFilter('Unplugged')" class="filter-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">Unplugged</button>
             </div>
         </div>
 
-        <div id="audio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="audio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
 
+    <!-- ========================================================================= -->
+    <!-- VOCAL PRACTICE & REEL MAKER STUDIO SECTION (MOBILE & DESKTOP RESPONSIVE) -->
+    <!-- ========================================================================= -->
+    <section id="studio-section" class="relative z-10 py-10 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-4 sm:p-8 border border-cyanNeon/30 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanNeon via-purplePulse to-magentaWave"></div>
+
+            <!-- Studio Header & Mode Switcher Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800/90">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-magentaWave font-rajdhani font-bold tracking-widest uppercase text-xs sm:text-sm mb-1">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Creator & Singer Toolkit
+                    </div>
+                    <h2 class="font-orbitron text-xl sm:text-3xl font-bold text-white">
+                        Vocal Practice & <span class="text-cyanNeon">Reel Maker</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        कराओके के साथ गाएं, ऑटो-स्क्रॉल लिरिक्स देखें और सीधे 9:16 YouTube Shorts / Reels वीडियो एक्सपोर्ट करें
+                    </p>
+                </div>
+
+                <!-- Studio Tabs -->
+                <div class="grid grid-cols-2 sm:flex bg-obsidian/90 p-1.5 rounded-2xl border border-slate-800 gap-1.5">
+                    <button id="tab-btn-reel" onclick="switchStudioTab('reel')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Karaoke & Reel</span>
+                    </button>
+                    <button id="tab-btn-riyaz" onclick="switchStudioTab('riyaz')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-om"></i>
+                        <span>रियाज़ & Warm-Up</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: KARAOKE MIXER, TELEPROMPTER & 9:16 REEL MAKER -->
+            <div id="studio-tab-reel" class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: Audio Mixer & Lyrics Teleprompter (7 cols on desktop) -->
+                <div class="lg:col-span-7 space-y-5">
+                    
+                    <!-- Step 1: Karaoke Track & Live Mic Controls -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-rajdhani font-bold text-base sm:text-lg text-cyanSky flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-cyanSky/20 text-cyanSky text-xs flex items-center justify-center font-orbitron">1</span>
+                                Karaoke Track & Live Mic Mixer
+                            </h3>
+                            <span id="studio-mic-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-400">MIC: OFF</span>
+                        </div>
+
+                        <!-- Upload Karaoke & Mic Toggle Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer px-4 py-3 rounded-xl bg-slateDark hover:bg-slate-800 border border-dashed border-cyanSky/50 text-xs sm:text-sm text-slate-200 flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-file-audio text-cyanNeon text-base"></i>
+                                <span id="karaoke-file-label" class="truncate">Upload Karaoke (MP3/WAV)</span>
+                                <input type="file" id="studio-karaoke-input" accept="audio/*" class="hidden" onchange="handleKaraokeUpload(event)">
+                            </label>
+
+                            <button id="toggle-mic-btn" onclick="toggleStudioMic()" class="px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-microphone"></i>
+                                <span id="toggle-mic-text">Enable Live Mic</span>
+                            </button>
+                        </div>
+
+                        <!-- Transport Controls (Play/Pause Karaoke) -->
+                        <div class="flex items-center gap-3 pt-1">
+                            <button id="studio-play-btn" onclick="toggleStudioKaraoke()" class="w-11 h-11 rounded-xl bg-cyanNeon text-obsidian font-bold flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyanNeon/20">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-0.5">
+                                    <span id="studio-time-cur">0:00</span>
+                                    <span id="studio-track-status" class="text-cyanSky truncate max-w-[160px] sm:max-w-xs">कोई कराओके अपलोड करें</span>
+                                    <span id="studio-time-dur">0:00</span>
+                                </div>
+                                <input type="range" id="studio-seek" min="0" max="100" value="0" class="w-full" oninput="seekStudioKaraoke(this.value)">
+                            </div>
+                        </div>
+
+                        <!-- Sliders: Karaoke Vol, Mic Gain, Studio Echo -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80">
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-300">
+                                    <span>Karaoke Vol</span>
+                                    <span id="val-karaoke-vol" class="text-cyanSky font-mono">85%</span>
+                                </div>
+                                <input type="range" min="0" max="1" step="0.05" value="0.85" class="w-full" oninput="updateStudioVolumes('karaoke', this.value)">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-300">
+                                    <span>Mic Gain</span>
+                                    <span id="val-mic-gain" class="text-emerald-400 font-mono">120%</span>
+                                </div>
+                                <input type="range" min="0" max="2.5" step="0.1" value="1.2" class="w-full" oninput="updateStudioVolumes('mic', this.value)">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] text-slate-300">
+                                    <span>Studio Echo</span>
+                                    <span id="val-echo-mix" class="text-magentaWave font-mono">25%</span>
+                                </div>
+                                <input type="range" min="0" max="0.8" step="0.05" value="0.25" class="w-full" oninput="updateStudioVolumes('echo', this.value)">
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-amber-300/80 flex items-center gap-1.5">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>बेहतर रिकॉर्डिंग और Echo से बचने के लिए Headphone / Earphone लगाकर गाएं।</span>
+                        </p>
+                    </div>
+
+                    <!-- Step 2: Auto-Scroll Lyrics Teleprompter -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-rajdhani font-bold text-base sm:text-lg text-cyanSky flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-cyanSky/20 text-cyanSky text-xs flex items-center justify-center font-orbitron">2</span>
+                                Lyrics Teleprompter
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                <button id="teleprompter-scroll-btn" onclick="toggleLyricsAutoScroll()" class="px-3 py-1.5 rounded-lg bg-cyanNeon/15 border border-cyanNeon/40 text-cyanNeon text-xs font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-angles-down"></i>
+                                    <span id="teleprompter-btn-text">Auto-Scroll: OFF</span>
+                                </button>
+                                <select id="scroll-speed-select" class="px-2.5 py-1.5 rounded-lg bg-slateDark border border-slate-700 text-xs text-white focus:outline-none">
+                                    <option value="1">1x Slow</option>
+                                    <option value="2" selected>2x Normal</option>
+                                    <option value="3">3x Fast</option>
+                                    <option value="4">4x Faster</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <textarea id="lyrics-teleprompter-box" rows="6" class="w-full p-3.5 rounded-xl bg-slateDark/90 border border-slate-700/80 text-slate-100 text-sm sm:text-base leading-relaxed focus:border-cyanNeon focus:outline-none resize-y" placeholder="यहाँ अपने गाने के बोल (Lyrics) पेस्ट करें...">पल पल दिल के पास तुम रहती हो
+जीवन मीठी प्यास यह कहती हो
+पल पल दिल के पास तुम रहती हो...
+
+हर शाम आँखों पर तेरा आँचल लहराए
+हर रात यादों की बारात ले आए
+मैं साँस लेता हूँ तेरी खुशबू आती है
+एक महका महका सा पैग़ाम लाती है
+मेरे दिल की धड़कन भी तेरे गीत गाती है...</textarea>
+                    </div>
+                </div>
+
+                <!-- Right Column: 9:16 Reel / Shorts Canvas & Video Exporter (5 cols on desktop) -->
+                <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-obsidian/80 border border-magentaWave/35 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-rajdhani font-bold text-base sm:text-lg text-magentaWave flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-magentaWave/20 text-magentaWave text-xs flex items-center justify-center font-orbitron">3</span>
+                            9:16 Reel / Shorts Maker
+                        </h3>
+                        <span id="rec-timer-badge" class="hidden px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 text-xs font-mono animate-pulse">
+                            ● REC 00:00
+                        </span>
+                    </div>
+
+                    <!-- Reel Title & Cover Photo Input -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="reel-song-title" value="Pal Pal Dil Ke Paas - Cover" oninput="drawReelFrame()" placeholder="Reel Song Title" class="px-3 py-2 rounded-xl bg-slateDark border border-slate-700 text-xs text-white focus:border-magentaWave focus:outline-none">
+                        <label class="cursor-pointer px-3 py-2 rounded-xl bg-slateDark hover:bg-slate-800 border border-slate-700 text-xs text-cyanSky flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-image"></i>
+                            <span class="truncate">Change Cover Photo</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleReelCoverUpload(event)">
+                        </label>
+                    </div>
+
+                    <!-- 9:16 Canvas Preview Container -->
+                    <div class="flex justify-center">
+                        <div class="relative w-full max-w-[240px] sm:max-w-[260px] aspect-[9/16] rounded-2xl overflow-hidden border-2 border-slate-700 shadow-[0_0_30px_rgba(217,70,239,0.2)] bg-black">
+                            <canvas id="reelCanvas" width="540" height="960" class="w-full h-full object-contain"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Record & Export Video Controls -->
+                    <div class="space-y-2.5 pt-1">
+                        <button id="reel-record-btn" onclick="toggleReelRecording()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-magentaWave to-purplePulse text-white font-orbitron font-bold text-xs sm:text-sm tracking-wider shadow-lg shadow-magentaWave/30 hover:opacity-95 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span id="reel-record-text">Start Recording Reel</span>
+                        </button>
+
+                        <a id="reel-download-link" class="hidden w-full py-3 rounded-xl bg-emerald-500 text-obsidian font-orbitron font-bold text-xs sm:text-sm text-center shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Reel Video (.webm)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: VOCAL RIYAZ (TANPURA DRONE & WARM-UP TIMER) -->
+            <div id="studio-tab-riyaz" class="hidden pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tanpura / Scale Drone -->
+                <div class="p-5 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-orbitron text-lg font-bold text-cyanNeon">
+                            <i class="fa-solid fa-music mr-1.5"></i> Tanpura Scale Drone
+                        </h3>
+                        <span id="tanpura-status" class="text-xs font-mono text-slate-400">STOPPED</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        अपने गले की रेंज के अनुसार सा-प-सा (Sa-Pa-Sa) सुर चुनें और खरज या सरगम का रियाज़ करें:
+                    </p>
+
+                    <div id="scale-buttons-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                        <!-- Generated via JS -->
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2">
+                        <button id="tanpura-toggle-btn" onclick="toggleTanpuraDrone()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-play mr-1.5"></i> Start Tanpura
+                        </button>
+                        <div class="w-28">
+                            <span class="block text-[10px] text-slate-400">Drone Vol</span>
+                            <input type="range" min="0.05" max="0.6" step="0.05" value="0.25" class="w-full" oninput="setTanpuraVolume(this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Minute Guided Vocal Warm-Up Timer -->
+                <div class="p-5 rounded-2xl bg-obsidian/75 border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="font-orbitron text-lg font-bold text-magentaWave">
+                            <i class="fa-solid fa-stopwatch mr-1.5"></i> 5-Min Vocal Warm-Up
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            रिकॉर्डिंग से पहले 5 मिनट हमिंग (Humming), आ-कार और ब्रीदिंग एक्सरसाइज़ करें।
+                        </p>
+                    </div>
+
+                    <div class="text-center py-4 rounded-2xl bg-slateDark/70 border border-slate-800">
+                        <div id="warmup-timer-display" class="font-orbitron text-4xl sm:text-5xl font-black text-white tracking-widest">05:00</div>
+                        <div id="warmup-step-guide" class="text-xs sm:text-sm font-rajdhani text-cyanSky mt-2">
+                            Step 1: गहरी साँस लें और धीमी गति से 'ॐ' या 'हम्म्म' का उच्चारण करें
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="warmup-start-btn" onclick="toggleWarmupTimer()" class="py-3 rounded-xl bg-magentaWave text-white font-orbitron font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-play mr-1.5"></i> Start Timer
+                        </button>
+                        <button onclick="resetWarmupTimer()" class="py-3 rounded-xl bg-slateDark border border-slate-700 text-slate-300 font-orbitron font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MONETIZATION BANNER SLOT 1 (MID-PAGE RESPONSIVE AD) -->
+    <div class="relative z-10 py-3 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-2xl p-3 sm:p-4 border border-slate-800/90 text-center">
+            <div class="text-[10px] font-rajdhani uppercase tracking-widest text-slate-500 mb-1.5">Advertisement / Sponsor</div>
+            <!-- Google AdSense Slot 1: अप्रूवल के बाद नीचे अपना <ins class="adsbygoogle"> कोड पेस्ट करें -->
+            <div id="adsense-slot-1" class="min-h-[85px] rounded-xl bg-obsidian/60 border border-dashed border-slate-800 flex flex-col items-center justify-center px-4 py-3">
+                <p class="text-xs text-slate-400 font-rajdhani">
+                    <i class="fa-solid fa-bullhorn text-cyanSky mr-1.5"></i>
+                    Google AdSense Responsive Banner Slot #1 (Auto)
+                </p>
+                <button onclick="openContactModal()" class="mt-1 text-[11px] text-cyanNeon hover:underline">
+                    यहाँ अपने म्यूज़िक ब्रांड या इवेंट का प्रचार करें →
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- VIDEO SONGS SECTION -->
-    <section id="video-section" class="relative z-10 py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <section id="video-section" class="relative z-10 py-8 sm:py-10 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
             <div>
-                <div class="text-magentaWave font-rajdhani font-bold tracking-widest uppercase text-sm mb-1">
+                <div class="text-magentaWave font-rajdhani font-bold tracking-widest uppercase text-xs sm:text-sm mb-1">
                     <i class="fa-solid fa-video mr-1"></i> Live Performance & Video Covers
                 </div>
-                <h2 class="font-orbitron text-2xl sm:text-4xl font-bold text-white">
-                    Video Songs <span class="text-slate-400 font-rajdhani text-xl sm:text-2xl font-normal">(वीडियो सांग्स)</span>
+                <h2 class="font-orbitron text-xl sm:text-4xl font-bold text-white">
+                    Video Songs <span class="text-slate-400 font-rajdhani text-lg sm:text-2xl font-normal">(वीडियो सांग्स)</span>
                 </h2>
             </div>
-            <p class="text-sm text-slate-400 font-rajdhani">किसी भी वीडियो कार्ड पर क्लिक करके Cinema Mode में देखें</p>
+            <p class="text-xs sm:text-sm text-slate-400 font-rajdhani">किसी भी वीडियो कार्ड पर क्लिक करके Cinema Mode में देखें</p>
         </div>
 
-        <div id="cinema-player-wrapper" class="hidden mb-10 glass-card rounded-3xl p-4 sm:p-6 border border-magentaWave/40">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-3 min-w-0">
-                    <span class="px-3 py-1 rounded-full bg-magentaWave/20 text-magentaWave text-xs font-orbitron font-bold flex-shrink-0">NOW WATCHING</span>
-                    <h3 id="cinema-title" class="font-rajdhani text-lg sm:text-2xl font-bold text-white truncate">Video Title</h3>
+        <div id="cinema-player-wrapper" class="hidden mb-8 glass-card rounded-3xl p-4 sm:p-6 border border-magentaWave/40">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="px-2.5 py-1 rounded-full bg-magentaWave/20 text-magentaWave text-[10px] sm:text-xs font-orbitron font-bold flex-shrink-0">NOW WATCHING</span>
+                    <h3 id="cinema-title" class="font-rajdhani text-base sm:text-2xl font-bold text-white truncate">Video Title</h3>
                 </div>
-                <button onclick="closeCinemaPlayer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition flex-shrink-0" title="Close Video">
+                <button onclick="closeCinemaPlayer()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition flex-shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div id="cinema-embed-container" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800"></div>
-            <p id="cinema-desc" class="mt-3 text-sm text-slate-300"></p>
+            <p id="cinema-desc" class="mt-3 text-xs sm:text-sm text-slate-300"></p>
         </div>
 
-        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
     </section>
 
     <!-- ABOUT & VOCAL JOURNEY SECTION -->
-    <section id="about-section" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-4">
-                <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white">
+    <section id="about-section" class="relative z-10 py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div class="lg:col-span-8 space-y-3">
+                <h2 class="font-orbitron text-xl sm:text-3xl font-bold text-white">
                     About <span class="text-cyanNeon">RISING STAR</span>
                 </h2>
                 <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
                     संगीत मेरे लिए केवल शौक नहीं बल्कि श्रोताओं से जुड़ने का सबसे खूबसूरत माध्यम है। मैं <strong class="text-cyanSky">Karaoke Tracks</strong> पर हिंदी सिनेमा के क्लासिक नग़मे, 90 के दशक के सदाबहार गीत और आज के रोमांटिक गानों को पूरी शिद्दत और सुरों की गहराई के साथ गाने का प्रयास करता हूँ।
                 </p>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    आप मेरे इन गानों को अपने दोस्तों और परिवार के साथ शेयर करें और अपना प्यार व आशीर्वाद बनाए रखें। लाइव इवेंट्स, म्यूजिकल नाइट्स या कोलैबोरेशन के लिए नीचे दिए गए माध्यमों से संपर्क करें।
+                <p class="text-slate-400 text-xs sm:text-base">
+                    आप मेरे इन गानों को अपने दोस्तों और परिवार के साथ शेयर करें और अपना प्यार व आशीर्वाद बनाए रखें।
                 </p>
             </div>
-            <div class="lg:col-span-4 flex flex-col gap-3">
-                <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-cyanNeon/15 text-cyanNeon flex items-center justify-center text-xl">
+            <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-cyanNeon/15 text-cyanNeon flex items-center justify-center text-lg flex-shrink-0">
                         <i class="fa-solid fa-compact-disc"></i>
                     </div>
                     <div>
-                        <div class="font-rajdhani font-bold text-white text-lg">Karaoke Specialist</div>
+                        <div class="font-rajdhani font-bold text-white text-base sm:text-lg">Karaoke Specialist</div>
                         <div class="text-xs text-slate-400">Bollywood Retro & Modern Hits</div>
                     </div>
                 </div>
-                <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-magentaWave/15 text-magentaWave flex items-center justify-center text-xl">
+                <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-magentaWave/15 text-magentaWave flex items-center justify-center text-lg flex-shrink-0">
                         <i class="fa-solid fa-heart"></i>
                     </div>
                     <div>
-                        <div class="font-rajdhani font-bold text-white text-lg">Soulful Vocals</div>
+                        <div class="font-rajdhani font-bold text-white text-base sm:text-lg">Soulful Vocals</div>
                         <div class="text-xs text-slate-400">Heartfelt Melodies for Every Mood</div>
                     </div>
                 </div>
@@ -347,36 +649,50 @@
         </div>
     </section>
 
+    <!-- MONETIZATION BANNER SLOT 2 (FOOTER TOP AD) -->
+    <div class="relative z-10 py-2 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-2xl p-3 sm:p-4 border border-slate-800/90 text-center">
+            <div class="text-[10px] font-rajdhani uppercase tracking-widest text-slate-500 mb-1.5">Sponsored</div>
+            <!-- Google AdSense Slot 2 -->
+            <div id="adsense-slot-2" class="min-h-[85px] rounded-xl bg-obsidian/60 border border-dashed border-slate-800 flex flex-col items-center justify-center px-4 py-3">
+                <p class="text-xs text-slate-400 font-rajdhani">
+                    <i class="fa-solid fa-rectangle-ad text-magentaWave mr-1.5"></i>
+                    Google AdSense Responsive Banner Slot #2 (Auto)
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- CONTACT & SOCIAL FOOTER -->
-    <footer id="contact-section" class="relative z-10 pt-10 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center space-y-6">
-            <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white">
-                Connect & Collaborate <span class="block sm:inline text-cyanSky font-rajdhani text-xl">(संपर्क करें)</span>
+    <footer id="contact-section" class="relative z-10 pt-6 pb-12 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 sm:p-10 text-center space-y-5">
+            <h2 class="font-orbitron text-xl sm:text-3xl font-bold text-white">
+                Connect & Collaborate <span class="block sm:inline text-cyanSky font-rajdhani text-lg sm:text-xl">(संपर्क करें)</span>
             </h2>
-            <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
+            <p class="text-slate-300 max-w-xl mx-auto text-xs sm:text-base">
                 गाने पसंद आए हों तो सोशल मीडिया पर जुड़ें या अपने सुझाव और फरमाइश (Song Request) भेजें!
             </p>
 
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="https://youtube.com/@rstarvocals" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-red-600/15 hover:bg-red-600/30 border border-red-500/30 text-red-400 font-semibold text-sm flex items-center gap-2.5 transition">
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                <a href="https://youtube.com/@rstarvocals" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-red-600/15 hover:bg-red-600/30 border border-red-500/30 text-red-400 font-semibold text-sm flex items-center justify-center gap-2.5 transition">
                     <i class="fa-brands fa-youtube text-lg"></i>
                     <span>YouTube Channel</span>
                 </a>
-                <a href="https://instagram.com/@rstarvocals" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-pink-600/15 hover:bg-pink-600/30 border border-pink-500/30 text-pink-400 font-semibold text-sm flex items-center gap-2.5 transition">
+                <a href="https://instagram.com/rstarvocals" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-pink-600/15 hover:bg-pink-600/30 border border-pink-500/30 text-pink-400 font-semibold text-sm flex items-center justify-center gap-2.5 transition">
                     <i class="fa-brands fa-instagram text-lg"></i>
                     <span>Instagram</span>
                 </a>
-                <button onclick="openContactModal()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-obsidian font-bold text-sm flex items-center gap-2.5 shadow-lg shadow-emerald-500/20 hover:scale-105 transition">
+                <button onclick="openContactModal()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-obsidian font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 hover:scale-105 transition">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
                     <span>Send Song Request / Message</span>
                 </button>
             </div>
 
-            <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-                <p>© 2026 Rising Star Vocal Studio . All Rights Reserved.</p>
+            <div class="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 Rising Star Vocal Studio. All Rights Reserved.</p>
                 <div class="flex items-center gap-4">
                     <span id="sheet-sync-badge" class="text-slate-400 flex items-center gap-1.5">
-                        <i class="fa-solid fa-database text-cyanSky"></i> Demo Mode (Configure SCRIPT_URL)
+                        <i class="fa-solid fa-database text-cyanSky"></i> Checking Sheet...
                     </span>
                     <button onclick="openLoginModal()" class="text-slate-500 hover:text-cyanSky transition" title="Admin Access">
                         <i class="fa-solid fa-shield-halved"></i>
@@ -396,7 +712,7 @@
                     </div>
                     <div>
                         <h3 class="font-orbitron text-lg sm:text-xl font-bold text-white">Admin Login</h3>
-                        <p class="text-xs text-slate-400">केवल (Admin) के लिए लॉगिन</p>
+                        <p class="text-xs text-slate-400">केवल Admin के लिए लॉगिन</p>
                     </div>
                 </div>
                 <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
@@ -422,33 +738,31 @@
     </div>
 
     <!-- MODAL: ADD / MANAGE SONGS -->
-    <div id="manage-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-cyanNeon/40 relative my-8">
-            <div class="flex items-center justify-between mb-6">
+    <div id="manage-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-5 sm:p-8 border border-cyanNeon/40 relative my-6">
+            <div class="flex items-center justify-between mb-5">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-orbitron uppercase">Admin Authenticated</span>
-                    </div>
-                    <h3 class="font-orbitron text-xl sm:text-2xl font-bold text-white mt-1">Manage Your Songs</h3>
-                    <p class="text-xs sm:text-sm text-slate-400">अपने नए Audio (MP3/Drive) या Video (YouTube/Drive/MP4) गाने और कवर फोटो यहाँ जोड़ें</p>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-orbitron uppercase">Admin Authenticated</span>
+                    <h3 class="font-orbitron text-lg sm:text-2xl font-bold text-white mt-1">Manage Your Songs</h3>
+                    <p class="text-xs text-slate-400">नए Audio (MP3/Drive/Dropbox) या Video गाने और कवर फोटो यहाँ जोड़ें</p>
                 </div>
                 <button onclick="closeManageModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <form id="add-song-form" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form id="add-song-form" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Song Type (प्रकार)</label>
-                        <select id="song-type" onchange="toggleFormFields()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
-                            <option value="audio">Audio Song (MP3 / Google Drive)</option>
-                            <option value="video">Video Song (YouTube / Google Drive / MP4)</option>
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Song Type</label>
+                        <select id="song-type" onchange="toggleFormFields()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                            <option value="audio">Audio Song (MP3 / Drive / Dropbox)</option>
+                            <option value="video">Video Song (YouTube / Drive / MP4)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Category (श्रेणी)</label>
-                        <select id="song-category" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Category</label>
+                        <select id="song-category" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                             <option value="Romantic">Romantic</option>
                             <option value="90s Classics">90s Classics</option>
                             <option value="Unplugged">Unplugged</option>
@@ -456,109 +770,132 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Song Title (गाने का नाम) *</label>
-                        <input type="text" id="song-title" required placeholder="उदा. पल पल दिल के पास (Cover)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Song Title *</label>
+                        <input type="text" id="song-title" required placeholder="उदा. पल पल दिल के पास (Cover)" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Singer / Karaoke Credits *</label>
-                        <input type="text" id="song-credits" required placeholder="उदा. Vocal: RAHUL • Kishore Kumar" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Singer / Credits *</label>
+                        <input type="text" id="song-credits" required placeholder="उदा. Vocal: RAHUL • Kishore Kumar" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div class="sm:col-span-2">
-                        <label id="url-label" class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Audio URL (MP3 या Google Drive लिंक)</label>
-                        <input type="url" id="song-url" placeholder="https://drive.google.com/file/d/... या MP3/YouTube लिंक" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                        <label id="url-label" class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Audio URL (MP3, Drive या Dropbox लिंक)</label>
+                        <input type="url" id="song-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Duration (अवधि)</label>
-                        <input type="text" id="song-duration" placeholder="03:45" value="03:45" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Duration</label>
+                        <input type="text" id="song-duration" placeholder="03:45" value="03:45" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Cover Photo / Thumbnail URL (Google Drive या Image लिंक - Optional)</label>
-                    <input type="url" id="song-thumbnail" placeholder="https://drive.google.com/file/d/... (खाली छोड़ने पर ऑटो-कवर लगेगा)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Cover Photo / Thumbnail URL (Optional)</label>
+                    <input type="url" id="song-thumbnail" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                 </div>
 
                 <div id="video-desc-group" class="hidden">
-                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Short Description (वीडियो के बारे में)</label>
-                    <input type="text" id="song-desc" placeholder="Live Karaoke performance recorded at home studio..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Short Description</label>
+                    <input type="text" id="song-desc" placeholder="Live Karaoke performance..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <button type="submit" id="save-song-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-bold text-sm hover:opacity-90 transition flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+                    <button type="submit" id="save-song-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-bold text-sm hover:opacity-90 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         <span>Add / Save Song</span>
                     </button>
 
                     <div class="flex items-center gap-2 flex-wrap">
-                        <button type="button" onclick="fetchSongsFromSheet(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyanSky text-xs font-semibold border border-slate-700 transition">
+                        <button type="button" onclick="fetchSongsFromSheet(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyanSky text-xs font-semibold border border-slate-700 transition">
                             <i class="fa-solid fa-rotate mr-1"></i> Refresh
                         </button>
-                        <button type="button" onclick="exportPlaylistJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyanSky text-xs font-semibold border border-slate-700 transition">
-                            <i class="fa-solid fa-copy mr-1"></i> Copy JSON
+                        <button type="button" onclick="exportPlaylistJSON()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyanSky text-xs font-semibold border border-slate-700 transition">
+                            <i class="fa-solid fa-copy mr-1"></i> JSON
                         </button>
-                        <button type="button" onclick="resetDefaultPlaylist()" class="px-3.5 py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/50 text-red-300 text-xs border border-red-800/50 transition">
-                            Reset Demo
+                        <button type="button" onclick="resetDefaultPlaylist()" class="px-3 py-2 rounded-xl bg-red-950/50 hover:bg-red-900/50 text-red-300 text-xs border border-red-800/50 transition">
+                            Reset
                         </button>
                     </div>
                 </div>
             </form>
 
-            <div class="mt-6 pt-5 border-t border-slate-800">
-                <h4 class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-3">Saved Songs List (हटाने के लिए Trash पर क्लिक करें)</h4>
-                <div id="manage-list" class="max-h-44 overflow-y-auto space-y-2 pr-1"></div>
+            <div class="mt-5 pt-4 border-t border-slate-800">
+                <h4 class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-2.5">Saved Songs List</h4>
+                <div id="manage-list" class="max-h-40 overflow-y-auto space-y-2 pr-1"></div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: CONTACT / SONG REQUEST -->
+    <!-- MODAL: CONTACT / SONG REQUEST (GOOGLE SHEET + WHATSAPP) -->
     <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emerald-500/40 relative">
+        <div class="glass-card rounded-3xl max-w-md w-full p-5 sm:p-8 border border-emerald-500/40 relative">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-orbitron text-xl font-bold text-white">Send Message to Rahul</h3>
+                <div>
+                    <h3 class="font-orbitron text-lg sm:text-xl font-bold text-white">Song Request / Message</h3>
+                    <p class="text-xs text-slate-400">अपनी पसंद का गाना या संदेश सीधे राहुल को भेजें</p>
+                </div>
                 <button onclick="closeContactModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form id="contact-form" class="space-y-4">
+            <form id="contact-form" class="space-y-3.5">
                 <div>
-                    <label class="block text-xs text-slate-300 mb-1">आपका नाम (Your Name)</label>
-                    <input type="text" id="sender-name" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none">
+                    <label class="block text-xs text-slate-300 mb-1">आपका नाम (Your Name) *</label>
+                    <input type="text" id="sender-name" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-300 mb-1">आपका संदेश या गाने की फरमाइश (Message / Song Request)</label>
-                    <textarea id="sender-msg" rows="3" required placeholder="राहुल जी, कृपया अगला गाना यह गाएं..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none"></textarea>
+                    <label class="block text-xs text-slate-300 mb-1">मोबाइल / WhatsApp नंबर (Optional)</label>
+                    <input type="tel" id="sender-phone" placeholder="उदा. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none">
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-obsidian font-bold text-sm hover:opacity-95 transition">
-                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Send Message
-                </button>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">गाने की फरमाइश या संदेश *</label>
+                    <textarea id="sender-msg" rows="3" required placeholder="राहुल जी, कृपया अगला गाना यह गाएं..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button type="submit" id="submit-request-btn" class="w-full py-2.5 rounded-xl bg-cyanNeon hover:bg-cyanSky text-obsidian font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Save Request
+                    </button>
+                    <button type="button" onclick="sendRequestViaWhatsApp()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-obsidian font-bold text-xs sm:text-sm hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Send on WhatsApp
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- STICKY BOTTOM AUDIO PLAYER BAR -->
-    <div id="sticky-player" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-cyanNeon/30 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.7)] transition-transform duration-300">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-3 w-full sm:w-1/3">
-                <div id="player-disc" class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyanNeon to-magentaWave p-[2px] flex-shrink-0 overflow-hidden">
+    <!-- STICKY BOTTOM AUDIO PLAYER BAR (MOBILE + DESKTOP OPTIMIZED) -->
+    <div id="sticky-player" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-cyanNeon/30 px-3 sm:px-4 py-2.5 sm:py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.75)]">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
+            <!-- Track Info & Mobile Controls -->
+            <div class="flex items-center gap-2.5 w-full sm:w-1/3">
+                <div id="player-disc" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyanNeon to-magentaWave p-[2px] flex-shrink-0 overflow-hidden">
                     <div id="player-disc-inner" class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center overflow-hidden">
-                        <i class="fa-solid fa-music text-cyanNeon"></i>
+                        <i class="fa-solid fa-music text-cyanNeon text-sm"></i>
                     </div>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <div id="player-title" class="font-rajdhani font-bold text-white text-base truncate">Select a Song to Play</div>
-                    <div id="player-subtitle" class="text-xs text-cyanSky truncate">RAHUL • Karaoke Vocal Cover</div>
+                    <div id="player-title" class="font-rajdhani font-bold text-white text-sm sm:text-base truncate">Select a Song to Play</div>
+                    <div id="player-subtitle" class="text-[11px] sm:text-xs text-cyanSky truncate">RAHUL • Karaoke Vocal Cover</div>
                 </div>
-                <button id="mobile-play-btn" onclick="togglePlayPause()" class="sm:hidden w-10 h-10 rounded-full bg-cyanNeon text-obsidian flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-play"></i>
-                </button>
+                <!-- Mobile Prev / Play / Next -->
+                <div class="flex sm:hidden items-center gap-2 flex-shrink-0">
+                    <button onclick="playPrevTrack()" class="w-8 h-8 rounded-full bg-slateDark text-slate-300 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button id="mobile-play-btn" onclick="togglePlayPause()" class="w-9 h-9 rounded-full bg-cyanNeon text-obsidian flex items-center justify-center font-bold shadow-md shadow-cyanNeon/30">
+                        <i class="fa-solid fa-play ml-0.5"></i>
+                    </button>
+                    <button onclick="playNextTrack()" class="w-8 h-8 rounded-full bg-slateDark text-slate-300 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="flex flex-col items-center w-full sm:w-1/3 gap-1">
+            <!-- Desktop Controls & Seek Bar -->
+            <div class="flex flex-col items-center w-full sm:w-1/3 gap-0.5">
                 <div class="hidden sm:flex items-center gap-5">
                     <button onclick="playPrevTrack()" class="text-slate-400 hover:text-white transition" title="Previous">
                         <i class="fa-solid fa-backward-step"></i>
@@ -570,13 +907,14 @@
                         <i class="fa-solid fa-forward-step"></i>
                     </button>
                 </div>
-                <div class="w-full flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                <div class="w-full flex items-center gap-2 text-[10px] sm:text-[11px] font-mono text-slate-400">
                     <span id="current-time">0:00</span>
                     <input type="range" id="seek-slider" min="0" max="100" value="0" class="flex-1">
                     <span id="total-duration">0:00</span>
                 </div>
             </div>
 
+            <!-- Desktop Volume & Share -->
             <div class="hidden sm:flex items-center justify-end gap-4 w-1/3">
                 <div class="flex items-center gap-2 w-28">
                     <i id="volume-icon" class="fa-solid fa-volume-high text-slate-400 text-sm"></i>
@@ -590,14 +928,14 @@
     </div>
 
     <!-- TOAST NOTIFICATION CONTAINER -->
-    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-20 right-3 sm:right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
         // =========================================================================
-        // 0. GOOGLE APPS SCRIPT WEB APP URL CONFIGURATION
+        // 0. CONFIGURATION (GOOGLE APPS SCRIPT & WHATSAPP NUMBER)
         // =========================================================================
-        // अपना Deploy किया हुआ Web App URL यहाँ डालें (उदा. https://script.google.com/macros/s/AKfycb.../exec)
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxSmQbdn7PHknjAKRAHlFHudbRsuQ1WQ6avy0bN-YvLEp4hFFCStHJY_i9TC_7lTCr/exec';
+        const WHATSAPP_NUMBER = '919999999999'; // अपना WhatsApp नंबर 91 लगाकर डालें
 
         // ==========================================
         // 1. FALLBACK SAMPLE DATA
@@ -667,7 +1005,31 @@
         ];
 
         // ==========================================
-        // 2. STATE & PLAYER VARIABLES
+        // 2. MOBILE MENU & NAVIGATION HELPERS
+        // ==========================================
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!drawer) return;
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                if (icon) icon.className = 'fa-solid fa-xmark';
+            } else {
+                drawer.classList.add('hidden');
+                if (icon) icon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (drawer) drawer.classList.add('hidden');
+            if (icon) icon.className = 'fa-solid fa-bars';
+        }
+
+        // ==========================================
+        // 3. STATE & PORTFOLIO AUDIO PLAYER VARIABLES
         // ==========================================
         let audioTracks = [];
         let videoTracks = [];
@@ -682,10 +1044,41 @@
         let demoProgress = 0;
         let demoDuration = 180;
         let isUsingSynthFallback = false;
-        let visualizerBars = new Array(36).fill(6);
+        let visualizerBars = new Array(32).fill(6);
 
-       // ==========================================
-        // 3. UTILITIES (GOOGLE DRIVE & DROPBOX SUPPORT)
+        let audioCtx = null;
+        let analyserNode = null;
+        let frequencyData = null;
+        let isWebAudioConnected = false;
+        let useRealFrequency = false;
+
+        function setupWebAudioAnalyser() {
+            if (isWebAudioConnected) {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return;
+            }
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                audioCtx = new AudioContextClass();
+                const source = audioCtx.createMediaElementSource(htmlAudio);
+                analyserNode = audioCtx.createAnalyser();
+                analyserNode.fftSize = 128;
+                analyserNode.smoothingTimeConstant = 0.8;
+                source.connect(analyserNode);
+                analyserNode.connect(audioCtx.destination);
+                frequencyData = new Uint8Array(analyserNode.frequencyBinCount);
+                isWebAudioConnected = true;
+                useRealFrequency = true;
+            } catch (err) {
+                useRealFrequency = false;
+            }
+        }
+
+        // ==========================================
+        // 4. UTILITIES (GOOGLE DRIVE & DROPBOX SUPPORT)
         // ==========================================
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, (m) => ({
@@ -719,14 +1112,11 @@
             return match ? match[1] : null;
         }
 
-        // Dropbox शेयर लिंक (?dl=0 आदि) को Direct Stream / Image URL में बदलता है
         function normalizeDropboxDirectUrl(url) {
             if (!url) return '';
             let trimmed = String(url).trim();
             if (!/dropbox\.com/i.test(trimmed)) return trimmed;
-
             trimmed = trimmed.replace(/^https?:\/\/(www\.)?dropbox\.com/i, 'https://dl.dropboxusercontent.com');
-
             if (/[?&]dl=\d/i.test(trimmed)) {
                 trimmed = trimmed.replace(/([?&])dl=\d/i, '$1raw=1');
             } else if (!/[?&]raw=\d/i.test(trimmed)) {
@@ -735,25 +1125,19 @@
             return trimmed;
         }
 
-        // Google Drive या Dropbox Audio/MP3 लिंक को Direct Stream URL में बदलता है
         function normalizeAudioUrl(url) {
             if (!url) return '';
             const trimmed = String(url).trim();
             const driveId = extractDriveFileId(trimmed);
-            if (driveId) {
-                return `https://drive.google.com/uc?export=download&id=${driveId}`;
-            }
+            if (driveId) return `https://drive.google.com/uc?export=download&id=${driveId}`;
             return normalizeDropboxDirectUrl(trimmed);
         }
 
-        // Google Drive या Dropbox Cover Photo लिंक को Direct Image URL में बदलता है
         function normalizeImageUrl(url) {
             if (!url) return '';
             const trimmed = String(url).trim();
             const driveId = extractDriveFileId(trimmed);
-            if (driveId) {
-                return `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
-            }
+            if (driveId) return `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
             return normalizeDropboxDirectUrl(trimmed);
         }
 
@@ -761,7 +1145,7 @@
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = 'glass-card px-4 py-3 rounded-2xl border border-cyanNeon/40 text-xs sm:text-sm text-white shadow-xl flex items-center gap-2.5 max-w-sm';
+            toast.className = 'glass-card px-3.5 py-2.5 rounded-2xl border border-cyanNeon/40 text-xs sm:text-sm text-white shadow-xl flex items-center gap-2 max-w-[90vw] sm:max-w-sm';
             toast.innerHTML = `<i class="fa-solid fa-bell text-cyanNeon"></i><span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
@@ -775,24 +1159,25 @@
             return typeof SCRIPT_URL === 'string' &&
                 /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec/.test(SCRIPT_URL.trim());
         }
+
         // ==========================================
-        // 4. GOOGLE SHEET SYNC & STATS
+        // 5. GOOGLE SHEET SYNC & STATS
         // ==========================================
         function showLoadingSkeletons() {
             const audioGrid = document.getElementById('audio-grid');
             const videoGrid = document.getElementById('video-grid');
             if (audioGrid) {
                 audioGrid.innerHTML = `
-                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-cyanSky">
-                        <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
-                        <p class="font-rajdhani text-base">Google Sheet से ऑडियो गाने लोड हो रहे हैं...</p>
+                    <div class="col-span-full glass-card rounded-2xl p-6 text-center text-cyanSky">
+                        <i class="fa-solid fa-spinner fa-spin text-xl mb-1.5"></i>
+                        <p class="font-rajdhani text-sm">Google Sheet से ऑडियो गाने लोड हो रहे हैं...</p>
                     </div>`;
             }
             if (videoGrid) {
                 videoGrid.innerHTML = `
-                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-magentaWave">
-                        <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
-                        <p class="font-rajdhani text-base">Google Sheet से वीडियो गाने लोड हो रहे हैं...</p>
+                    <div class="col-span-full glass-card rounded-2xl p-6 text-center text-magentaWave">
+                        <i class="fa-solid fa-spinner fa-spin text-xl mb-1.5"></i>
+                        <p class="font-rajdhani text-sm">Google Sheet से वीडियो गाने लोड हो रहे हैं...</p>
                     </div>`;
             }
         }
@@ -824,10 +1209,7 @@
                 updateStats();
                 renderAudioGrid();
                 renderVideoGrid();
-                if (syncBadge) {
-                    syncBadge.innerHTML = `<i class="fa-solid fa-circle-info text-amber-400"></i> Demo Mode (Configure SCRIPT_URL)`;
-                }
-                if (showNotification) showToast('Demo Mode सक्रिय है। लाइव Google Sheet के लिए SCRIPT_URL सेट करें।');
+                if (syncBadge) syncBadge.innerHTML = `<i class="fa-solid fa-circle-info text-amber-400"></i> Demo Mode`;
                 return;
             }
 
@@ -842,10 +1224,7 @@
             }
 
             try {
-                if (syncBadge) {
-                    syncBadge.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-cyanNeon"></i> Syncing Google Sheet...`;
-                }
-
+                if (syncBadge) syncBadge.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-cyanNeon"></i> Syncing Sheet...`;
                 const response = await fetch(`${SCRIPT_URL}?action=getSongs&t=${Date.now()}`, {
                     method: 'GET',
                     redirect: 'follow'
@@ -855,19 +1234,13 @@
                 if (result.status === 'success' && Array.isArray(result.songs)) {
                     localStorage.setItem('rahul_cached_songs', JSON.stringify(result.songs));
                     applySongsData(result.songs);
-
-                    if (syncBadge) {
-                        syncBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> Live Google Sheet Connected`;
-                    }
+                    if (syncBadge) syncBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> Live Sheet Connected`;
                     if (showNotification) showToast('Google Sheet से सभी गाने अपडेट हो गए हैं!');
                 } else {
-                    throw new Error(result.message || 'Invalid response from sheet');
+                    throw new Error(result.message || 'Invalid response');
                 }
             } catch (err) {
-                console.error('Google Sheet fetch error:', err);
-                if (syncBadge) {
-                    syncBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i> Sheet Sync Error`;
-                }
+                if (syncBadge) syncBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i> Offline / Cache`;
                 if (audioTracks.length === 0 && videoTracks.length === 0) {
                     audioTracks = [...DEFAULT_AUDIO_TRACKS];
                     videoTracks = [...DEFAULT_VIDEO_TRACKS];
@@ -875,7 +1248,6 @@
                     renderAudioGrid();
                     renderVideoGrid();
                 }
-                if (showNotification) showToast('Google Sheet से डेटा लोड करने में समस्या आई।');
             }
         }
 
@@ -886,16 +1258,16 @@
             if (videoStatEl) videoStatEl.textContent = String(videoTracks.length).padStart(2, '0');
         }
 
-// ==========================================
-        // 5. AUDIO & VIDEO RENDERING + FILTERS
+        // ==========================================
+        // 6. AUDIO & VIDEO RENDERING + FILTERS
         // ==========================================
         function setAudioFilter(filter) {
             currentFilter = filter;
             document.querySelectorAll('#audio-filters .filter-btn').forEach(btn => {
                 const isActive = btn.dataset.filter === filter;
                 btn.className = isActive
-                    ? 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon text-obsidian transition'
-                    : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition';
+                    ? 'filter-btn active flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon text-obsidian transition'
+                    : 'filter-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition';
             });
             renderAudioGrid();
         }
@@ -911,10 +1283,7 @@
 
             const tracks = getFilteredAudioTracks();
             if (tracks.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400">
-                        इस श्रेणी में अभी कोई ऑडियो गीत उपलब्ध नहीं है।
-                    </div>`;
+                grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">इस श्रेणी में अभी कोई ऑडियो गीत उपलब्ध नहीं है।</div>`;
                 return;
             }
 
@@ -923,31 +1292,31 @@
                 const coverImg = normalizeImageUrl(track.thumbnail);
 
                 const leftMediaHtml = coverImg
-                    ? `<div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border border-cyanSky/30 group">
+                    ? `<div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border border-cyanSky/30">
                            <img src="${escapeHTML(coverImg)}" alt="${escapeHTML(track.title)}" onerror="this.style.display='none'" class="w-full h-full object-cover">
-                           <button onclick="playAudioById('${escapeHTML(track.id)}')" class="absolute inset-0 bg-obsidian/55 hover:bg-obsidian/35 text-cyanNeon flex items-center justify-center transition" title="Play Song">
+                           <button onclick="playAudioById('${escapeHTML(track.id)}')" class="absolute inset-0 bg-obsidian/55 hover:bg-obsidian/35 text-cyanNeon flex items-center justify-center transition">
                                <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-0.5'} text-base"></i>
                            </button>
                        </div>`
-                    : `<button onclick="playAudioById('${escapeHTML(track.id)}')" class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyanNeon to-cyanSky text-obsidian flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyanNeon/20 hover:scale-105 transition" title="Play Song">
+                    : `<button onclick="playAudioById('${escapeHTML(track.id)}')" class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyanNeon to-cyanSky text-obsidian flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyanNeon/20 transition">
                            <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-0.5'}"></i>
                        </button>`;
 
                 return `
-                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition ${activeTrack ? 'border-cyanNeon/70' : ''}">
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition ${activeTrack ? 'border-cyanNeon/70' : ''}">
                         <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="flex items-center gap-3 min-w-0">
                                 ${leftMediaHtml}
                                 <div class="min-w-0">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-rajdhani font-semibold bg-cyanSky/10 text-cyanSky border border-cyanSky/20 mb-1">
+                                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-rajdhani font-semibold bg-cyanSky/10 text-cyanSky border border-cyanSky/20 mb-1">
                                         ${escapeHTML(track.category || 'Karaoke')}
                                     </span>
-                                    <h3 class="font-rajdhani font-bold text-lg text-white leading-snug truncate">${escapeHTML(track.title)}</h3>
+                                    <h3 class="font-rajdhani font-bold text-base sm:text-lg text-white leading-snug truncate">${escapeHTML(track.title)}</h3>
                                     <p class="text-xs text-slate-400 truncate">${escapeHTML(track.credits || 'Vocal: RAHUL')}</p>
                                 </div>
                             </div>
                             ${activeTrack ? `
-                                <div class="flex items-end gap-1 h-5 flex-shrink-0" aria-hidden="true">
+                                <div class="flex items-end gap-1 h-5 flex-shrink-0">
                                     <span class="eq-bar"></span>
                                     <span class="eq-bar"></span>
                                     <span class="eq-bar"></span>
@@ -955,14 +1324,14 @@
                                 </div>` : ''}
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                        <div class="flex items-center justify-between pt-2.5 border-t border-slate-800/80 text-xs text-slate-400">
                             <span class="font-mono"><i class="fa-regular fa-clock mr-1 text-cyanSky"></i>${escapeHTML(track.duration || '03:45')}</span>
                             <div class="flex items-center gap-3">
-                                <button onclick="toggleLike('${escapeHTML(track.id)}')" class="hover:text-pink-400 transition flex items-center gap-1">
+                                <button onclick="toggleLike('${escapeHTML(track.id)}')" class="hover:text-pink-400 transition flex items-center gap-1 py-1 px-1.5">
                                     <i class="fa-solid fa-heart text-pink-500"></i>
                                     <span>${Number(track.likes) || 0}</span>
                                 </button>
-                                <button onclick="shareTrackById('${escapeHTML(track.id)}')" class="hover:text-cyanNeon transition flex items-center gap-1" title="Share">
+                                <button onclick="shareTrackById('${escapeHTML(track.id)}')" class="hover:text-cyanNeon transition flex items-center gap-1 py-1 px-1.5">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </button>
                             </div>
@@ -975,13 +1344,9 @@
             if (!rawUrl) return '';
             const trimmed = String(rawUrl).trim();
             const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
-            if (ytMatch && ytMatch[1]) {
-                return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
-            }
+            if (ytMatch && ytMatch[1]) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
             const driveId = extractDriveFileId(trimmed);
-            if (driveId) {
-                return `https://drive.google.com/file/d/${driveId}/preview`;
-            }
+            if (driveId) return `https://drive.google.com/file/d/${driveId}/preview`;
             return normalizeDropboxDirectUrl(trimmed);
         }
 
@@ -990,10 +1355,7 @@
             if (!grid) return;
 
             if (videoTracks.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400">
-                        अभी कोई वीडियो गीत उपलब्ध नहीं है।
-                    </div>`;
+                grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">अभी कोई वीडियो गीत उपलब्ध नहीं है।</div>`;
                 return;
             }
 
@@ -1005,16 +1367,16 @@
                             <img src="${escapeHTML(thumb)}" alt="${escapeHTML(video.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
                             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-14 h-14 rounded-full bg-magentaWave/90 text-white flex items-center justify-center shadow-lg shadow-magentaWave/40 group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-play text-xl ml-0.5"></i>
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-magentaWave/90 text-white flex items-center justify-center shadow-lg shadow-magentaWave/40 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play text-lg sm:text-xl ml-0.5"></i>
                                 </div>
                             </div>
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 border border-magentaWave/40 text-magentaWave text-xs font-rajdhani font-semibold">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-magentaWave/40 text-magentaWave text-[11px] font-rajdhani font-semibold">
                                 ${escapeHTML(video.category || 'Video Cover')}
                             </span>
                         </div>
-                        <div class="p-5 space-y-2">
-                            <h3 class="font-rajdhani font-bold text-xl text-white group-hover:text-magentaWave transition line-clamp-1">${escapeHTML(video.title)}</h3>
+                        <div class="p-4 sm:p-5 space-y-1.5">
+                            <h3 class="font-rajdhani font-bold text-lg sm:text-xl text-white group-hover:text-magentaWave transition line-clamp-1">${escapeHTML(video.title)}</h3>
                             <p class="text-xs text-cyanSky">${escapeHTML(video.credits || 'RAHUL Vocal Studio')}</p>
                             <p class="text-xs text-slate-400 line-clamp-2">${escapeHTML(video.description || '')}</p>
                         </div>
@@ -1025,24 +1387,20 @@
         function openCinemaVideo(videoId) {
             const video = videoTracks.find(v => v.id === videoId);
             if (!video) return;
-
             if (isPlaying) pauseAudioInternal();
 
             const wrapper = document.getElementById('cinema-player-wrapper');
-            const titleEl = document.getElementById('cinema-title');
-            const descEl = document.getElementById('cinema-desc');
-            const container = document.getElementById('cinema-embed-container');
-
-            titleEl.textContent = video.title;
-            descEl.textContent = video.description || video.credits || '';
+            document.getElementById('cinema-title').textContent = video.title;
+            document.getElementById('cinema-desc').textContent = video.description || video.credits || '';
 
             const src = getEmbedVideoUrl(video.videoUrl || video.url || '');
             const isDirectVideoFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(src) || /dropboxusercontent\.com/i.test(src);
 
+            const container = document.getElementById('cinema-embed-container');
             if (!src) {
                 container.innerHTML = `<div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">वीडियो लिंक उपलब्ध नहीं है।</div>`;
             } else if (isDirectVideoFile) {
-                container.innerHTML = `<video src="${escapeHTML(src)}" controls autoplay class="w-full h-full object-contain bg-black"></video>`;
+                container.innerHTML = `<video src="${escapeHTML(src)}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
             } else {
                 container.innerHTML = `<iframe src="${escapeHTML(src)}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
             }
@@ -1052,14 +1410,13 @@
         }
 
         function closeCinemaPlayer() {
-            const wrapper = document.getElementById('cinema-player-wrapper');
             const container = document.getElementById('cinema-embed-container');
             if (container) container.innerHTML = '';
-            if (wrapper) wrapper.classList.add('hidden');
+            document.getElementById('cinema-player-wrapper')?.classList.add('hidden');
         }
 
         // ==========================================
-        // 6. AUDIO PLAYER & DEMO SYNTH FALLBACK
+        // 7. PORTFOLIO STICKY AUDIO PLAYER
         // ==========================================
         function stopSynthFallback() {
             if (synthInterval) {
@@ -1074,7 +1431,6 @@
             isUsingSynthFallback = true;
             demoDuration = parseDurationToSeconds(track.duration);
             if (demoProgress >= demoDuration) demoProgress = 0;
-
             document.getElementById('total-duration').textContent = formatTime(demoDuration);
 
             synthInterval = setInterval(() => {
@@ -1082,9 +1438,7 @@
                 demoProgress += 1;
                 document.getElementById('current-time').textContent = formatTime(demoProgress);
                 const seekSlider = document.getElementById('seek-slider');
-                if (seekSlider) {
-                    seekSlider.value = Math.min(100, (demoProgress / demoDuration) * 100);
-                }
+                if (seekSlider) seekSlider.value = Math.min(100, (demoProgress / demoDuration) * 100);
                 if (demoProgress >= demoDuration) {
                     demoProgress = 0;
                     playNextTrack();
@@ -1096,21 +1450,14 @@
             isPlaying = false;
             htmlAudio.pause();
             updatePlayButtonsUI();
-            updatePlayerStatusUI('PAUSED');
+            document.getElementById('hero-player-status').textContent = 'PAUSED';
             renderAudioGrid();
         }
 
         function updatePlayButtonsUI() {
             const iconClass = isPlaying ? 'fa-pause' : 'fa-play ml-0.5';
-            const mainBtn = document.getElementById('main-play-btn');
-            const mobileBtn = document.getElementById('mobile-play-btn');
-            if (mainBtn) mainBtn.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
-            if (mobileBtn) mobileBtn.innerHTML = `<i class="fa-solid ${isPlaying ? 'fa-pause' : 'fa-play'}"></i>`;
-        }
-
-        function updatePlayerStatusUI(statusText) {
-            const heroStatus = document.getElementById('hero-player-status');
-            if (heroStatus) heroStatus.textContent = statusText;
+            document.getElementById('main-play-btn').innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+            document.getElementById('mobile-play-btn').innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
         }
 
         function playAudioById(trackId, forcePlay = true) {
@@ -1125,14 +1472,11 @@
 
             const discInner = document.getElementById('player-disc-inner');
             const coverImg = normalizeImageUrl(track.thumbnail);
-            if (discInner) {
-                discInner.innerHTML = coverImg
-                    ? `<img src="${escapeHTML(coverImg)}" alt="" class="w-full h-full object-cover">`
-                    : `<i class="fa-solid fa-music text-cyanNeon"></i>`;
-            }
+            discInner.innerHTML = coverImg
+                ? `<img src="${escapeHTML(coverImg)}" alt="" class="w-full h-full object-cover">`
+                : `<i class="fa-solid fa-music text-cyanNeon text-sm"></i>`;
 
-            const heroNowPlaying = document.getElementById('hero-now-playing');
-            if (heroNowPlaying) heroNowPlaying.textContent = `♪ ${track.title}`;
+            document.getElementById('hero-now-playing').textContent = `♪ ${track.title}`;
 
             if (isSameTrack && isPlaying && forcePlay) {
                 pauseAudioInternal();
@@ -1148,19 +1492,15 @@
 
             isPlaying = true;
             updatePlayButtonsUI();
-            updatePlayerStatusUI('NOW PLAYING');
+            document.getElementById('hero-player-status').textContent = 'NOW PLAYING';
             renderAudioGrid();
 
             const streamUrl = normalizeAudioUrl(track.url);
             if (streamUrl) {
                 stopSynthFallback();
-                if (htmlAudio.src !== streamUrl) {
-                    htmlAudio.src = streamUrl;
-                }
-                htmlAudio.play().catch(err => {
-                    console.warn('Direct audio playback fallback:', err);
-                    startSynthFallback(track);
-                });
+                setupWebAudioAnalyser();
+                if (htmlAudio.src !== streamUrl) htmlAudio.src = streamUrl;
+                htmlAudio.play().catch(() => startSynthFallback(track));
             } else {
                 htmlAudio.pause();
                 startSynthFallback(track);
@@ -1170,21 +1510,19 @@
         function togglePlayPause() {
             if (!currentTrackId) {
                 const list = getFilteredAudioTracks().length > 0 ? getFilteredAudioTracks() : audioTracks;
-                if (list.length > 0) {
-                    playAudioById(list[0].id, true);
-                }
+                if (list.length > 0) playAudioById(list[0].id, true);
                 return;
             }
-
             if (isPlaying) {
                 pauseAudioInternal();
             } else {
                 const track = audioTracks.find(t => t.id === currentTrackId);
                 isPlaying = true;
                 updatePlayButtonsUI();
-                updatePlayerStatusUI('NOW PLAYING');
+                document.getElementById('hero-player-status').textContent = 'NOW PLAYING';
                 renderAudioGrid();
-                if (track && track.url && track.url.trim() !== '' && !isUsingSynthFallback) {
+                if (track && track.url && !isUsingSynthFallback) {
+                    setupWebAudioAnalyser();
                     htmlAudio.play().catch(() => startSynthFallback(track));
                 } else if (track) {
                     startSynthFallback(track);
@@ -1196,38 +1534,24 @@
             const list = getFilteredAudioTracks().length > 0 ? getFilteredAudioTracks() : audioTracks;
             if (list.length === 0) return;
             const idx = list.findIndex(t => t.id === currentTrackId);
-            const nextIdx = idx === -1 ? 0 : (idx + 1) % list.length;
-            playAudioById(list[nextIdx].id, true);
+            playAudioById(list[idx === -1 ? 0 : (idx + 1) % list.length].id, true);
         }
 
         function playPrevTrack() {
             const list = getFilteredAudioTracks().length > 0 ? getFilteredAudioTracks() : audioTracks;
             if (list.length === 0) return;
             const idx = list.findIndex(t => t.id === currentTrackId);
-            const prevIdx = idx <= 0 ? list.length - 1 : idx - 1;
-            playAudioById(list[prevIdx].id, true);
+            playAudioById(list[idx <= 0 ? list.length - 1 : idx - 1].id, true);
         }
-
-        htmlAudio.addEventListener('loadedmetadata', () => {
-            if (!isUsingSynthFallback && !isNaN(htmlAudio.duration)) {
-                document.getElementById('total-duration').textContent = formatTime(htmlAudio.duration);
-            }
-        });
 
         htmlAudio.addEventListener('timeupdate', () => {
             if (!isUsingSynthFallback && !isNaN(htmlAudio.duration) && htmlAudio.duration > 0) {
                 document.getElementById('current-time').textContent = formatTime(htmlAudio.currentTime);
                 document.getElementById('total-duration').textContent = formatTime(htmlAudio.duration);
-                const seekSlider = document.getElementById('seek-slider');
-                if (seekSlider) {
-                    seekSlider.value = (htmlAudio.currentTime / htmlAudio.duration) * 100;
-                }
+                document.getElementById('seek-slider').value = (htmlAudio.currentTime / htmlAudio.duration) * 100;
             }
         });
-
-        htmlAudio.addEventListener('ended', () => {
-            playNextTrack();
-        });
+        htmlAudio.addEventListener('ended', playNextTrack);
 
         document.getElementById('seek-slider').addEventListener('input', (e) => {
             const pct = Number(e.target.value) / 100;
@@ -1240,48 +1564,582 @@
         });
 
         document.getElementById('volume-slider').addEventListener('input', (e) => {
-            const vol = Number(e.target.value);
-            htmlAudio.volume = vol;
-            const icon = document.getElementById('volume-icon');
-            if (icon) {
-                icon.className = vol === 0
-                    ? 'fa-solid fa-volume-xmark text-red-400 text-sm'
-                    : vol < 0.5
-                        ? 'fa-solid fa-volume-low text-slate-400 text-sm'
-                        : 'fa-solid fa-volume-high text-slate-400 text-sm';
+            htmlAudio.volume = Number(e.target.value);
+        });
+
+        // =========================================================================
+        // 8. VOCAL PRACTICE & REEL MAKER STUDIO (WEB AUDIO + CANVAS + RECORDER)
+        // =========================================================================
+        let studioCtx = null;
+        let studioKaraokeAudio = new Audio();
+        let studioKaraokeSource = null;
+        let studioKaraokeGain = null;
+        let studioMicStream = null;
+        let studioMicGain = null;
+        let studioDelayNode = null;
+        let studioEchoGain = null;
+        let studioAnalyser = null;
+        let studioStreamDest = null;
+        let studioFreqArray = null;
+
+        let isStudioMicActive = false;
+        let isStudioKaraokePlaying = false;
+        let lyricsScrollInterval = null;
+        let isLyricsScrolling = false;
+
+        let reelCoverImage = null;
+        let reelRecorder = null;
+        let reelRecordedChunks = [];
+        let isReelRecording = false;
+        let reelRecSeconds = 0;
+        let reelRecTimer = null;
+
+        function switchStudioTab(tab) {
+            const reelTab = document.getElementById('studio-tab-reel');
+            const riyazTab = document.getElementById('studio-tab-riyaz');
+            const btnReel = document.getElementById('tab-btn-reel');
+            const btnRiyaz = document.getElementById('tab-btn-riyaz');
+
+            if (tab === 'reel') {
+                reelTab.classList.remove('hidden');
+                riyazTab.classList.add('hidden');
+                btnReel.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian transition flex items-center justify-center gap-2';
+                btnRiyaz.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-2';
+            } else {
+                reelTab.classList.add('hidden');
+                riyazTab.classList.remove('hidden');
+                btnRiyaz.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold bg-gradient-to-r from-magentaWave to-purplePulse text-white transition flex items-center justify-center gap-2';
+                btnReel.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-2';
+            }
+        }
+
+        function ensureStudioAudioEngine() {
+            if (!studioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                studioCtx = new AudioContextClass();
+
+                studioAnalyser = studioCtx.createAnalyser();
+                studioAnalyser.fftSize = 128;
+                studioFreqArray = new Uint8Array(studioAnalyser.frequencyBinCount);
+
+                studioStreamDest = studioCtx.createMediaStreamDestination();
+
+                // Connect Karaoke HTML Audio Element
+                studioKaraokeSource = studioCtx.createMediaElementSource(studioKaraokeAudio);
+                studioKaraokeGain = studioCtx.createGain();
+                studioKaraokeGain.gain.value = 0.85;
+
+                studioKaraokeSource.connect(studioKaraokeGain);
+                studioKaraokeGain.connect(studioCtx.destination);
+                studioKaraokeGain.connect(studioAnalyser);
+                studioKaraokeGain.connect(studioStreamDest);
+            }
+            if (studioCtx.state === 'suspended') {
+                studioCtx.resume().catch(() => {});
+            }
+        }
+
+        function handleKaraokeUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            ensureStudioAudioEngine();
+            const objUrl = URL.createObjectURL(file);
+            studioKaraokeAudio.src = objUrl;
+            document.getElementById('karaoke-file-label').textContent = file.name;
+            document.getElementById('studio-track-status').textContent = file.name;
+            document.getElementById('reel-song-title').value = file.name.replace(/\.[^/.]+$/, '');
+            showToast(`Karaoke लोड हो गया: ${file.name}`);
+        }
+
+        function toggleStudioKaraoke() {
+            if (!studioKaraokeAudio.src) {
+                showToast('कृपया पहले कोई MP3/WAV कराओके फ़ाइल अपलोड करें।');
+                return;
+            }
+            ensureStudioAudioEngine();
+            if (isPlaying) pauseAudioInternal(); // Pause portfolio player if active
+
+            const btn = document.getElementById('studio-play-btn');
+            if (isStudioKaraokePlaying) {
+                studioKaraokeAudio.pause();
+                isStudioKaraokePlaying = false;
+                btn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+            } else {
+                studioKaraokeAudio.play();
+                isStudioKaraokePlaying = true;
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            }
+        }
+
+        studioKaraokeAudio.addEventListener('timeupdate', () => {
+            if (!isNaN(studioKaraokeAudio.duration) && studioKaraokeAudio.duration > 0) {
+                document.getElementById('studio-time-cur').textContent = formatTime(studioKaraokeAudio.currentTime);
+                document.getElementById('studio-time-dur').textContent = formatTime(studioKaraokeAudio.duration);
+                document.getElementById('studio-seek').value = (studioKaraokeAudio.currentTime / studioKaraokeAudio.duration) * 100;
             }
         });
 
+        studioKaraokeAudio.addEventListener('ended', () => {
+            isStudioKaraokePlaying = false;
+            document.getElementById('studio-play-btn').innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+        });
+
+        function seekStudioKaraoke(val) {
+            if (!isNaN(studioKaraokeAudio.duration) && studioKaraokeAudio.duration > 0) {
+                studioKaraokeAudio.currentTime = (Number(val) / 100) * studioKaraokeAudio.duration;
+            }
+        }
+
+        async function toggleStudioMic() {
+            ensureStudioAudioEngine();
+            const btn = document.getElementById('toggle-mic-btn');
+            const textEl = document.getElementById('toggle-mic-text');
+            const badge = document.getElementById('studio-mic-badge');
+
+            if (isStudioMicActive) {
+                if (studioMicStream) {
+                    studioMicStream.getTracks().forEach(t => t.stop());
+                    studioMicStream = null;
+                }
+                isStudioMicActive = false;
+                textEl.textContent = 'Enable Live Mic';
+                badge.textContent = 'MIC: OFF';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-400';
+                showToast('Live Mic बंद कर दिया गया है।');
+                return;
+            }
+
+            try {
+                studioMicStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
+                });
+                const micSource = studioCtx.createMediaStreamSource(studioMicStream);
+                studioMicGain = studioCtx.createGain();
+                studioMicGain.gain.value = 1.2;
+
+                // Studio Echo / Reverb Chain
+                studioDelayNode = studioCtx.createDelay();
+                studioDelayNode.delayTime.value = 0.24;
+                const feedback = studioCtx.createGain();
+                feedback.gain.value = 0.28;
+                studioEchoGain = studioCtx.createGain();
+                studioEchoGain.gain.value = 0.25;
+
+                micSource.connect(studioMicGain);
+                studioMicGain.connect(studioDelayNode);
+                studioDelayNode.connect(feedback);
+                feedback.connect(studioDelayNode);
+                studioDelayNode.connect(studioEchoGain);
+
+                // Route Mic + Echo to Visualizer & Recorder (and Monitor)
+                studioMicGain.connect(studioAnalyser);
+                studioMicGain.connect(studioStreamDest);
+                studioEchoGain.connect(studioAnalyser);
+                studioEchoGain.connect(studioStreamDest);
+                studioEchoGain.connect(studioCtx.destination);
+
+                isStudioMicActive = true;
+                textEl.textContent = 'Mic is LIVE (Click to Stop)';
+                badge.textContent = 'MIC: LIVE ●';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+                showToast('Live Mic चालू हो गया है! अब आप गा सकते हैं।');
+            } catch (err) {
+                showToast('माइक की अनुमति (Permission) नहीं मिली। ब्राउज़र सेटिंग्स जांचें।');
+            }
+        }
+
+        function updateStudioVolumes(type, val) {
+            const v = Number(val);
+            if (type === 'karaoke') {
+                document.getElementById('val-karaoke-vol').textContent = `${Math.round(v * 100)}%`;
+                if (studioKaraokeGain) studioKaraokeGain.gain.value = v;
+            } else if (type === 'mic') {
+                document.getElementById('val-mic-gain').textContent = `${Math.round(v * 100)}%`;
+                if (studioMicGain) studioMicGain.gain.value = v;
+            } else if (type === 'echo') {
+                document.getElementById('val-echo-mix').textContent = `${Math.round(v * 100)}%`;
+                if (studioEchoGain) studioEchoGain.gain.value = v;
+            }
+        }
+
+        // Lyrics Teleprompter Auto-Scroll
+        function toggleLyricsAutoScroll() {
+            const box = document.getElementById('lyrics-teleprompter-box');
+            const btnText = document.getElementById('teleprompter-btn-text');
+
+            if (isLyricsScrolling) {
+                clearInterval(lyricsScrollInterval);
+                lyricsScrollInterval = null;
+                isLyricsScrolling = false;
+                btnText.textContent = 'Auto-Scroll: OFF';
+            } else {
+                isLyricsScrolling = true;
+                btnText.textContent = 'Auto-Scroll: ON';
+                lyricsScrollInterval = setInterval(() => {
+                    const speed = Number(document.getElementById('scroll-speed-select').value) || 2;
+                    box.scrollTop += speed * 0.7;
+                }, 40);
+            }
+        }
+
+        // 9:16 Reel Canvas Rendering & Recording
+        function handleReelCoverUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const img = new Image();
+            img.onload = () => {
+                reelCoverImage = img;
+                showToast('Reel कवर फोटो अपडेट हो गई है!');
+            };
+            img.src = URL.createObjectURL(file);
+        }
+
+        function initReelCanvasLoop() {
+            const canvas = document.getElementById('reelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function renderReel() {
+                const w = canvas.width;
+                const h = canvas.height;
+
+                // Background Gradient
+                const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+                bgGrad.addColorStop(0, '#050811');
+                bgGrad.addColorStop(0.5, '#0f172a');
+                bgGrad.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Get Audio Energy
+                let energy = 0.15;
+                if (studioAnalyser && studioFreqArray && (isStudioKaraokePlaying || isStudioMicActive)) {
+                    studioAnalyser.getByteFrequencyData(studioFreqArray);
+                    let sum = 0;
+                    for (let i = 0; i < 24; i++) sum += studioFreqArray[i];
+                    energy = Math.max(0.12, (sum / (24 * 255)) * 1.4);
+                } else if (isStudioKaraokePlaying || isStudioMicActive) {
+                    energy = 0.3 + Math.abs(Math.sin(Date.now() * 0.006)) * 0.45;
+                }
+
+                // Glowing Aura Ring
+                const cx = w / 2;
+                const cy = h * 0.38;
+                const baseRadius = 115 + energy * 38;
+
+                const aura = ctx.createRadialGradient(cx, cy, 40, cx, cy, baseRadius + 60);
+                aura.addColorStop(0, 'rgba(0, 243, 255, 0.35)');
+                aura.addColorStop(0.6, 'rgba(217, 70, 239, 0.22)');
+                aura.addColorStop(1, 'rgba(5, 8, 17, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(cx, cy, baseRadius + 60, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Circular Cover Photo or Mic Emblem
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, 108, 0, Math.PI * 2);
+                ctx.clip();
+
+                if (reelCoverImage) {
+                    ctx.drawImage(reelCoverImage, cx - 108, cy - 108, 216, 216);
+                } else {
+                    ctx.fillStyle = '#0b1120';
+                    ctx.fillRect(cx - 108, cy - 108, 216, 216);
+                    ctx.fillStyle = '#00f3ff';
+                    ctx.font = 'bold 34px Orbitron, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('RISING STAR', cx, cy + 10);
+                }
+                ctx.restore();
+
+                // Neon Ring Border
+                ctx.strokeStyle = '#00f3ff';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 110, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Bottom Circular / Linear Spectrum Bars
+                const barCount = 32;
+                const startX = 50;
+                const totalBarArea = w - 100;
+                const barW = (totalBarArea / barCount) * 0.65;
+                const gap = (totalBarArea / barCount) * 0.35;
+
+                for (let i = 0; i < barCount; i++) {
+                    let val = 18;
+                    if (studioFreqArray && (isStudioKaraokePlaying || isStudioMicActive)) {
+                        val = 14 + (studioFreqArray[i % studioFreqArray.length] / 255) * 140;
+                    } else {
+                        val = 14 + Math.abs(Math.sin(Date.now() * 0.004 + i * 0.35)) * 35;
+                    }
+
+                    const bx = startX + i * (barW + gap);
+                    const by = h * 0.68 - val / 2;
+                    const grad = ctx.createLinearGradient(0, by, 0, by + val);
+                    grad.addColorStop(0, '#00f3ff');
+                    grad.addColorStop(1, '#d946ef');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.roundRect(bx, by, barW, val, 6);
+                    ctx.fill();
+                }
+
+                // Song Title & Watermark Text
+                const songTitle = document.getElementById('reel-song-title')?.value || 'Rising Star Vocal Cover';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 26px Rajdhani, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(songTitle.slice(0, 34), cx, h * 0.81);
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = '600 18px Orbitron, sans-serif';
+                ctx.fillText('RISING STAR VOCAL STUDIO', cx, h * 0.86);
+
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+                ctx.font = '14px Inter, sans-serif';
+                ctx.fillText('@rstarvocals • Live Karaoke Session', cx, h * 0.90);
+
+                requestAnimationFrame(renderReel);
+            }
+
+            requestAnimationFrame(renderReel);
+        }
+
+        function toggleReelRecording() {
+            const btnText = document.getElementById('reel-record-text');
+            const timerBadge = document.getElementById('rec-timer-badge');
+            const downloadLink = document.getElementById('reel-download-link');
+
+            if (isReelRecording) {
+                if (reelRecorder && reelRecorder.state !== 'inactive') {
+                    reelRecorder.stop();
+                }
+                isReelRecording = false;
+                clearInterval(reelRecTimer);
+                btnText.textContent = 'Start Recording Reel';
+                timerBadge.classList.add('hidden');
+                return;
+            }
+
+            ensureStudioAudioEngine();
+            const canvas = document.getElementById('reelCanvas');
+            const canvasStream = canvas.captureStream(30);
+
+            // Combine Canvas Video + Studio Mixed Audio (Karaoke + Mic)
+            const combinedTracks = [
+                ...canvasStream.getVideoTracks(),
+                ...(studioStreamDest ? studioStreamDest.stream.getAudioTracks() : [])
+            ];
+            const combinedStream = new MediaStream(combinedTracks);
+
+            reelRecordedChunks = [];
+            try {
+                reelRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+            } catch (e) {
+                reelRecorder = new MediaRecorder(combinedStream);
+            }
+
+            reelRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) reelRecordedChunks.push(e.data);
+            };
+
+            reelRecorder.onstop = () => {
+                const blob = new Blob(reelRecordedChunks, { type: 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                downloadLink.href = url;
+                downloadLink.download = `RisingStar-Reel-${Date.now()}.webm`;
+                downloadLink.classList.remove('hidden');
+                showToast('आपकी 9:16 Reel वीडियो तैयार है! नीचे Download बटन दबाएं।');
+            };
+
+            reelRecorder.start();
+            isReelRecording = true;
+            downloadLink.classList.add('hidden');
+            btnText.textContent = 'Stop & Finish Reel';
+            timerBadge.classList.remove('hidden');
+
+            reelRecSeconds = 0;
+            timerBadge.textContent = '● REC 00:00';
+            reelRecTimer = setInterval(() => {
+                reelRecSeconds += 1;
+                timerBadge.textContent = `● REC ${formatTime(reelRecSeconds)}`;
+            }, 1000);
+
+            showToast('Reel रिकॉर्डिंग शुरू हो गई है! गाना गाएं और समाप्त होने पर Stop दबाएं।');
+        }
+
+        // =========================================================================
+        // 9. RIYAZ TANPURA DRONE & 5-MINUTE WARM-UP TIMER
+        // =========================================================================
+        const TANPURA_SCALES = [
+            { name: 'C', freq: 130.81 },
+            { name: 'C#', freq: 138.59 },
+            { name: 'D', freq: 146.83 },
+            { name: 'D#', freq: 155.56 },
+            { name: 'E', freq: 164.81 },
+            { name: 'F', freq: 174.61 },
+            { name: 'F#', freq: 185.00 },
+            { name: 'G', freq: 196.00 },
+            { name: 'G#', freq: 207.65 },
+            { name: 'A', freq: 220.00 },
+            { name: 'A#', freq: 233.08 },
+            { name: 'B', freq: 246.94 }
+        ];
+
+        let selectedScaleIdx = 1; // Default C# (पहली काली)
+        let tanpuraOscSa = null;
+        let tanpuraOscPa = null;
+        let tanpuraGain = null;
+        let isTanpuraOn = false;
+
+        function renderTanpuraScales() {
+            const grid = document.getElementById('scale-buttons-grid');
+            if (!grid) return;
+            grid.innerHTML = TANPURA_SCALES.map((s, idx) => `
+                <button onclick="selectTanpuraScale(${idx})" class="py-2 rounded-xl text-xs font-orbitron font-bold border transition ${idx === selectedScaleIdx ? 'bg-cyanNeon text-obsidian border-cyanNeon' : 'bg-slateDark text-slate-300 border-slate-700 hover:border-cyanSky'}">
+                    ${s.name}
+                </button>
+            `).join('');
+        }
+
+        function selectTanpuraScale(idx) {
+            selectedScaleIdx = idx;
+            renderTanpuraScales();
+            if (isTanpuraOn && tanpuraOscSa && tanpuraOscPa) {
+                const base = TANPURA_SCALES[idx].freq;
+                tanpuraOscSa.frequency.setValueAtTime(base, studioCtx.currentTime);
+                tanpuraOscPa.frequency.setValueAtTime(base * 1.498, studioCtx.currentTime);
+            }
+        }
+
+        function toggleTanpuraDrone() {
+            ensureStudioAudioEngine();
+            const btn = document.getElementById('tanpura-toggle-btn');
+            const status = document.getElementById('tanpura-status');
+
+            if (isTanpuraOn) {
+                try {
+                    tanpuraOscSa.stop();
+                    tanpuraOscPa.stop();
+                } catch (e) {}
+                isTanpuraOn = false;
+                btn.innerHTML = '<i class="fa-solid fa-play mr-1.5"></i> Start Tanpura';
+                status.textContent = 'STOPPED';
+                status.className = 'text-xs font-mono text-slate-400';
+                return;
+            }
+
+            const base = TANPURA_SCALES[selectedScaleIdx].freq;
+            tanpuraGain = studioCtx.createGain();
+            tanpuraGain.gain.value = 0.22;
+
+            tanpuraOscSa = studioCtx.createOscillator();
+            tanpuraOscSa.type = 'sawtooth';
+            tanpuraOscSa.frequency.value = base;
+
+            tanpuraOscPa = studioCtx.createOscillator();
+            tanpuraOscPa.type = 'triangle';
+            tanpuraOscPa.frequency.value = base * 1.498; // Pancham (Pa)
+
+            const filter = studioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 650;
+
+            tanpuraOscSa.connect(filter);
+            tanpuraOscPa.connect(filter);
+            filter.connect(tanpuraGain);
+            tanpuraGain.connect(studioCtx.destination);
+
+            tanpuraOscSa.start();
+            tanpuraOscPa.start();
+            isTanpuraOn = true;
+
+            btn.innerHTML = '<i class="fa-solid fa-stop mr-1.5"></i> Stop Tanpura';
+            status.textContent = `PLAYING (${TANPURA_SCALES[selectedScaleIdx].name})`;
+            status.className = 'text-xs font-mono text-cyanNeon';
+        }
+
+        function setTanpuraVolume(val) {
+            if (tanpuraGain) tanpuraGain.gain.value = Number(val);
+        }
+
+        // 5-Minute Warm-Up Timer
+        let warmupRemaining = 300;
+        let warmupInterval = null;
+        let isWarmupRunning = false;
+
+        function updateWarmupUI() {
+            document.getElementById('warmup-timer-display').textContent = formatTime(warmupRemaining);
+            const guide = document.getElementById('warmup-step-guide');
+            if (warmupRemaining > 210) {
+                guide.textContent = 'Step 1: गहरी साँस लें और धीमी गति से "हम्म्म" (Humming) करें';
+            } else if (warmupRemaining > 120) {
+                guide.textContent = 'Step 2: मंद्र सप्तक में "सा - रे - ग - म - प" का धीमा अभ्यास करें';
+            } else if (warmupRemaining > 45) {
+                guide.textContent = 'Step 3: लिप ट्रिल (Lip Trill) और खुले "आ-कार" में तान लगाएं';
+            } else {
+                guide.textContent = 'Step 4: गले को आराम दें और हल्का गुनगुना पानी पिएँ';
+            }
+        }
+
+        function toggleWarmupTimer() {
+            const btn = document.getElementById('warmup-start-btn');
+            if (isWarmupRunning) {
+                clearInterval(warmupInterval);
+                isWarmupRunning = false;
+                btn.innerHTML = '<i class="fa-solid fa-play mr-1.5"></i> Resume Timer';
+                return;
+            }
+            isWarmupRunning = true;
+            btn.innerHTML = '<i class="fa-solid fa-pause mr-1.5"></i> Pause Timer';
+            warmupInterval = setInterval(() => {
+                if (warmupRemaining <= 0) {
+                    clearInterval(warmupInterval);
+                    isWarmupRunning = false;
+                    btn.innerHTML = '<i class="fa-solid fa-play mr-1.5"></i> Start Timer';
+                    showToast('5 मिनट का वोकल वार्म-अप पूरा हुआ! अब आप गाने के लिए तैयार हैं।');
+                    return;
+                }
+                warmupRemaining -= 1;
+                updateWarmupUI();
+            }, 1000);
+        }
+
+        function resetWarmupTimer() {
+            clearInterval(warmupInterval);
+            isWarmupRunning = false;
+            warmupRemaining = 300;
+            document.getElementById('warmup-start-btn').innerHTML = '<i class="fa-solid fa-play mr-1.5"></i> Start Timer';
+            updateWarmupUI();
+        }
+
         // ==========================================
-        // 7. LIKES & SHARE
+        // 10. LIKES, SHARE, ADMIN & CONTACT MODALS
         // ==========================================
         async function toggleLike(id) {
             const track = audioTracks.find(t => t.id === id);
             if (!track) return;
-
             track.likes = (Number(track.likes) || 0) + 1;
             renderAudioGrid();
             showToast(`आपने "${track.title}" को पसंद किया ❤️`);
-
             if (isScriptConfigured()) {
                 try {
                     await fetch(SCRIPT_URL, {
                         method: 'POST',
                         redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'likeSong', id: id })
+                        body: JSON.stringify({ action: 'likeSong', id })
                     });
-                } catch (err) {
-                    console.warn('Like sync error:', err);
-                }
+                } catch (e) {}
             }
         }
 
         function shareText(text) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text)
-                    .then(() => showToast('गाने की जानकारी कॉपी हो गई है!'))
-                    .catch(() => showToast(text));
+                navigator.clipboard.writeText(text).then(() => showToast('लिंक कॉपी हो गया है!'));
             } else {
                 showToast(text);
             }
@@ -1289,31 +2147,20 @@
 
         function shareTrackById(id) {
             const track = audioTracks.find(t => t.id === id);
-            if (!track) return;
-            shareText(`RAHUL Vocal Cover: "${track.title}" (${track.credits || ''}) — ${window.location.href}`);
+            if (track) shareText(`RAHUL Vocal Cover: "${track.title}" — ${window.location.href}`);
         }
 
         function shareCurrentTrack() {
             if (!currentTrackId) {
-                shareText(`RAHUL — Vocal Artist & Karaoke Performer: ${window.location.href}`);
+                shareText(`RAHUL — Rising Star Vocal Studio: ${window.location.href}`);
                 return;
             }
             shareTrackById(currentTrackId);
         }
 
-        // ==========================================
-        // 8. ADMIN AUTH & SONG MANAGEMENT
-        // ==========================================
         function updateAdminUI(isLoggedIn) {
-            const loginBtn = document.getElementById('admin-login-btn');
-            const adminControls = document.getElementById('admin-controls');
-            if (isLoggedIn) {
-                if (loginBtn) loginBtn.classList.add('hidden');
-                if (adminControls) adminControls.classList.remove('hidden');
-            } else {
-                if (loginBtn) loginBtn.classList.remove('hidden');
-                if (adminControls) adminControls.classList.add('hidden');
-            }
+            document.getElementById('admin-login-btn')?.classList.toggle('hidden', isLoggedIn);
+            document.getElementById('admin-controls')?.classList.toggle('hidden', !isLoggedIn);
         }
 
         function checkAdminSession() {
@@ -1326,22 +2173,15 @@
                     updateAdminUI(false);
                 }
             } catch (e) {
-                sessionStorage.removeItem('rahul_admin_session');
                 updateAdminUI(false);
             }
         }
 
         function openLoginModal() {
-            if (adminSession) {
-                openManageModal();
-                return;
-            }
+            if (adminSession) { openManageModal(); return; }
             document.getElementById('login-modal').classList.remove('hidden');
         }
-
-        function closeLoginModal() {
-            document.getElementById('login-modal').classList.add('hidden');
-        }
+        function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
 
         document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1356,7 +2196,6 @@
                     updateAdminUI(true);
                     closeLoginModal();
                     e.target.reset();
-                    showToast('Demo Admin Login सफल! (लाइव शीट के लिए SCRIPT_URL सेट करें)');
                     openManageModal();
                 } else {
                     showToast('Demo Mode: Username "rahul" और Password "rahul123" डालें।');
@@ -1365,8 +2204,7 @@
             }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying Sheet...</span>`;
-
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying...</span>`;
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -1375,20 +2213,18 @@
                     body: JSON.stringify({ action: 'login', username, password })
                 });
                 const result = await response.json();
-
                 if (result.status === 'success') {
                     adminSession = { username, password };
                     sessionStorage.setItem('rahul_admin_session', JSON.stringify(adminSession));
                     updateAdminUI(true);
                     closeLoginModal();
                     e.target.reset();
-                    showToast(`स्वागत है ${username}! Admin Login सफल रहा।`);
+                    showToast(`स्वागत है ${username}!`);
                     openManageModal();
                 } else {
                     showToast(result.message || 'गलत Username या Password!');
                 }
             } catch (err) {
-                console.error('Login error:', err);
                 showToast('Google Sheet से सत्यापन नहीं हो सका।');
             } finally {
                 submitBtn.disabled = false;
@@ -1401,42 +2237,27 @@
             sessionStorage.removeItem('rahul_admin_session');
             updateAdminUI(false);
             closeManageModal();
-            showToast('आप सफलतापूर्वक Logout हो गए हैं।');
+            showToast('Logout सफल रहा।');
         }
 
         function openManageModal() {
-            if (!adminSession) {
-                openLoginModal();
-                return;
-            }
+            if (!adminSession) { openLoginModal(); return; }
             renderManageList();
             document.getElementById('manage-modal').classList.remove('hidden');
         }
-
-        function closeManageModal() {
-            document.getElementById('manage-modal').classList.add('hidden');
-        }
+        function closeManageModal() { document.getElementById('manage-modal').classList.add('hidden'); }
 
         function toggleFormFields() {
             const type = document.getElementById('song-type').value;
-            const urlLabel = document.getElementById('url-label');
-            const descGroup = document.getElementById('video-desc-group');
-
-            if (type === 'video') {
-                urlLabel.textContent = 'Video URL (YouTube, Google Drive या MP4 लिंक) *';
-                descGroup.classList.remove('hidden');
-            } else {
-                urlLabel.textContent = 'Audio URL (MP3 या Google Drive लिंक)';
-                descGroup.classList.add('hidden');
-            }
+            document.getElementById('url-label').textContent = type === 'video'
+                ? 'Video URL (YouTube, Drive या MP4 लिंक) *'
+                : 'Audio URL (MP3, Drive या Dropbox लिंक)';
+            document.getElementById('video-desc-group').classList.toggle('hidden', type !== 'video');
         }
 
         document.getElementById('add-song-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!adminSession) {
-                showToast('कृपया पहले Admin Login करें।');
-                return;
-            }
+            if (!adminSession) return;
 
             const type = document.getElementById('song-type').value;
             const category = document.getElementById('song-category').value;
@@ -1448,15 +2269,10 @@
             const desc = document.getElementById('song-desc').value.trim();
             const saveBtn = document.getElementById('save-song-btn');
 
-            // कवर फोटो तय करें: पहले कस्टम/Drive लिंक, वरना YouTube थंबनेल, वरना डिफ़ॉल्ट कवर
             let finalThumbnail = normalizeImageUrl(customThumb);
             if (!finalThumbnail) {
                 const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
-                if (ytMatch && ytMatch[1]) {
-                    finalThumbnail = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
-                } else if (type === 'video') {
-                    finalThumbnail = 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80';
-                }
+                if (ytMatch && ytMatch[1]) finalThumbnail = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
             }
 
             const newSongPayload = {
@@ -1474,24 +2290,18 @@
             };
 
             if (!isScriptConfigured()) {
-                if (type === 'audio') {
-                    audioTracks.unshift(newSongPayload);
-                    renderAudioGrid();
-                } else {
-                    videoTracks.unshift(newSongPayload);
-                    renderVideoGrid();
-                }
+                if (type === 'audio') { audioTracks.unshift(newSongPayload); renderAudioGrid(); }
+                else { videoTracks.unshift(newSongPayload); renderVideoGrid(); }
                 updateStats();
                 renderManageList();
                 e.target.reset();
                 toggleFormFields();
-                showToast('Demo Mode: गाना और कवर फोटो जोड़ी गई।');
+                showToast('Demo Mode: गाना जोड़ा गया।');
                 return;
             }
 
             saveBtn.disabled = true;
-            saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Saving to Sheet...</span>`;
-
+            saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Saving...</span>`;
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -1505,9 +2315,8 @@
                     })
                 });
                 const result = await response.json();
-
                 if (result.status === 'success') {
-                    showToast('गाना और कवर फोटो Google Sheet में सेव हो गई है!');
+                    showToast('गाना Google Sheet में सेव हो गया है!');
                     e.target.reset();
                     toggleFormFields();
                     await fetchSongsFromSheet(false);
@@ -1515,7 +2324,6 @@
                     showToast(result.message || 'गाना सेव नहीं हो सका।');
                 }
             } catch (err) {
-                console.error('Add song error:', err);
                 showToast('Google Sheet में सेव करते समय त्रुटि हुई।');
             } finally {
                 saveBtn.disabled = false;
@@ -1526,26 +2334,21 @@
         function renderManageList() {
             const list = document.getElementById('manage-list');
             if (!list) return;
-
             const allItems = [
                 ...audioTracks.map(a => ({ ...a, itemType: 'audio' })),
                 ...videoTracks.map(v => ({ ...v, itemType: 'video' }))
             ];
-
             if (allItems.length === 0) {
                 list.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">कोई गाना उपलब्ध नहीं है।</p>`;
                 return;
             }
-
             list.innerHTML = allItems.map(item => `
                 <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/80 border border-slate-800 text-xs">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="px-2 py-0.5 rounded uppercase font-bold text-[10px] ${item.itemType === 'audio' ? 'bg-cyanNeon/15 text-cyanNeon' : 'bg-magentaWave/15 text-magentaWave'}">
-                            ${item.itemType}
-                        </span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded uppercase font-bold text-[10px] ${item.itemType === 'audio' ? 'bg-cyanNeon/15 text-cyanNeon' : 'bg-magentaWave/15 text-magentaWave'}">${item.itemType}</span>
                         <span class="text-white truncate">${escapeHTML(item.title)}</span>
                     </div>
-                    <button onclick="deleteItem('${escapeHTML(item.itemType)}', '${escapeHTML(item.id)}')" class="text-slate-400 hover:text-red-400 px-2 py-1 transition" title="Delete Song">
+                    <button onclick="deleteItem('${escapeHTML(item.itemType)}', '${escapeHTML(item.id)}')" class="text-slate-400 hover:text-red-400 px-2 py-1 transition">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
@@ -1554,61 +2357,33 @@
 
         async function deleteItem(type, id) {
             if (!adminSession) return;
-
             if (!isScriptConfigured()) {
-                if (type === 'audio') {
-                    audioTracks = audioTracks.filter(a => a.id !== id);
-                    renderAudioGrid();
-                } else {
-                    videoTracks = videoTracks.filter(v => v.id !== id);
-                    renderVideoGrid();
-                }
-                if (currentTrackId === id) {
-                    currentTrackId = null;
-                    pauseAudioInternal();
-                }
+                if (type === 'audio') { audioTracks = audioTracks.filter(a => a.id !== id); renderAudioGrid(); }
+                else { videoTracks = videoTracks.filter(v => v.id !== id); renderVideoGrid(); }
                 updateStats();
                 renderManageList();
-                showToast('Demo Mode: गाना हटा दिया गया।');
                 return;
             }
-
             showToast('Google Sheet से गाना हटाया जा रहा है...');
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'deleteSong',
-                        username: adminSession.username,
-                        password: adminSession.password,
-                        id: id
-                    })
+                    body: JSON.stringify({ action: 'deleteSong', username: adminSession.username, password: adminSession.password, id })
                 });
                 const result = await response.json();
-
                 if (result.status === 'success') {
-                    showToast('गाना Google Sheet से हटा दिया गया है।');
+                    showToast('गाना हटा दिया गया है।');
                     await fetchSongsFromSheet(false);
-                } else {
-                    showToast(result.message || 'गाना हटाने में विफल।');
                 }
             } catch (err) {
-                console.error('Delete song error:', err);
-                showToast('Google Sheet से हटाते समय त्रुटि हुई।');
+                showToast('त्रुटि हुई।');
             }
         }
 
         function exportPlaylistJSON() {
-            const payload = JSON.stringify({ audioTracks, videoTracks }, null, 2);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(payload)
-                    .then(() => showToast('Playlist JSON क्लिपबोर्ड पर कॉपी हो गया!'))
-                    .catch(() => showToast('JSON तैयार है।'));
-            } else {
-                showToast('JSON तैयार है।');
-            }
+            shareText(JSON.stringify({ audioTracks, videoTracks }, null, 2));
         }
 
         function resetDefaultPlaylist() {
@@ -1620,31 +2395,59 @@
             renderAudioGrid();
             renderVideoGrid();
             renderManageList();
-            showToast('डिफ़ॉल्ट डेमो प्लेलिस्ट रीसेट हो गई है।');
+            showToast('डेमो प्लेलिस्ट रीसेट हो गई।');
         }
 
-        // ==========================================
-        // 9. CONTACT MODAL
-        // ==========================================
-        function openContactModal() {
-            document.getElementById('contact-modal').classList.remove('hidden');
+        // Contact & WhatsApp Modal
+        function openContactModal() { document.getElementById('contact-modal').classList.remove('hidden'); }
+        function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
+
+        function sendRequestViaWhatsApp() {
+            const name = document.getElementById('sender-name').value.trim() || 'एक श्रोता';
+            const msg = document.getElementById('sender-msg').value.trim();
+            if (!msg) { showToast('कृपया पहले संदेश या गाने की फरमाइश लिखें।'); return; }
+            const text = encodeURIComponent(`नमस्ते राहुल जी (Rising Star Vocal Studio)!\nनाम: ${name}\nसंदेश / Song Request: ${msg}`);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
         }
 
-        function closeContactModal() {
-            document.getElementById('contact-modal').classList.add('hidden');
-        }
-
-        document.getElementById('contact-form').addEventListener('submit', (e) => {
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('sender-name').value.trim();
+            const phone = document.getElementById('sender-phone').value.trim();
             const msg = document.getElementById('sender-msg').value.trim();
-            closeContactModal();
-            e.target.reset();
-            showToast(`धन्यवाद ${name}! आपका संदेश ("${msg.slice(0, 35)}${msg.length > 35 ? '...' : ''}") दर्ज कर लिया गया है।`);
+            const btn = document.getElementById('submit-request-btn');
+
+            if (!isScriptConfigured()) {
+                closeContactModal();
+                e.target.reset();
+                showToast(`धन्यवाद ${name}! आपकी फरमाइश दर्ज कर ली गई है।`);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'songRequest', name, phone, message: msg })
+                });
+                closeContactModal();
+                e.target.reset();
+                showToast(`धन्यवाद ${name}! आपकी फरमाइश Google Sheet में सेव हो गई है।`);
+            } catch (err) {
+                closeContactModal();
+                e.target.reset();
+                showToast(`धन्यवाद ${name}! आपका संदेश दर्ज कर लिया गया है।`);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save Request`;
+            }
         });
 
         // ==========================================
-        // 10. HERO EQUALIZER VISUALIZER
+        // 11. HERO EQUALIZER VISUALIZER
         // ==========================================
         function initHeroVisualizer() {
             const canvas = document.getElementById('heroVisualizer');
@@ -1658,7 +2461,6 @@
                 canvas.height = Math.max(1, rect.height * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
-
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
 
@@ -1672,12 +2474,26 @@
                 const gap = 4;
                 const barWidth = Math.max(3, (w - gap * (count + 1)) / count);
 
-                for (let i = 0; i < count; i++) {
-                    const target = isPlaying
-                        ? 10 + Math.sin(Date.now() * 0.008 + i * 0.45) * 18 + Math.random() * 24
-                        : 6 + Math.sin(Date.now() * 0.002 + i * 0.35) * 4;
-                    visualizerBars[i] += (target - visualizerBars[i]) * 0.18;
+                let hasLiveSignal = false;
+                if (isPlaying && useRealFrequency && analyserNode && frequencyData && !isUsingSynthFallback) {
+                    analyserNode.getByteFrequencyData(frequencyData);
+                    for (let k = 0; k < 16; k++) {
+                        if (frequencyData[k] > 5) { hasLiveSignal = true; break; }
+                    }
+                }
 
+                for (let i = 0; i < count; i++) {
+                    let target;
+                    if (isPlaying && hasLiveSignal) {
+                        const binIndex = Math.min(frequencyData.length - 1, Math.floor((i / count) * (frequencyData.length * 0.75)));
+                        target = 6 + (frequencyData[binIndex] / 255) * (h - 14);
+                    } else if (isPlaying) {
+                        target = 10 + Math.sin(Date.now() * 0.008 + i * 0.45) * 16 + Math.random() * 20;
+                    } else {
+                        target = 6 + Math.sin(Date.now() * 0.002 + i * 0.35) * 4;
+                    }
+
+                    visualizerBars[i] += (target - visualizerBars[i]) * 0.22;
                     const barHeight = Math.max(4, Math.min(h - 10, visualizerBars[i]));
                     const x = gap + i * (barWidth + gap);
                     const y = (h - barHeight) / 2;
@@ -1685,7 +2501,6 @@
                     const grad = ctx.createLinearGradient(0, y, 0, y + barHeight);
                     grad.addColorStop(0, '#00f3ff');
                     grad.addColorStop(1, '#d946ef');
-
                     ctx.fillStyle = grad;
                     ctx.beginPath();
                     ctx.roundRect(x, y, barWidth, barHeight, 4);
@@ -1694,15 +2509,16 @@
 
                 requestAnimationFrame(draw);
             }
-
             requestAnimationFrame(draw);
         }
 
-        // Initialize App on DOM Ready
+        // Initialize Everything
         document.addEventListener('DOMContentLoaded', () => {
             checkAdminSession();
             fetchSongsFromSheet(false);
             initHeroVisualizer();
+            initReelCanvasLoop();
+            renderTanpuraScales();
         });
     </script>
 </body>

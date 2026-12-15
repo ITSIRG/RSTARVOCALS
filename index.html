@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAHUL | Vocal Artist & Karaoke Performer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Rajdhani, Inter & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'Noto Sans Devanagari', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050811',
+                        slateDark: '#0b1120',
+                        cyanNeon: '#00f3ff',
+                        cyanSky: '#38bdf8',
+                        magentaWave: '#d946ef',
+                        purplePulse: '#8b5cf6',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050811;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(11, 17, 32, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 243, 255, 0.45);
+            box-shadow: 0 12px 40px -10px rgba(0, 243, 255, 0.2);
+        }
+
+        .glass-nav {
+            background: rgba(5, 8, 17, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 18px rgba(0, 243, 255, 0.45);
+        }
+
+        .neon-glow-btn {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+        .neon-glow-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.65);
+            transform: translateY(-2px);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.25);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -4px;
+            background-color: #00f3ff;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00f3ff;
+        }
+
+        .eq-bar {
+            width: 3px;
+            background: linear-gradient(to top, #38bdf8, #d946ef);
+            border-radius: 999px;
+            animation: eqPulse 0.8s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+
+        @keyframes eqPulse {
+            0% { height: 4px; }
+            100% { height: 18px; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyanNeon selection:text-obsidian pb-28">
+
+    <!-- Background Ambient Glow Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyanSky/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-magentaWave/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-purplePulse/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-cyanSky to-magentaWave p-[2px] shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition">
+                    <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-microphone-lines text-cyanNeon text-lg"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-orbitron font-bold text-xl sm:text-2xl tracking-wider text-white group-hover:text-cyanNeon transition">RISING STAR</span>
+                    <span class="hidden sm:inline-block text-xs font-rajdhani uppercase tracking-widest text-cyanSky ml-2 px-2 py-0.5 rounded-full bg-cyanSky/10 border border-cyanSky/20">Vocal Studio</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-rajdhani text-lg font-semibold tracking-wide">
+                <a href="#audio-section" class="text-slate-300 hover:text-cyanNeon transition">Audio Songs</a>
+                <a href="#video-section" class="text-slate-300 hover:text-cyanNeon transition">Video Songs</a>
+                <a href="#about-section" class="text-slate-300 hover:text-cyanNeon transition">About Me</a>
+                <a href="#contact-section" class="text-slate-300 hover:text-cyanNeon transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="admin-login-btn" onclick="openLoginModal()" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark/90 hover:bg-slate-800 text-slate-300 hover:text-cyanNeon border border-slate-700/80 transition flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-cyanSky"></i>
+                    <span>Admin Login</span>
+                </button>
+
+                <div id="admin-controls" class="hidden flex items-center gap-2">
+                    <button onclick="openManageModal()" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>+ Add / Manage Songs</span>
+                    </button>
+                    <button onclick="adminLogout()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition flex items-center gap-1.5" title="Admin Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyanNeon to-magentaWave"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon text-xs sm:text-sm font-rajdhani font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyanNeon animate-ping"></span>
+                        Soulful Melodies & Karaoke Covers
+                    </div>
+
+                    <h1 class="font-orbitron text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                        RISING STAR <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanNeon via-cyanSky to-magentaWave neon-text-cyan text-2xl sm:text-4xl lg:text-5xl">
+                            Vocal Studio
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        नमस्ते! मैं <strong class="text-white">राहुल (RAHUL)</strong> हूँ। संगीत मेरी आत्मा है और Karaoke ट्रैक के साथ दिल को छू लेने वाले सदाबहार और रोमांटिक गीतों को अपनी आवाज़ देना मेरा जुनून है। यहाँ आप मेरे गाए हुए चुनिंदा <span class="text-cyanSky font-medium">Audio</span> और <span class="text-magentaWave font-medium">Video</span> गीतों का आनंद ले सकते हैं।
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#audio-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-sm tracking-wider neon-glow-btn flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-headphones text-lg"></i>
+                            <span>Listen Audio Tracks</span>
+                        </a>
+                        <a href="#video-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slateDark/80 hover:bg-magentaWave/20 text-white border border-magentaWave/40 font-orbitron font-semibold text-sm tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-circle-play text-magentaWave text-lg"></i>
+                            <span>Watch Video Songs</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div id="stat-audio-count" class="font-orbitron text-2xl sm:text-3xl font-bold text-cyanNeon">00</div>
+                            <div class="text-xs sm:text-sm text-slate-400 font-rajdhani">Audio Covers</div>
+                        </div>
+                        <div>
+                            <div id="stat-video-count" class="font-orbitron text-2xl sm:text-3xl font-bold text-magentaWave">00</div>
+                            <div class="text-xs sm:text-sm text-slate-400 font-rajdhani">Video Songs</div>
+                        </div>
+                        <div>
+                            <div class="font-orbitron text-2xl sm:text-3xl font-bold text-purplePulse">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 font-rajdhani">Live Passion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Dynamic Audio Visualizer & Singer Emblem -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative w-full max-w-sm aspect-square rounded-3xl bg-gradient-to-b from-slateDark to-obsidian border border-cyanSky/25 p-6 flex flex-col items-center justify-between shadow-2xl">
+                        <div class="w-full flex items-center justify-between text-xs font-rajdhani text-slate-400">
+                            <span class="flex items-center gap-1.5 text-cyanNeon">
+                                <i class="fa-solid fa-wave-square"></i> VOCAL STUDIO
+                            </span>
+                            <span id="hero-player-status">READY TO PLAY</span>
+                        </div>
+
+                        <div class="relative my-4">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-cyanNeon/20 via-purplePulse/20 to-magentaWave/20 border border-cyanNeon/40 flex items-center justify-center animate-float shadow-[0_0_45px_rgba(0,243,255,0.25)]">
+                                <i class="fa-solid fa-microphone-lines text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-white via-cyanNeon to-magentaWave"></i>
+                            </div>
+                        </div>
+
+                        <div class="w-full">
+                            <canvas id="heroVisualizer" class="w-full h-20 rounded-xl bg-obsidian/70 border border-slate-800/80"></canvas>
+                            <p id="hero-now-playing" class="text-center text-xs sm:text-sm font-rajdhani text-cyanSky mt-2 truncate">
+                                नीचे दिए किसी भी गाने पर Click करके सुनें
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUDIO TRACKS SECTION -->
+    <section id="audio-section" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="text-cyanNeon font-rajdhani font-bold tracking-widest uppercase text-sm mb-1">
+                    <i class="fa-solid fa-music mr-1"></i> Studio & Karaoke Recordings
+                </div>
+                <h2 class="font-orbitron text-2xl sm:text-4xl font-bold text-white">
+                    Audio Songs <span class="text-slate-400 font-rajdhani text-xl sm:text-2xl font-normal">(ऑडियो गीत)</span>
+                </h2>
+            </div>
+
+            <div id="audio-filters" class="flex flex-wrap gap-2">
+                <button data-filter="All" onclick="setAudioFilter('All')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon text-obsidian transition">All</button>
+                <button data-filter="Romantic" onclick="setAudioFilter('Romantic')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">Romantic</button>
+                <button data-filter="90s Classics" onclick="setAudioFilter('90s Classics')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">90s Classics</button>
+                <button data-filter="Unplugged" onclick="setAudioFilter('Unplugged')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition">Unplugged</button>
+            </div>
+        </div>
+
+        <div id="audio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- VIDEO SONGS SECTION -->
+    <section id="video-section" class="relative z-10 py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="text-magentaWave font-rajdhani font-bold tracking-widest uppercase text-sm mb-1">
+                    <i class="fa-solid fa-video mr-1"></i> Live Performance & Video Covers
+                </div>
+                <h2 class="font-orbitron text-2xl sm:text-4xl font-bold text-white">
+                    Video Songs <span class="text-slate-400 font-rajdhani text-xl sm:text-2xl font-normal">(वीडियो सांग्स)</span>
+                </h2>
+            </div>
+            <p class="text-sm text-slate-400 font-rajdhani">किसी भी वीडियो कार्ड पर क्लिक करके Cinema Mode में देखें</p>
+        </div>
+
+        <div id="cinema-player-wrapper" class="hidden mb-10 glass-card rounded-3xl p-4 sm:p-6 border border-magentaWave/40">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-3 py-1 rounded-full bg-magentaWave/20 text-magentaWave text-xs font-orbitron font-bold flex-shrink-0">NOW WATCHING</span>
+                    <h3 id="cinema-title" class="font-rajdhani text-lg sm:text-2xl font-bold text-white truncate">Video Title</h3>
+                </div>
+                <button onclick="closeCinemaPlayer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition flex-shrink-0" title="Close Video">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="cinema-embed-container" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800"></div>
+            <p id="cinema-desc" class="mt-3 text-sm text-slate-300"></p>
+        </div>
+
+        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ABOUT & VOCAL JOURNEY SECTION -->
+    <section id="about-section" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+                <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white">
+                    About <span class="text-cyanNeon">RISING STAR</span>
+                </h2>
+                <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                    संगीत मेरे लिए केवल शौक नहीं बल्कि श्रोताओं से जुड़ने का सबसे खूबसूरत माध्यम है। मैं <strong class="text-cyanSky">Karaoke Tracks</strong> पर हिंदी सिनेमा के क्लासिक नग़मे, 90 के दशक के सदाबहार गीत और आज के रोमांटिक गानों को पूरी शिद्दत और सुरों की गहराई के साथ गाने का प्रयास करता हूँ।
+                </p>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    आप मेरे इन गानों को अपने दोस्तों और परिवार के साथ शेयर करें और अपना प्यार व आशीर्वाद बनाए रखें। लाइव इवेंट्स, म्यूजिकल नाइट्स या कोलैबोरेशन के लिए नीचे दिए गए माध्यमों से संपर्क करें।
+                </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col gap-3">
+                <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyanNeon/15 text-cyanNeon flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <div>
+                        <div class="font-rajdhani font-bold text-white text-lg">Karaoke Specialist</div>
+                        <div class="text-xs text-slate-400">Bollywood Retro & Modern Hits</div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-magentaWave/15 text-magentaWave flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <div class="font-rajdhani font-bold text-white text-lg">Soulful Vocals</div>
+                        <div class="text-xs text-slate-400">Heartfelt Melodies for Every Mood</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & SOCIAL FOOTER -->
+    <footer id="contact-section" class="relative z-10 pt-10 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center space-y-6">
+            <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white">
+                Connect & Collaborate <span class="block sm:inline text-cyanSky font-rajdhani text-xl">(संपर्क करें)</span>
+            </h2>
+            <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
+                गाने पसंद आए हों तो सोशल मीडिया पर जुड़ें या अपने सुझाव और फरमाइश (Song Request) भेजें!
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://youtube.com/@rstarvocals" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-red-600/15 hover:bg-red-600/30 border border-red-500/30 text-red-400 font-semibold text-sm flex items-center gap-2.5 transition">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                    <span>YouTube Channel</span>
+                </a>
+                <a href="https://instagram.com/@rstarvocals" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-pink-600/15 hover:bg-pink-600/30 border border-pink-500/30 text-pink-400 font-semibold text-sm flex items-center gap-2.5 transition">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span>Instagram</span>
+                </a>
+                <button onclick="openContactModal()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-obsidian font-bold text-sm flex items-center gap-2.5 shadow-lg shadow-emerald-500/20 hover:scale-105 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Send Song Request / Message</span>
+                </button>
+            </div>
+
+            <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 Rising Star Vocal Studio . All Rights Reserved.</p>
+                <div class="flex items-center gap-4">
+                    <span id="sheet-sync-badge" class="text-slate-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-database text-cyanSky"></i> Demo Mode (Configure SCRIPT_URL)
+                    </span>
+                    <button onclick="openLoginModal()" class="text-slate-500 hover:text-cyanSky transition" title="Admin Access">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: ADMIN LOGIN -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cyanNeon/40 relative">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyanNeon/15 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-orbitron text-lg sm:text-xl font-bold text-white">Admin Login</h3>
+                        <p class="text-xs text-slate-400">केवल (Admin) के लिए लॉगिन</p>
+                    </div>
+                </div>
+                <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Admin Username / ID</label>
+                    <input type="text" id="login-username" required placeholder="Enter Admin ID" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Password (Google Sheet Verified)</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-sm neon-glow-btn flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-unlock-keyhole"></i>
+                    <span>Verify & Login</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / MANAGE SONGS -->
+    <div id="manage-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-cyanNeon/40 relative my-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-orbitron uppercase">Admin Authenticated</span>
+                    </div>
+                    <h3 class="font-orbitron text-xl sm:text-2xl font-bold text-white mt-1">Manage Your Songs</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">अपने नए Audio (MP3/Drive) या Video (YouTube/Drive/MP4) गाने और कवर फोटो यहाँ जोड़ें</p>
+                </div>
+                <button onclick="closeManageModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="add-song-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Song Type (प्रकार)</label>
+                        <select id="song-type" onchange="toggleFormFields()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                            <option value="audio">Audio Song (MP3 / Google Drive)</option>
+                            <option value="video">Video Song (YouTube / Google Drive / MP4)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Category (श्रेणी)</label>
+                        <select id="song-category" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                            <option value="Romantic">Romantic</option>
+                            <option value="90s Classics">90s Classics</option>
+                            <option value="Unplugged">Unplugged</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Song Title (गाने का नाम) *</label>
+                        <input type="text" id="song-title" required placeholder="उदा. पल पल दिल के पास (Cover)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Singer / Karaoke Credits *</label>
+                        <input type="text" id="song-credits" required placeholder="उदा. Vocal: RAHUL • Kishore Kumar" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label id="url-label" class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Audio URL (MP3 या Google Drive लिंक)</label>
+                        <input type="url" id="song-url" placeholder="https://drive.google.com/file/d/... या MP3/YouTube लिंक" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Duration (अवधि)</label>
+                        <input type="text" id="song-duration" placeholder="03:45" value="03:45" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Cover Photo / Thumbnail URL (Google Drive या Image लिंक - Optional)</label>
+                    <input type="url" id="song-thumbnail" placeholder="https://drive.google.com/file/d/... (खाली छोड़ने पर ऑटो-कवर लगेगा)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+
+                <div id="video-desc-group" class="hidden">
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Short Description (वीडियो के बारे में)</label>
+                    <input type="text" id="song-desc" placeholder="Live Karaoke performance recorded at home studio..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button type="submit" id="save-song-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-bold text-sm hover:opacity-90 transition flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Add / Save Song</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" onclick="fetchSongsFromSheet(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyanSky text-xs font-semibold border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate mr-1"></i> Refresh
+                        </button>
+                        <button type="button" onclick="exportPlaylistJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyanSky text-xs font-semibold border border-slate-700 transition">
+                            <i class="fa-solid fa-copy mr-1"></i> Copy JSON
+                        </button>
+                        <button type="button" onclick="resetDefaultPlaylist()" class="px-3.5 py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/50 text-red-300 text-xs border border-red-800/50 transition">
+                            Reset Demo
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-slate-800">
+                <h4 class="text-xs font-rajdhani uppercase tracking-wider text-slate-400 mb-3">Saved Songs List (हटाने के लिए Trash पर क्लिक करें)</h4>
+                <div id="manage-list" class="max-h-44 overflow-y-auto space-y-2 pr-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONTACT / SONG REQUEST -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emerald-500/40 relative">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-orbitron text-xl font-bold text-white">Send Message to Rahul</h3>
+                <button onclick="closeContactModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">आपका नाम (Your Name)</label>
+                    <input type="text" id="sender-name" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">आपका संदेश या गाने की फरमाइश (Message / Song Request)</label>
+                    <textarea id="sender-msg" rows="3" required placeholder="राहुल जी, कृपया अगला गाना यह गाएं..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-obsidian font-bold text-sm hover:opacity-95 transition">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STICKY BOTTOM AUDIO PLAYER BAR -->
+    <div id="sticky-player" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-cyanNeon/30 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.7)] transition-transform duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-1/3">
+                <div id="player-disc" class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyanNeon to-magentaWave p-[2px] flex-shrink-0 overflow-hidden">
+                    <div id="player-disc-inner" class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-music text-cyanNeon"></i>
+                    </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div id="player-title" class="font-rajdhani font-bold text-white text-base truncate">Select a Song to Play</div>
+                    <div id="player-subtitle" class="text-xs text-cyanSky truncate">RAHUL • Karaoke Vocal Cover</div>
+                </div>
+                <button id="mobile-play-btn" onclick="togglePlayPause()" class="sm:hidden w-10 h-10 rounded-full bg-cyanNeon text-obsidian flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center w-full sm:w-1/3 gap-1">
+                <div class="hidden sm:flex items-center gap-5">
+                    <button onclick="playPrevTrack()" class="text-slate-400 hover:text-white transition" title="Previous">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button id="main-play-btn" onclick="togglePlayPause()" class="w-10 h-10 rounded-full bg-cyanNeon hover:bg-cyanSky text-obsidian flex items-center justify-center shadow-lg shadow-cyanNeon/30 transition">
+                        <i class="fa-solid fa-play ml-0.5"></i>
+                    </button>
+                    <button onclick="playNextTrack()" class="text-slate-400 hover:text-white transition" title="Next">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                </div>
+                <div class="w-full flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                    <span id="current-time">0:00</span>
+                    <input type="range" id="seek-slider" min="0" max="100" value="0" class="flex-1">
+                    <span id="total-duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center justify-end gap-4 w-1/3">
+                <div class="flex items-center gap-2 w-28">
+                    <i id="volume-icon" class="fa-solid fa-volume-high text-slate-400 text-sm"></i>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.85" class="w-full">
+                </div>
+                <button onclick="shareCurrentTrack()" class="px-3 py-1.5 rounded-xl bg-slateDark hover:bg-cyanSky/20 border border-slate-700 text-xs text-cyanSky flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-share-nodes"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // =========================================================================
+        // 0. GOOGLE APPS SCRIPT WEB APP URL CONFIGURATION
+        // =========================================================================
+        // अपना Deploy किया हुआ Web App URL यहाँ डालें (उदा. https://script.google.com/macros/s/AKfycb.../exec)
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxSmQbdn7PHknjAKRAHlFHudbRsuQ1WQ6avy0bN-YvLEp4hFFCStHJY_i9TC_7lTCr/exec';
+
+        // ==========================================
+        // 1. FALLBACK SAMPLE DATA
+        // ==========================================
+        const DEFAULT_AUDIO_TRACKS = [
+            {
+                id: 'a1',
+                title: 'पल पल दिल के पास (Pal Pal Dil Ke Paas)',
+                credits: 'Vocal: RAHUL • Kishore Kumar Karaoke Cover',
+                category: '90s Classics',
+                duration: '03:45',
+                url: '',
+                thumbnail: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80',
+                likes: 42
+            },
+            {
+                id: 'a2',
+                title: 'तुम ही हो (Tum Hi Ho - Unplugged)',
+                credits: 'Vocal: RAHUL • Arijit Singh Soulful Karaoke',
+                category: 'Romantic',
+                duration: '04:12',
+                url: '',
+                thumbnail: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80',
+                likes: 68
+            },
+            {
+                id: 'a3',
+                title: 'अभी ना जाओ छोड़ कर (Abhi Na Jao Chhod Kar)',
+                credits: 'Vocal: RAHUL • Mohd. Rafi Evergreen Tribute',
+                category: '90s Classics',
+                duration: '03:58',
+                url: '',
+                thumbnail: '',
+                likes: 54
+            },
+            {
+                id: 'a4',
+                title: 'केसरिया तेरा इश्क़ है पिया (Kesariya Cover)',
+                credits: 'Vocal: RAHUL • Acoustic Karaoke Session',
+                category: 'Unplugged',
+                duration: '03:20',
+                url: '',
+                thumbnail: '',
+                likes: 39
+            }
+        ];
+
+        const DEFAULT_VIDEO_TRACKS = [
+            {
+                id: 'v1',
+                title: 'मेरे महबूब क़यामत होगी | Live Karaoke Video Cover by RAHUL',
+                credits: 'RAHUL Vocal Studio • Retro Classic Series',
+                category: '90s Classics',
+                description: 'किशोर दा के इस अमर गीत को Karaoke ट्रैक पर गाने की एक छोटी सी कोशिश। हेडफ़ोन लगाकर सुनें!',
+                thumbnail: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://www.youtube.com/embed/jfKfPfyJRdk'
+            },
+            {
+                id: 'v2',
+                title: 'अगर तुम साथ हो (Agar Tum Saath Ho) | Heartfelt Vocal Cover',
+                credits: 'RAHUL • Midnight Karaoke Sessions',
+                category: 'Romantic',
+                description: 'दिल को छू लेने वाले इस रोमांटिक नग़मे की लाइव वीडियो रिकॉर्डिंग।',
+                thumbnail: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://www.youtube.com/embed/5qap5aO4i9A'
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE & PLAYER VARIABLES
+        // ==========================================
+        let audioTracks = [];
+        let videoTracks = [];
+        let currentFilter = 'All';
+        let currentTrackId = null;
+        let isPlaying = false;
+        let adminSession = null;
+
+        const htmlAudio = new Audio();
+        htmlAudio.crossOrigin = 'anonymous';
+        let synthInterval = null;
+        let demoProgress = 0;
+        let demoDuration = 180;
+        let isUsingSynthFallback = false;
+        let visualizerBars = new Array(36).fill(6);
+
+       // ==========================================
+        // 3. UTILITIES (GOOGLE DRIVE & DROPBOX SUPPORT)
+        // ==========================================
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        }
+
+        function formatTime(sec) {
+            const total = Math.max(0, Math.floor(Number(sec) || 0));
+            const mins = Math.floor(total / 60);
+            const secs = total % 60;
+            return `${mins}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function parseDurationToSeconds(durStr) {
+            if (!durStr || typeof durStr !== 'string') return 180;
+            const parts = durStr.split(':').map(Number);
+            if (parts.length === 2 && !parts.some(isNaN)) {
+                return parts[0] * 60 + parts[1];
+            }
+            return 180;
+        }
+
+        function extractDriveFileId(url) {
+            if (!url) return null;
+            const match = String(url).trim().match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=[^&]+&)?id=)([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        // Dropbox शेयर लिंक (?dl=0 आदि) को Direct Stream / Image URL में बदलता है
+        function normalizeDropboxDirectUrl(url) {
+            if (!url) return '';
+            let trimmed = String(url).trim();
+            if (!/dropbox\.com/i.test(trimmed)) return trimmed;
+
+            trimmed = trimmed.replace(/^https?:\/\/(www\.)?dropbox\.com/i, 'https://dl.dropboxusercontent.com');
+
+            if (/[?&]dl=\d/i.test(trimmed)) {
+                trimmed = trimmed.replace(/([?&])dl=\d/i, '$1raw=1');
+            } else if (!/[?&]raw=\d/i.test(trimmed)) {
+                trimmed += (trimmed.includes('?') ? '&' : '?') + 'raw=1';
+            }
+            return trimmed;
+        }
+
+        // Google Drive या Dropbox Audio/MP3 लिंक को Direct Stream URL में बदलता है
+        function normalizeAudioUrl(url) {
+            if (!url) return '';
+            const trimmed = String(url).trim();
+            const driveId = extractDriveFileId(trimmed);
+            if (driveId) {
+                return `https://drive.google.com/uc?export=download&id=${driveId}`;
+            }
+            return normalizeDropboxDirectUrl(trimmed);
+        }
+
+        // Google Drive या Dropbox Cover Photo लिंक को Direct Image URL में बदलता है
+        function normalizeImageUrl(url) {
+            if (!url) return '';
+            const trimmed = String(url).trim();
+            const driveId = extractDriveFileId(trimmed);
+            if (driveId) {
+                return `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
+            }
+            return normalizeDropboxDirectUrl(trimmed);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'glass-card px-4 py-3 rounded-2xl border border-cyanNeon/40 text-xs sm:text-sm text-white shadow-xl flex items-center gap-2.5 max-w-sm';
+            toast.innerHTML = `<i class="fa-solid fa-bell text-cyanNeon"></i><span>${escapeHTML(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function isScriptConfigured() {
+            return typeof SCRIPT_URL === 'string' &&
+                /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec/.test(SCRIPT_URL.trim());
+        }
+        // ==========================================
+        // 4. GOOGLE SHEET SYNC & STATS
+        // ==========================================
+        function showLoadingSkeletons() {
+            const audioGrid = document.getElementById('audio-grid');
+            const videoGrid = document.getElementById('video-grid');
+            if (audioGrid) {
+                audioGrid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-cyanSky">
+                        <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                        <p class="font-rajdhani text-base">Google Sheet से ऑडियो गाने लोड हो रहे हैं...</p>
+                    </div>`;
+            }
+            if (videoGrid) {
+                videoGrid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-magentaWave">
+                        <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                        <p class="font-rajdhani text-base">Google Sheet से वीडियो गाने लोड हो रहे हैं...</p>
+                    </div>`;
+            }
+        }
+
+        function applySongsData(songsList) {
+            const normalizedSongs = songsList.map(s => ({
+                ...s,
+                type: String(s.type || (s.videoUrl ? 'video' : 'audio')).trim().toLowerCase(),
+                url: normalizeAudioUrl(s.url),
+                videoUrl: String(s.videoUrl || '').trim(),
+                thumbnail: normalizeImageUrl(s.thumbnail)
+            }));
+
+            audioTracks = normalizedSongs.filter(s => s.type === 'audio');
+            videoTracks = normalizedSongs.filter(s => s.type === 'video');
+
+            updateStats();
+            renderAudioGrid();
+            renderVideoGrid();
+            if (adminSession) renderManageList();
+        }
+
+        async function fetchSongsFromSheet(showNotification = false) {
+            const syncBadge = document.getElementById('sheet-sync-badge');
+
+            if (!isScriptConfigured()) {
+                audioTracks = [...DEFAULT_AUDIO_TRACKS];
+                videoTracks = [...DEFAULT_VIDEO_TRACKS];
+                updateStats();
+                renderAudioGrid();
+                renderVideoGrid();
+                if (syncBadge) {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-circle-info text-amber-400"></i> Demo Mode (Configure SCRIPT_URL)`;
+                }
+                if (showNotification) showToast('Demo Mode सक्रिय है। लाइव Google Sheet के लिए SCRIPT_URL सेट करें।');
+                return;
+            }
+
+            const cachedSongs = localStorage.getItem('rahul_cached_songs');
+            if (cachedSongs) {
+                try {
+                    const parsed = JSON.parse(cachedSongs);
+                    if (Array.isArray(parsed)) applySongsData(parsed);
+                } catch (e) {}
+            } else {
+                showLoadingSkeletons();
+            }
+
+            try {
+                if (syncBadge) {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-cyanNeon"></i> Syncing Google Sheet...`;
+                }
+
+                const response = await fetch(`${SCRIPT_URL}?action=getSongs&t=${Date.now()}`, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                const result = await response.json();
+
+                if (result.status === 'success' && Array.isArray(result.songs)) {
+                    localStorage.setItem('rahul_cached_songs', JSON.stringify(result.songs));
+                    applySongsData(result.songs);
+
+                    if (syncBadge) {
+                        syncBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> Live Google Sheet Connected`;
+                    }
+                    if (showNotification) showToast('Google Sheet से सभी गाने अपडेट हो गए हैं!');
+                } else {
+                    throw new Error(result.message || 'Invalid response from sheet');
+                }
+            } catch (err) {
+                console.error('Google Sheet fetch error:', err);
+                if (syncBadge) {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i> Sheet Sync Error`;
+                }
+                if (audioTracks.length === 0 && videoTracks.length === 0) {
+                    audioTracks = [...DEFAULT_AUDIO_TRACKS];
+                    videoTracks = [...DEFAULT_VIDEO_TRACKS];
+                    updateStats();
+                    renderAudioGrid();
+                    renderVideoGrid();
+                }
+                if (showNotification) showToast('Google Sheet से डेटा लोड करने में समस्या आई।');
+            }
+        }
+
+        function updateStats() {
+            const audioStatEl = document.getElementById('stat-audio-count');
+            const videoStatEl = document.getElementById('stat-video-count');
+            if (audioStatEl) audioStatEl.textContent = String(audioTracks.length).padStart(2, '0');
+            if (videoStatEl) videoStatEl.textContent = String(videoTracks.length).padStart(2, '0');
+        }
+
+// ==========================================
+        // 5. AUDIO & VIDEO RENDERING + FILTERS
+        // ==========================================
+        function setAudioFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('#audio-filters .filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === filter;
+                btn.className = isActive
+                    ? 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyanNeon text-obsidian transition'
+                    : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark text-slate-300 border border-slate-700 hover:border-cyanNeon transition';
+            });
+            renderAudioGrid();
+        }
+
+        function getFilteredAudioTracks() {
+            if (currentFilter === 'All') return audioTracks;
+            return audioTracks.filter(t => String(t.category).toLowerCase() === currentFilter.toLowerCase());
+        }
+
+        function renderAudioGrid() {
+            const grid = document.getElementById('audio-grid');
+            if (!grid) return;
+
+            const tracks = getFilteredAudioTracks();
+            if (tracks.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400">
+                        इस श्रेणी में अभी कोई ऑडियो गीत उपलब्ध नहीं है।
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = tracks.map(track => {
+                const activeTrack = track.id === currentTrackId && isPlaying;
+                const coverImg = normalizeImageUrl(track.thumbnail);
+
+                const leftMediaHtml = coverImg
+                    ? `<div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border border-cyanSky/30 group">
+                           <img src="${escapeHTML(coverImg)}" alt="${escapeHTML(track.title)}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                           <button onclick="playAudioById('${escapeHTML(track.id)}')" class="absolute inset-0 bg-obsidian/55 hover:bg-obsidian/35 text-cyanNeon flex items-center justify-center transition" title="Play Song">
+                               <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-0.5'} text-base"></i>
+                           </button>
+                       </div>`
+                    : `<button onclick="playAudioById('${escapeHTML(track.id)}')" class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyanNeon to-cyanSky text-obsidian flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyanNeon/20 hover:scale-105 transition" title="Play Song">
+                           <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-0.5'}"></i>
+                       </button>`;
+
+                return `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition ${activeTrack ? 'border-cyanNeon/70' : ''}">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                ${leftMediaHtml}
+                                <div class="min-w-0">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-rajdhani font-semibold bg-cyanSky/10 text-cyanSky border border-cyanSky/20 mb-1">
+                                        ${escapeHTML(track.category || 'Karaoke')}
+                                    </span>
+                                    <h3 class="font-rajdhani font-bold text-lg text-white leading-snug truncate">${escapeHTML(track.title)}</h3>
+                                    <p class="text-xs text-slate-400 truncate">${escapeHTML(track.credits || 'Vocal: RAHUL')}</p>
+                                </div>
+                            </div>
+                            ${activeTrack ? `
+                                <div class="flex items-end gap-1 h-5 flex-shrink-0" aria-hidden="true">
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                </div>` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+                            <span class="font-mono"><i class="fa-regular fa-clock mr-1 text-cyanSky"></i>${escapeHTML(track.duration || '03:45')}</span>
+                            <div class="flex items-center gap-3">
+                                <button onclick="toggleLike('${escapeHTML(track.id)}')" class="hover:text-pink-400 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-heart text-pink-500"></i>
+                                    <span>${Number(track.likes) || 0}</span>
+                                </button>
+                                <button onclick="shareTrackById('${escapeHTML(track.id)}')" class="hover:text-cyanNeon transition flex items-center gap-1" title="Share">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function getEmbedVideoUrl(rawUrl) {
+            if (!rawUrl) return '';
+            const trimmed = String(rawUrl).trim();
+            const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch && ytMatch[1]) {
+                return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+            }
+            const driveId = extractDriveFileId(trimmed);
+            if (driveId) {
+                return `https://drive.google.com/file/d/${driveId}/preview`;
+            }
+            return normalizeDropboxDirectUrl(trimmed);
+        }
+
+        function renderVideoGrid() {
+            const grid = document.getElementById('video-grid');
+            if (!grid) return;
+
+            if (videoTracks.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400">
+                        अभी कोई वीडियो गीत उपलब्ध नहीं है।
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = videoTracks.map(video => {
+                const thumb = normalizeImageUrl(video.thumbnail) || 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80';
+                return `
+                    <div onclick="openCinemaVideo('${escapeHTML(video.id)}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group transition flex flex-col">
+                        <div class="relative aspect-video bg-black overflow-hidden">
+                            <img src="${escapeHTML(thumb)}" alt="${escapeHTML(video.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-magentaWave/90 text-white flex items-center justify-center shadow-lg shadow-magentaWave/40 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play text-xl ml-0.5"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 border border-magentaWave/40 text-magentaWave text-xs font-rajdhani font-semibold">
+                                ${escapeHTML(video.category || 'Video Cover')}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-rajdhani font-bold text-xl text-white group-hover:text-magentaWave transition line-clamp-1">${escapeHTML(video.title)}</h3>
+                            <p class="text-xs text-cyanSky">${escapeHTML(video.credits || 'RAHUL Vocal Studio')}</p>
+                            <p class="text-xs text-slate-400 line-clamp-2">${escapeHTML(video.description || '')}</p>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function openCinemaVideo(videoId) {
+            const video = videoTracks.find(v => v.id === videoId);
+            if (!video) return;
+
+            if (isPlaying) pauseAudioInternal();
+
+            const wrapper = document.getElementById('cinema-player-wrapper');
+            const titleEl = document.getElementById('cinema-title');
+            const descEl = document.getElementById('cinema-desc');
+            const container = document.getElementById('cinema-embed-container');
+
+            titleEl.textContent = video.title;
+            descEl.textContent = video.description || video.credits || '';
+
+            const src = getEmbedVideoUrl(video.videoUrl || video.url || '');
+            const isDirectVideoFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(src) || /dropboxusercontent\.com/i.test(src);
+
+            if (!src) {
+                container.innerHTML = `<div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">वीडियो लिंक उपलब्ध नहीं है।</div>`;
+            } else if (isDirectVideoFile) {
+                container.innerHTML = `<video src="${escapeHTML(src)}" controls autoplay class="w-full h-full object-contain bg-black"></video>`;
+            } else {
+                container.innerHTML = `<iframe src="${escapeHTML(src)}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            }
+
+            wrapper.classList.remove('hidden');
+            wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeCinemaPlayer() {
+            const wrapper = document.getElementById('cinema-player-wrapper');
+            const container = document.getElementById('cinema-embed-container');
+            if (container) container.innerHTML = '';
+            if (wrapper) wrapper.classList.add('hidden');
+        }
+
+        // ==========================================
+        // 6. AUDIO PLAYER & DEMO SYNTH FALLBACK
+        // ==========================================
+        function stopSynthFallback() {
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+            isUsingSynthFallback = false;
+        }
+
+        function startSynthFallback(track) {
+            stopSynthFallback();
+            isUsingSynthFallback = true;
+            demoDuration = parseDurationToSeconds(track.duration);
+            if (demoProgress >= demoDuration) demoProgress = 0;
+
+            document.getElementById('total-duration').textContent = formatTime(demoDuration);
+
+            synthInterval = setInterval(() => {
+                if (!isPlaying) return;
+                demoProgress += 1;
+                document.getElementById('current-time').textContent = formatTime(demoProgress);
+                const seekSlider = document.getElementById('seek-slider');
+                if (seekSlider) {
+                    seekSlider.value = Math.min(100, (demoProgress / demoDuration) * 100);
+                }
+                if (demoProgress >= demoDuration) {
+                    demoProgress = 0;
+                    playNextTrack();
+                }
+            }, 1000);
+        }
+
+        function pauseAudioInternal() {
+            isPlaying = false;
+            htmlAudio.pause();
+            updatePlayButtonsUI();
+            updatePlayerStatusUI('PAUSED');
+            renderAudioGrid();
+        }
+
+        function updatePlayButtonsUI() {
+            const iconClass = isPlaying ? 'fa-pause' : 'fa-play ml-0.5';
+            const mainBtn = document.getElementById('main-play-btn');
+            const mobileBtn = document.getElementById('mobile-play-btn');
+            if (mainBtn) mainBtn.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+            if (mobileBtn) mobileBtn.innerHTML = `<i class="fa-solid ${isPlaying ? 'fa-pause' : 'fa-play'}"></i>`;
+        }
+
+        function updatePlayerStatusUI(statusText) {
+            const heroStatus = document.getElementById('hero-player-status');
+            if (heroStatus) heroStatus.textContent = statusText;
+        }
+
+        function playAudioById(trackId, forcePlay = true) {
+            const track = audioTracks.find(t => t.id === trackId);
+            if (!track) return;
+
+            const isSameTrack = currentTrackId === track.id;
+            currentTrackId = track.id;
+
+            document.getElementById('player-title').textContent = track.title;
+            document.getElementById('player-subtitle').textContent = track.credits || 'RAHUL • Karaoke Vocal Cover';
+
+            const discInner = document.getElementById('player-disc-inner');
+            const coverImg = normalizeImageUrl(track.thumbnail);
+            if (discInner) {
+                discInner.innerHTML = coverImg
+                    ? `<img src="${escapeHTML(coverImg)}" alt="" class="w-full h-full object-cover">`
+                    : `<i class="fa-solid fa-music text-cyanNeon"></i>`;
+            }
+
+            const heroNowPlaying = document.getElementById('hero-now-playing');
+            if (heroNowPlaying) heroNowPlaying.textContent = `♪ ${track.title}`;
+
+            if (isSameTrack && isPlaying && forcePlay) {
+                pauseAudioInternal();
+                return;
+            }
+
+            if (!isSameTrack) {
+                demoProgress = 0;
+                htmlAudio.currentTime = 0;
+                document.getElementById('current-time').textContent = '0:00';
+                document.getElementById('seek-slider').value = 0;
+            }
+
+            isPlaying = true;
+            updatePlayButtonsUI();
+            updatePlayerStatusUI('NOW PLAYING');
+            renderAudioGrid();
+
+            const streamUrl = normalizeAudioUrl(track.url);
+            if (streamUrl) {
+                stopSynthFallback();
+                if (htmlAudio.src !== streamUrl) {
+                    htmlAudio.src = streamUrl;
+                }
+                htmlAudio.play().catch(err => {
+                    console.warn('Direct audio playback fallback:', err);
+                    startSynthFallback(track);
+                });
+            } else {
+                htmlAudio.pause();
+                startSynthFallback(track);
+            }
+        }
+
+        function togglePlayPause() {
+            if (!currentTrackId) {
+                const list = getFilteredAudioTracks().length > 0 ? getFilteredAudioTracks() : audioTracks;
+                if (list.length > 0) {
+                    playAudioById(list[0].id, true);
+                }
+                return;
+            }
+
+            if (isPlaying) {
+                pauseAudioInternal();
+            } else {
+                const track = audioTracks.find(t => t.id === currentTrackId);
+                isPlaying = true;
+                updatePlayButtonsUI();
+                updatePlayerStatusUI('NOW PLAYING');
+                renderAudioGrid();
+                if (track && track.url && track.url.trim() !== '' && !isUsingSynthFallback) {
+                    htmlAudio.play().catch(() => startSynthFallback(track));
+                } else if (track) {
+                    startSynthFallback(track);
+                }
+            }
+        }
+
+        function playNextTrack() {
+            const list = getFilteredAudioTracks().length > 0 ? getFilteredAudioTracks() : audioTracks;
+            if (list.length === 0) return;
+            const idx = list.findIndex(t => t.id === currentTrackId);
+            const nextIdx = idx === -1 ? 0 : (idx + 1) % list.length;
+            playAudioById(list[nextIdx].id, true);
+        }
+
+        function playPrevTrack() {
+            const list = getFilteredAudioTracks().length > 0 ? getFilteredAudioTracks() : audioTracks;
+            if (list.length === 0) return;
+            const idx = list.findIndex(t => t.id === currentTrackId);
+            const prevIdx = idx <= 0 ? list.length - 1 : idx - 1;
+            playAudioById(list[prevIdx].id, true);
+        }
+
+        htmlAudio.addEventListener('loadedmetadata', () => {
+            if (!isUsingSynthFallback && !isNaN(htmlAudio.duration)) {
+                document.getElementById('total-duration').textContent = formatTime(htmlAudio.duration);
+            }
+        });
+
+        htmlAudio.addEventListener('timeupdate', () => {
+            if (!isUsingSynthFallback && !isNaN(htmlAudio.duration) && htmlAudio.duration > 0) {
+                document.getElementById('current-time').textContent = formatTime(htmlAudio.currentTime);
+                document.getElementById('total-duration').textContent = formatTime(htmlAudio.duration);
+                const seekSlider = document.getElementById('seek-slider');
+                if (seekSlider) {
+                    seekSlider.value = (htmlAudio.currentTime / htmlAudio.duration) * 100;
+                }
+            }
+        });
+
+        htmlAudio.addEventListener('ended', () => {
+            playNextTrack();
+        });
+
+        document.getElementById('seek-slider').addEventListener('input', (e) => {
+            const pct = Number(e.target.value) / 100;
+            if (isUsingSynthFallback) {
+                demoProgress = Math.floor(pct * demoDuration);
+                document.getElementById('current-time').textContent = formatTime(demoProgress);
+            } else if (!isNaN(htmlAudio.duration) && htmlAudio.duration > 0) {
+                htmlAudio.currentTime = pct * htmlAudio.duration;
+            }
+        });
+
+        document.getElementById('volume-slider').addEventListener('input', (e) => {
+            const vol = Number(e.target.value);
+            htmlAudio.volume = vol;
+            const icon = document.getElementById('volume-icon');
+            if (icon) {
+                icon.className = vol === 0
+                    ? 'fa-solid fa-volume-xmark text-red-400 text-sm'
+                    : vol < 0.5
+                        ? 'fa-solid fa-volume-low text-slate-400 text-sm'
+                        : 'fa-solid fa-volume-high text-slate-400 text-sm';
+            }
+        });
+
+        // ==========================================
+        // 7. LIKES & SHARE
+        // ==========================================
+        async function toggleLike(id) {
+            const track = audioTracks.find(t => t.id === id);
+            if (!track) return;
+
+            track.likes = (Number(track.likes) || 0) + 1;
+            renderAudioGrid();
+            showToast(`आपने "${track.title}" को पसंद किया ❤️`);
+
+            if (isScriptConfigured()) {
+                try {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'likeSong', id: id })
+                    });
+                } catch (err) {
+                    console.warn('Like sync error:', err);
+                }
+            }
+        }
+
+        function shareText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('गाने की जानकारी कॉपी हो गई है!'))
+                    .catch(() => showToast(text));
+            } else {
+                showToast(text);
+            }
+        }
+
+        function shareTrackById(id) {
+            const track = audioTracks.find(t => t.id === id);
+            if (!track) return;
+            shareText(`RAHUL Vocal Cover: "${track.title}" (${track.credits || ''}) — ${window.location.href}`);
+        }
+
+        function shareCurrentTrack() {
+            if (!currentTrackId) {
+                shareText(`RAHUL — Vocal Artist & Karaoke Performer: ${window.location.href}`);
+                return;
+            }
+            shareTrackById(currentTrackId);
+        }
+
+        // ==========================================
+        // 8. ADMIN AUTH & SONG MANAGEMENT
+        // ==========================================
+        function updateAdminUI(isLoggedIn) {
+            const loginBtn = document.getElementById('admin-login-btn');
+            const adminControls = document.getElementById('admin-controls');
+            if (isLoggedIn) {
+                if (loginBtn) loginBtn.classList.add('hidden');
+                if (adminControls) adminControls.classList.remove('hidden');
+            } else {
+                if (loginBtn) loginBtn.classList.remove('hidden');
+                if (adminControls) adminControls.classList.add('hidden');
+            }
+        }
+
+        function checkAdminSession() {
+            try {
+                const saved = sessionStorage.getItem('rahul_admin_session');
+                if (saved) {
+                    adminSession = JSON.parse(saved);
+                    updateAdminUI(true);
+                } else {
+                    updateAdminUI(false);
+                }
+            } catch (e) {
+                sessionStorage.removeItem('rahul_admin_session');
+                updateAdminUI(false);
+            }
+        }
+
+        function openLoginModal() {
+            if (adminSession) {
+                openManageModal();
+                return;
+            }
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            const submitBtn = document.getElementById('login-submit-btn');
+
+            if (!isScriptConfigured()) {
+                if (username.toLowerCase() === 'rahul' && password === 'rahul123') {
+                    adminSession = { username, password };
+                    sessionStorage.setItem('rahul_admin_session', JSON.stringify(adminSession));
+                    updateAdminUI(true);
+                    closeLoginModal();
+                    e.target.reset();
+                    showToast('Demo Admin Login सफल! (लाइव शीट के लिए SCRIPT_URL सेट करें)');
+                    openManageModal();
+                } else {
+                    showToast('Demo Mode: Username "rahul" और Password "rahul123" डालें।');
+                }
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying Sheet...</span>`;
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'login', username, password })
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    adminSession = { username, password };
+                    sessionStorage.setItem('rahul_admin_session', JSON.stringify(adminSession));
+                    updateAdminUI(true);
+                    closeLoginModal();
+                    e.target.reset();
+                    showToast(`स्वागत है ${username}! Admin Login सफल रहा।`);
+                    openManageModal();
+                } else {
+                    showToast(result.message || 'गलत Username या Password!');
+                }
+            } catch (err) {
+                console.error('Login error:', err);
+                showToast('Google Sheet से सत्यापन नहीं हो सका।');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-unlock-keyhole"></i> <span>Verify & Login</span>`;
+            }
+        });
+
+        function adminLogout() {
+            adminSession = null;
+            sessionStorage.removeItem('rahul_admin_session');
+            updateAdminUI(false);
+            closeManageModal();
+            showToast('आप सफलतापूर्वक Logout हो गए हैं।');
+        }
+
+        function openManageModal() {
+            if (!adminSession) {
+                openLoginModal();
+                return;
+            }
+            renderManageList();
+            document.getElementById('manage-modal').classList.remove('hidden');
+        }
+
+        function closeManageModal() {
+            document.getElementById('manage-modal').classList.add('hidden');
+        }
+
+        function toggleFormFields() {
+            const type = document.getElementById('song-type').value;
+            const urlLabel = document.getElementById('url-label');
+            const descGroup = document.getElementById('video-desc-group');
+
+            if (type === 'video') {
+                urlLabel.textContent = 'Video URL (YouTube, Google Drive या MP4 लिंक) *';
+                descGroup.classList.remove('hidden');
+            } else {
+                urlLabel.textContent = 'Audio URL (MP3 या Google Drive लिंक)';
+                descGroup.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('add-song-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!adminSession) {
+                showToast('कृपया पहले Admin Login करें।');
+                return;
+            }
+
+            const type = document.getElementById('song-type').value;
+            const category = document.getElementById('song-category').value;
+            const title = document.getElementById('song-title').value.trim();
+            const credits = document.getElementById('song-credits').value.trim();
+            const url = document.getElementById('song-url').value.trim();
+            const duration = document.getElementById('song-duration').value.trim() || '03:45';
+            const customThumb = document.getElementById('song-thumbnail').value.trim();
+            const desc = document.getElementById('song-desc').value.trim();
+            const saveBtn = document.getElementById('save-song-btn');
+
+            // कवर फोटो तय करें: पहले कस्टम/Drive लिंक, वरना YouTube थंबनेल, वरना डिफ़ॉल्ट कवर
+            let finalThumbnail = normalizeImageUrl(customThumb);
+            if (!finalThumbnail) {
+                const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+                if (ytMatch && ytMatch[1]) {
+                    finalThumbnail = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
+                } else if (type === 'video') {
+                    finalThumbnail = 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80';
+                }
+            }
+
+            const newSongPayload = {
+                id: (type === 'audio' ? 'a_' : 'v_') + Date.now(),
+                type,
+                category,
+                title,
+                credits,
+                url: type === 'audio' ? url : '',
+                videoUrl: type === 'video' ? url : '',
+                duration,
+                description: desc || credits,
+                thumbnail: finalThumbnail,
+                likes: 0
+            };
+
+            if (!isScriptConfigured()) {
+                if (type === 'audio') {
+                    audioTracks.unshift(newSongPayload);
+                    renderAudioGrid();
+                } else {
+                    videoTracks.unshift(newSongPayload);
+                    renderVideoGrid();
+                }
+                updateStats();
+                renderManageList();
+                e.target.reset();
+                toggleFormFields();
+                showToast('Demo Mode: गाना और कवर फोटो जोड़ी गई।');
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Saving to Sheet...</span>`;
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'addSong',
+                        username: adminSession.username,
+                        password: adminSession.password,
+                        song: newSongPayload
+                    })
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showToast('गाना और कवर फोटो Google Sheet में सेव हो गई है!');
+                    e.target.reset();
+                    toggleFormFields();
+                    await fetchSongsFromSheet(false);
+                } else {
+                    showToast(result.message || 'गाना सेव नहीं हो सका।');
+                }
+            } catch (err) {
+                console.error('Add song error:', err);
+                showToast('Google Sheet में सेव करते समय त्रुटि हुई।');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> <span>Add / Save Song</span>`;
+            }
+        });
+
+        function renderManageList() {
+            const list = document.getElementById('manage-list');
+            if (!list) return;
+
+            const allItems = [
+                ...audioTracks.map(a => ({ ...a, itemType: 'audio' })),
+                ...videoTracks.map(v => ({ ...v, itemType: 'video' }))
+            ];
+
+            if (allItems.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">कोई गाना उपलब्ध नहीं है।</p>`;
+                return;
+            }
+
+            list.innerHTML = allItems.map(item => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/80 border border-slate-800 text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="px-2 py-0.5 rounded uppercase font-bold text-[10px] ${item.itemType === 'audio' ? 'bg-cyanNeon/15 text-cyanNeon' : 'bg-magentaWave/15 text-magentaWave'}">
+                            ${item.itemType}
+                        </span>
+                        <span class="text-white truncate">${escapeHTML(item.title)}</span>
+                    </div>
+                    <button onclick="deleteItem('${escapeHTML(item.itemType)}', '${escapeHTML(item.id)}')" class="text-slate-400 hover:text-red-400 px-2 py-1 transition" title="Delete Song">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function deleteItem(type, id) {
+            if (!adminSession) return;
+
+            if (!isScriptConfigured()) {
+                if (type === 'audio') {
+                    audioTracks = audioTracks.filter(a => a.id !== id);
+                    renderAudioGrid();
+                } else {
+                    videoTracks = videoTracks.filter(v => v.id !== id);
+                    renderVideoGrid();
+                }
+                if (currentTrackId === id) {
+                    currentTrackId = null;
+                    pauseAudioInternal();
+                }
+                updateStats();
+                renderManageList();
+                showToast('Demo Mode: गाना हटा दिया गया।');
+                return;
+            }
+
+            showToast('Google Sheet से गाना हटाया जा रहा है...');
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'deleteSong',
+                        username: adminSession.username,
+                        password: adminSession.password,
+                        id: id
+                    })
+                });
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showToast('गाना Google Sheet से हटा दिया गया है।');
+                    await fetchSongsFromSheet(false);
+                } else {
+                    showToast(result.message || 'गाना हटाने में विफल।');
+                }
+            } catch (err) {
+                console.error('Delete song error:', err);
+                showToast('Google Sheet से हटाते समय त्रुटि हुई।');
+            }
+        }
+
+        function exportPlaylistJSON() {
+            const payload = JSON.stringify({ audioTracks, videoTracks }, null, 2);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload)
+                    .then(() => showToast('Playlist JSON क्लिपबोर्ड पर कॉपी हो गया!'))
+                    .catch(() => showToast('JSON तैयार है।'));
+            } else {
+                showToast('JSON तैयार है।');
+            }
+        }
+
+        function resetDefaultPlaylist() {
+            audioTracks = [...DEFAULT_AUDIO_TRACKS];
+            videoTracks = [...DEFAULT_VIDEO_TRACKS];
+            currentTrackId = null;
+            pauseAudioInternal();
+            updateStats();
+            renderAudioGrid();
+            renderVideoGrid();
+            renderManageList();
+            showToast('डिफ़ॉल्ट डेमो प्लेलिस्ट रीसेट हो गई है।');
+        }
+
+        // ==========================================
+        // 9. CONTACT MODAL
+        // ==========================================
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const msg = document.getElementById('sender-msg').value.trim();
+            closeContactModal();
+            e.target.reset();
+            showToast(`धन्यवाद ${name}! आपका संदेश ("${msg.slice(0, 35)}${msg.length > 35 ? '...' : ''}") दर्ज कर लिया गया है।`);
+        });
+
+        // ==========================================
+        // 10. HERO EQUALIZER VISUALIZER
+        // ==========================================
+        function initHeroVisualizer() {
+            const canvas = document.getElementById('heroVisualizer');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = Math.max(1, rect.width * dpr);
+                canvas.height = Math.max(1, rect.height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function draw() {
+                const rect = canvas.getBoundingClientRect();
+                const w = rect.width;
+                const h = rect.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const count = visualizerBars.length;
+                const gap = 4;
+                const barWidth = Math.max(3, (w - gap * (count + 1)) / count);
+
+                for (let i = 0; i < count; i++) {
+                    const target = isPlaying
+                        ? 10 + Math.sin(Date.now() * 0.008 + i * 0.45) * 18 + Math.random() * 24
+                        : 6 + Math.sin(Date.now() * 0.002 + i * 0.35) * 4;
+                    visualizerBars[i] += (target - visualizerBars[i]) * 0.18;
+
+                    const barHeight = Math.max(4, Math.min(h - 10, visualizerBars[i]));
+                    const x = gap + i * (barWidth + gap);
+                    const y = (h - barHeight) / 2;
+
+                    const grad = ctx.createLinearGradient(0, y, 0, y + barHeight);
+                    grad.addColorStop(0, '#00f3ff');
+                    grad.addColorStop(1, '#d946ef');
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, barWidth, barHeight, 4);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        // Initialize App on DOM Ready
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminSession();
+            fetchSongsFromSheet(false);
+            initHeroVisualizer();
+        });
+    </script>
+</body>
+</html>

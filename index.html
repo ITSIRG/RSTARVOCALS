@@ -53,7 +53,7 @@
 #appSplash {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, #111c33 0%, #0b1120 100%);
+  background: radial-gradient(circle at center, #0b1120 0%, #050811 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,13 +72,12 @@
   width: 104px;
   height: 104px;
   border-radius: 24px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 12px;
+  background: #050811;
+  border: 1.5px solid rgba(0, 243, 255, 0.45);
+  padding: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 1;
   animation: iconPulse 1.4s ease-in-out infinite;
 }
 
@@ -86,34 +85,36 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 .splash-title {
   font-family: 'Orbitron', sans-serif;
-  color: #f8fafc;
-  font-size: 18px;
-  font-weight: 700;
-  margin: 20px 0 6px;
-  letter-spacing: 0.6px;
+  background: linear-gradient(90deg, #ffffff, #00f3ff, #d946ef);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 18px 0 6px;
+  letter-spacing: 1px;
   text-align: center;
-  animation: fadeUp 0.5s ease forwards;
 }
 
 .splash-subtitle {
+  font-family: 'Rajdhani', sans-serif;
   color: #38bdf8;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   margin: 0 0 22px;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
   text-align: center;
-  animation: fadeUp 0.5s ease 0.15s forwards;
 }
 
 .splash-loader {
-  width: 170px;
+  width: 175px;
   height: 4px;
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(56, 189, 248, 0.16);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -121,37 +122,38 @@
 .splash-loader-bar {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  background: linear-gradient(90deg, #00f3ff, #38bdf8, #d946ef);
   border-radius: 99px;
   animation: loadProgress 1.35s ease-in-out forwards;
 }
 
 /* ================= PWA INSTALL BUTTON & OVERLAY ================= */
-.btn-install-animated {
+.install-app-btn {
   display: none;
   align-items: center;
   gap: 6px;
-  background: #0284c7;
-  color: #ffffff;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: linear-gradient(135deg, #00f3ff, #38bdf8, #d946ef);
+  color: #050811;
+  font-family: 'Orbitron', sans-serif;
+  border: none;
   padding: 7px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  animation: pulseGlow 2s infinite;
-  transition: background 0.2s ease;
+  animation: iconPulse 2s infinite;
+  transition: transform 0.2s ease;
 }
 
-.btn-install-animated:hover {
-  background: #0369a1;
+.install-app-btn:hover {
+  transform: translateY(-1px);
 }
 
 #installOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(11, 17, 32, 0.88);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 8, 17, 0.88);
+  backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -166,24 +168,24 @@
 }
 
 .install-card {
-  background: #0f172a;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 28px 36px;
-  border-radius: 16px;
+  background: #0b1120;
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  padding: 28px 34px;
+  border-radius: 20px;
   text-align: center;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-  transform: scale(0.8);
-  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  transform: scale(0.85);
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 .checkmark {
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   margin: 0 auto 12px;
 }
 
 .checkmark-circle {
-  stroke: #22c55e;
+  stroke: #00f3ff;
   stroke-width: 3;
   stroke-dasharray: 166;
   stroke-dashoffset: 166;
@@ -191,7 +193,7 @@
 }
 
 .checkmark-check {
-  stroke: #22c55e;
+  stroke: #d946ef;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 48;
@@ -200,20 +202,9 @@
 }
 
 @keyframes iconPulse {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
-  50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-}
-
-@keyframes pulseGlow {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
-  70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-}
-
-@keyframes fadeUp {
-  0% { transform: translateY(6px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.45); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(217, 70, 239, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
 }
 
 @keyframes loadProgress {
@@ -228,48 +219,6 @@
 
 @keyframes stroke {
   100% { stroke-dashoffset: 0; }
-}
-
-@media print {
-  body * { visibility: hidden; }
-  #printableArea, #printableArea * { visibility: visible; }
-  #printableArea {
-    position: absolute; left: 0; top: 0; width: 100%;
-    background-color: #ffffff !important; color: #000000 !important; padding: 10px;
-  }
-  #printableArea th {
-    background-color: #f1f5f9 !important;
-    color: #000000 !important;
-    border: 1px solid #cbd5e1 !important;
-  }
-  .no-print { display: none !important; }
-}
-
-.install-app-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 7px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-  transition: all 0.2s ease;
-}
-
-.install-app-btn:hover {
-  background: linear-gradient(135deg, #1d4ed8, #1e40af);
-  transform: translateY(-1px);
-}
-
-@media print {
-  .install-app-btn {
-    display: none !important;
-  }
 }
         body {
             background-color: #050811;
@@ -355,50 +304,84 @@
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-cyanNeon selection:text-obsidian pb-32 sm:pb-28">
-<!-- 1. PWA SPLASH SCREEN -->
-  <div id="appSplash">
-    <div class="splash-logo-wrap">
-      <img src="icon-512.png" alt="ITS Logo">
-    </div>
-    <h2 class="splash-title">IT SOLUTION</h2>
-    <p class="splash-subtitle">One Solution For Any Computer Related Problems</p>
-    <div class="splash-loader">
-      <div class="splash-loader-bar"></div>
-    </div>
+<!-- 1. PWA SPLASH SCREEN (RISING STAR VOCAL STUDIO) -->
+<div id="appSplash">
+  <div class="splash-logo-wrap">
+    <img src="icon-512.png" alt="Rising Star Vocal Studio Logo">
   </div>
-
-  <!-- 2. PWA INSTALL SUCCESS OVERLAY (Dark Theme) -->
-  <div id="installOverlay">
-    <div class="install-card">
-      <svg class="checkmark" viewBox="0 0 52 52">
-        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
-        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-      </svg>
-      <h3 style="margin: 0 0 6px; color: #f8fafc; font-family: 'Orbitron', sans-serif; font-size: 16px;">App Installed!</h3>
-      <p style="margin: 0; color: #94a3b8; font-size: 13px;">
-        IT Solution aapki Home Screen par taiyar hai.
-      </p>
-    </div>
+  <h2 class="splash-title">RISING STAR</h2>
+  <p class="splash-subtitle">Vocal Studio • Soulful Melodies &amp; Reels</p>
+  <div class="splash-loader">
+    <div class="splash-loader-bar"></div>
   </div>
+</div>
 
-  <script>
-    (function () {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      const splash = document.getElementById('appSplash');
+<!-- 2. PWA INSTALL SUCCESS OVERLAY (Dark Neon Theme) -->
+<div id="installOverlay">
+  <div class="install-card">
+    <svg class="checkmark" viewBox="0 0 52 52">
+      <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+      <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+    </svg>
+    <h3 style="margin: 0 0 6px; color: #f8fafc; font-family: 'Orbitron', sans-serif; font-size: 16px;">App Installed!</h3>
+    <p style="margin: 0; color: #38bdf8; font-family: 'Rajdhani', sans-serif; font-size: 14px;">
+      Rising Star Vocal Studio आपकी Home Screen पर तैयार है।
+    </p>
+  </div>
+</div>
 
-      if (!isStandalone) {
-        if (splash) splash.remove();
-        return;
-      }
+<script>
+  (function () {
+    // 1. Standalone App Splash Screen (No Double-Blink)
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const splash = document.getElementById('appSplash');
 
+    if (!isStandalone || sessionStorage.getItem('rstar_splash_shown')) {
+      if (splash) splash.remove();
+    } else {
+      sessionStorage.setItem('rstar_splash_shown', '1');
       setTimeout(() => {
         if (splash) {
           splash.classList.add('hide');
           setTimeout(() => splash.remove(), 450);
         }
       }, 1500);
-    })();
-  </script>
+    }
+
+    // 2. Install Button & Install Success Overlay
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const overlay = document.getElementById('installOverlay');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.style.display = 'inline-flex';
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBtn.style.display = 'none';
+        }
+        deferredInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      if (installBtn) installBtn.style.display = 'none';
+      deferredInstallPrompt = null;
+
+      if (overlay) {
+        overlay.classList.add('show');
+        setTimeout(() => overlay.classList.remove('show'), 2500);
+      }
+    });
+  })();
+</script>
     <!-- Background Ambient Glow Orbs -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div class="absolute -top-32 -left-32 w-72 sm:w-96 h-72 sm:h-96 bg-cyanSky/15 rounded-full blur-[110px] animate-pulse-slow"></div>

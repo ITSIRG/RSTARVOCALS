@@ -433,14 +433,16 @@
             </nav>
 
             <!-- Right Actions (Sign up & Unified Sign in + Role Badges) -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0"><button id="pwaInstallBtn" class="install-app-btn" style="display: none;" title="Install Dashboard App">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Install App</span>
-        </button>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+<button id="pwaInstallBtn" style="display: none;" title="Install Rising Star Vocal Studio App"
+    class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-orbitron font-bold tracking-wider bg-gradient-to-r from-cyanNeon via-cyanSky to-magentaWave text-obsidian neon-glow-btn transition-all duration-300 items-center gap-1.5 flex-shrink-0 hover:scale-105 active:scale-95">
+    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    <span>Install App</span>
+</button>
                 <!-- Sign up Button (Logged Out State) -->
                 <button id="user-auth-btn" onclick="openUserAuthModal('signup')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-user-plus"></i>
@@ -3497,6 +3499,38 @@ if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
 }
+let deferredInstallPrompt = null;
+const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (pwaInstallBtn) {
+        pwaInstallBtn.style.display = 'inline-flex';
+    }
+});
+
+if (pwaInstallBtn) {
+    pwaInstallBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+            pwaInstallBtn.style.display = 'none';
+            if (typeof showToast === 'function') {
+                showToast('Rising Star Vocal Studio ऐप इंस्टॉल हो रहा है!');
+            }
+        }
+        deferredInstallPrompt = null;
+    });
+}
+
+window.addEventListener('appinstalled', () => {
+    if (pwaInstallBtn) {
+        pwaInstallBtn.style.display = 'none';
+    }
+    deferredInstallPrompt = null;
+});
     </script>
 </body>
 </html>

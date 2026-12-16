@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RAHUL | Rising Star Vocal Studio & Reel Maker</title>
+    <title>RAHUL | Rising Star Vocal Studio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Orbitron, Rajdhani, Inter & Noto Sans Devanagari -->
@@ -12,9 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Google AdSense Main Script (यहाँ अपनी ca-pub-XXXXXXXXXXXXXXXX ID डालें) -->
-    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 
     <script>
         tailwind.config = {
@@ -88,7 +85,6 @@
             transform: translateY(-1px);
         }
 
-        /* Touch-friendly Range Sliders */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
@@ -146,14 +142,14 @@
     <header class="sticky top-0 z-40 glass-nav">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
             <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-2.5 group min-w-0">
+            <a href="#" class="flex items-center gap-2 group min-w-0">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-cyanSky to-magentaWave p-[2px] shadow-lg shadow-cyanNeon/20 flex-shrink-0">
                     <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
                         <i class="fa-solid fa-microphone-lines text-cyanNeon text-base sm:text-lg"></i>
                     </div>
                 </div>
                 <div class="truncate">
-                    <span class="font-orbitron font-bold text-base sm:text-2xl tracking-wider text-white group-hover:text-cyanNeon transition">RISING STAR</span>
+                    <span class="font-orbitron font-bold text-sm sm:text-2xl tracking-wider text-white group-hover:text-cyanNeon transition">RISING STAR</span>
                     <span class="hidden lg:inline-block text-xs font-rajdhani uppercase tracking-widest text-cyanSky ml-2 px-2 py-0.5 rounded-full bg-cyanSky/10 border border-cyanSky/20">Vocal Studio</span>
                 </div>
             </a>
@@ -168,24 +164,38 @@
                 <a href="#contact-section" class="text-slate-300 hover:text-cyanNeon transition">Contact</a>
             </nav>
 
-            <!-- Right Actions (Admin + Mobile Menu Toggle) -->
-            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
-                <a href="#studio-section" class="md:hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-magentaWave/20 text-magentaWave border border-magentaWave/40 flex items-center gap-1">
-                    <i class="fa-solid fa-film"></i>
-                    <span>Reel Studio</span>
-                </a>
-
-                <button id="admin-login-btn" onclick="openLoginModal()" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateDark/90 hover:bg-slate-800 text-slate-300 hover:text-cyanNeon border border-slate-700/80 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-lock text-cyanSky"></i>
-                    <span class="hidden sm:inline">Admin Login</span>
+            <!-- Right Actions (User Auth + Admin + Mobile Menu Toggle) -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <!-- Normal User Account Button (Logged Out State) -->
+                <button id="user-auth-btn" onclick="openUserAuthModal('signup')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Sign Up / Login</span>
                 </button>
 
-                <div id="admin-controls" class="hidden flex items-center gap-1.5 sm:gap-2">
-                    <button onclick="openManageModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1.5">
+                <!-- Normal User Profile Badge (Logged In State - No +Post Button) -->
+                <div id="user-profile-pill" class="hidden flex items-center gap-1.5 sm:gap-2">
+                    <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] sm:text-xs font-semibold">
+                        <i class="fa-solid fa-circle-user text-emerald-400"></i>
+                        <span id="user-display-name" class="max-w-[75px] sm:max-w-[120px] truncate">User</span>
+                        <button onclick="userLogout()" class="ml-1 text-slate-400 hover:text-red-400" title="User Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Login Button -->
+                <button id="admin-login-btn" onclick="openLoginModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-slateDark/90 hover:bg-slate-800 text-slate-300 hover:text-cyanNeon border border-slate-700/80 transition flex items-center gap-1.5" title="Admin Login">
+                    <i class="fa-solid fa-lock text-cyanSky"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
+                <!-- Admin Controls (Logged In State) -->
+                <div id="admin-controls" class="hidden flex items-center gap-1.5">
+                    <button onclick="openManageModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1">
                         <i class="fa-solid fa-plus"></i>
-                        <span class="hidden sm:inline">Manage</span>
+                        <span class="hidden sm:inline">Admin Panel</span>
                     </button>
-                    <button onclick="adminLogout()" class="px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition" title="Logout">
+                    <button onclick="adminLogout()" class="px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition" title="Admin Logout">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
                 </div>
@@ -237,7 +247,7 @@
                     </h1>
 
                     <p class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        नमस्ते! मैं <strong class="text-white">राहुल (RAHUL)</strong> हूँ। यहाँ आप मेरे गाए हुए चुनिंदा <span class="text-cyanSky font-medium">Audio</span> और <span class="text-magentaWave font-medium">Video</span> गीतों का आनंद ले सकते हैं, और हमारे इन-बिल्ट <strong class="text-cyanNeon">Vocal Practice & Reel Maker Studio</strong> में खुद रियाज़ व 9:16 रील्स भी बना सकते हैं।
+                        नमस्ते! मैं <strong class="text-white">राहुल (RAHUL)</strong> हूँ। यहाँ आप मेरे गाए हुए चुनिंदा <span class="text-cyanSky font-medium">Audio</span> और <span class="text-magentaWave font-medium">Video</span> गीतों का आनंद ले सकते हैं, और नीचे दिए <strong class="text-cyanNeon">Reel Maker Studio</strong> में अपनी खुद की 9:16 रील बनाकर सीधे Audio या Video के रूप में पोस्ट कर सकते हैं।
                     </p>
 
                     <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
@@ -246,8 +256,8 @@
                             <span>Listen Audio Tracks</span>
                         </a>
                         <a href="#studio-section" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-magentaWave/20 to-purplePulse/20 hover:from-magentaWave/30 hover:to-purplePulse/30 text-white border border-magentaWave/50 font-orbitron font-bold text-xs sm:text-sm tracking-wider transition flex items-center justify-center gap-2.5">
-                            <i class="fa-solid fa-clapperboard text-magentaWave text-base"></i>
-                            <span>Open Practice & Reel Maker</span>
+                            <i class="fa-solid fa-film text-magentaWave text-base"></i>
+                            <span>Create & Post 9:16 Reel</span>
                         </a>
                     </div>
 
@@ -318,14 +328,11 @@
         <div id="audio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- VOCAL PRACTICE & REEL MAKER STUDIO SECTION (MOBILE & DESKTOP RESPONSIVE) -->
-    <!-- ========================================================================= -->
+    <!-- VOCAL PRACTICE & REEL MAKER STUDIO SECTION -->
     <section id="studio-section" class="relative z-10 py-10 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="glass-card rounded-3xl p-4 sm:p-8 border border-cyanNeon/30 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanNeon via-purplePulse to-magentaWave"></div>
 
-            <!-- Studio Header & Mode Switcher Tabs -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800/90">
                 <div>
                     <div class="inline-flex items-center gap-2 text-magentaWave font-rajdhani font-bold tracking-widest uppercase text-xs sm:text-sm mb-1">
@@ -335,11 +342,10 @@
                         Vocal Practice & <span class="text-cyanNeon">Reel Maker</span>
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                        कराओके के साथ गाएं, ऑटो-स्क्रॉल लिरिक्स देखें और सीधे 9:16 YouTube Shorts / Reels वीडियो एक्सपोर्ट करें
+                        कराओके के साथ गाएं, 9:16 रील रिकॉर्ड करें और सीधे वेबसाइट पर अपना Audio या Video पोस्ट करें
                     </p>
                 </div>
 
-                <!-- Studio Tabs -->
                 <div class="grid grid-cols-2 sm:flex bg-obsidian/90 p-1.5 rounded-2xl border border-slate-800 gap-1.5">
                     <button id="tab-btn-reel" onclick="switchStudioTab('reel')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-orbitron font-bold bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-film"></i>
@@ -354,11 +360,7 @@
 
             <!-- TAB 1: KARAOKE MIXER, TELEPROMPTER & 9:16 REEL MAKER -->
             <div id="studio-tab-reel" class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                
-                <!-- Left Column: Audio Mixer & Lyrics Teleprompter (7 cols on desktop) -->
                 <div class="lg:col-span-7 space-y-5">
-                    
-                    <!-- Step 1: Karaoke Track & Live Mic Controls -->
                     <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="font-rajdhani font-bold text-base sm:text-lg text-cyanSky flex items-center gap-2">
@@ -368,7 +370,6 @@
                             <span id="studio-mic-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-400">MIC: OFF</span>
                         </div>
 
-                        <!-- Upload Karaoke & Mic Toggle Buttons -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <label class="cursor-pointer px-4 py-3 rounded-xl bg-slateDark hover:bg-slate-800 border border-dashed border-cyanSky/50 text-xs sm:text-sm text-slate-200 flex items-center justify-center gap-2 transition">
                                 <i class="fa-solid fa-file-audio text-cyanNeon text-base"></i>
@@ -382,7 +383,6 @@
                             </button>
                         </div>
 
-                        <!-- Transport Controls (Play/Pause Karaoke) -->
                         <div class="flex items-center gap-3 pt-1">
                             <button id="studio-play-btn" onclick="toggleStudioKaraoke()" class="w-11 h-11 rounded-xl bg-cyanNeon text-obsidian font-bold flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyanNeon/20">
                                 <i class="fa-solid fa-play ml-0.5"></i>
@@ -397,7 +397,6 @@
                             </div>
                         </div>
 
-                        <!-- Sliders: Karaoke Vol, Mic Gain, Studio Echo -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80">
                             <div>
                                 <div class="flex justify-between text-[11px] text-slate-300">
@@ -427,7 +426,6 @@
                         </p>
                     </div>
 
-                    <!-- Step 2: Auto-Scroll Lyrics Teleprompter -->
                     <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="font-rajdhani font-bold text-base sm:text-lg text-cyanSky flex items-center gap-2">
@@ -460,7 +458,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column: 9:16 Reel / Shorts Canvas & Video Exporter (5 cols on desktop) -->
+                <!-- Right Column: 9:16 Reel / Shorts Canvas & Direct Post Audio / Video -->
                 <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-obsidian/80 border border-magentaWave/35 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="font-rajdhani font-bold text-base sm:text-lg text-magentaWave flex items-center gap-2">
@@ -472,9 +470,8 @@
                         </span>
                     </div>
 
-                    <!-- Reel Title & Cover Photo Input -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="reel-song-title" value="Pal Pal Dil Ke Paas - Cover" oninput="drawReelFrame()" placeholder="Reel Song Title" class="px-3 py-2 rounded-xl bg-slateDark border border-slate-700 text-xs text-white focus:border-magentaWave focus:outline-none">
+                        <input type="text" id="reel-song-title" value="Pal Pal Dil Ke Paas - Cover" placeholder="Reel Song Title" class="px-3 py-2 rounded-xl bg-slateDark border border-slate-700 text-xs text-white focus:border-magentaWave focus:outline-none">
                         <label class="cursor-pointer px-3 py-2 rounded-xl bg-slateDark hover:bg-slate-800 border border-slate-700 text-xs text-cyanSky flex items-center justify-center gap-1.5 transition">
                             <i class="fa-solid fa-image"></i>
                             <span class="truncate">Change Cover Photo</span>
@@ -482,31 +479,49 @@
                         </label>
                     </div>
 
-                    <!-- 9:16 Canvas Preview Container -->
                     <div class="flex justify-center">
                         <div class="relative w-full max-w-[240px] sm:max-w-[260px] aspect-[9/16] rounded-2xl overflow-hidden border-2 border-slate-700 shadow-[0_0_30px_rgba(217,70,239,0.2)] bg-black">
                             <canvas id="reelCanvas" width="540" height="960" class="w-full h-full object-contain"></canvas>
                         </div>
                     </div>
 
-                    <!-- Record & Export Video Controls -->
+                    <!-- Record & Post Audio / Video Controls -->
                     <div class="space-y-2.5 pt-1">
                         <button id="reel-record-btn" onclick="toggleReelRecording()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-magentaWave to-purplePulse text-white font-orbitron font-bold text-xs sm:text-sm tracking-wider shadow-lg shadow-magentaWave/30 hover:opacity-95 transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-circle-dot"></i>
                             <span id="reel-record-text">Start Recording Reel</span>
                         </button>
 
-                        <a id="reel-download-link" class="hidden w-full py-3 rounded-xl bg-emerald-500 text-obsidian font-orbitron font-bold text-xs sm:text-sm text-center shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-download"></i>
-                            <span>Download Reel Video (.webm)</span>
-                        </a>
+                        <!-- Post Audio / Video Box (Appears after recording stops) -->
+                        <div id="reel-post-box" class="hidden p-3.5 rounded-2xl bg-slateDark/95 border border-cyanNeon/40 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-rajdhani font-bold text-cyanNeon">
+                                    <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> रिकॉर्डिंग तैयार! अब पोस्ट करें:
+                                </span>
+                                <select id="reel-post-category" class="px-2.5 py-1 rounded-lg bg-obsidian border border-slate-700 text-[11px] text-white focus:border-cyanNeon focus:outline-none">
+                                    <option value="Romantic">Romantic</option>
+                                    <option value="90s Classics">90s Classics</option>
+                                    <option value="Unplugged">Unplugged</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="post-reel-audio-btn" onclick="publishRecordedReel('audio')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-md shadow-cyanNeon/20 hover:opacity-95 transition">
+                                    <i class="fa-solid fa-music"></i>
+                                    <span>Post Audio</span>
+                                </button>
+                                <button id="post-reel-video-btn" onclick="publishRecordedReel('video')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-magentaWave to-purplePulse text-white font-orbitron font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-md shadow-magentaWave/25 hover:opacity-95 transition">
+                                    <i class="fa-solid fa-video"></i>
+                                    <span>Post Video</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- TAB 2: VOCAL RIYAZ (TANPURA DRONE & WARM-UP TIMER) -->
             <div id="studio-tab-riyaz" class="hidden pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Tanpura / Scale Drone -->
                 <div class="p-5 rounded-2xl bg-obsidian/75 border border-slate-800 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="font-orbitron text-lg font-bold text-cyanNeon">
@@ -518,9 +533,7 @@
                         अपने गले की रेंज के अनुसार सा-प-सा (Sa-Pa-Sa) सुर चुनें और खरज या सरगम का रियाज़ करें:
                     </p>
 
-                    <div id="scale-buttons-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                        <!-- Generated via JS -->
-                    </div>
+                    <div id="scale-buttons-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
 
                     <div class="flex items-center gap-3 pt-2">
                         <button id="tanpura-toggle-btn" onclick="toggleTanpuraDrone()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-xs sm:text-sm">
@@ -533,7 +546,6 @@
                     </div>
                 </div>
 
-                <!-- 5-Minute Guided Vocal Warm-Up Timer -->
                 <div class="p-5 rounded-2xl bg-obsidian/75 border border-slate-800 flex flex-col justify-between space-y-4">
                     <div>
                         <h3 class="font-orbitron text-lg font-bold text-magentaWave">
@@ -564,11 +576,10 @@
         </div>
     </section>
 
-    <!-- MONETIZATION BANNER SLOT 1 (MID-PAGE RESPONSIVE AD) -->
+    <!-- MONETIZATION BANNER SLOT 1 -->
     <div class="relative z-10 py-3 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="glass-card rounded-2xl p-3 sm:p-4 border border-slate-800/90 text-center">
             <div class="text-[10px] font-rajdhani uppercase tracking-widest text-slate-500 mb-1.5">Advertisement / Sponsor</div>
-            <!-- Google AdSense Slot 1: अप्रूवल के बाद नीचे अपना <ins class="adsbygoogle"> कोड पेस्ट करें -->
             <div id="adsense-slot-1" class="min-h-[85px] rounded-xl bg-obsidian/60 border border-dashed border-slate-800 flex flex-col items-center justify-center px-4 py-3">
                 <p class="text-xs text-slate-400 font-rajdhani">
                     <i class="fa-solid fa-bullhorn text-cyanSky mr-1.5"></i>
@@ -623,7 +634,7 @@
                     संगीत मेरे लिए केवल शौक नहीं बल्कि श्रोताओं से जुड़ने का सबसे खूबसूरत माध्यम है। मैं <strong class="text-cyanSky">Karaoke Tracks</strong> पर हिंदी सिनेमा के क्लासिक नग़मे, 90 के दशक के सदाबहार गीत और आज के रोमांटिक गानों को पूरी शिद्दत और सुरों की गहराई के साथ गाने का प्रयास करता हूँ।
                 </p>
                 <p class="text-slate-400 text-xs sm:text-base">
-                    आप मेरे इन गानों को अपने दोस्तों और परिवार के साथ शेयर करें और अपना प्यार व आशीर्वाद बनाए रखें।
+                    आप अपना फ्री यूज़र अकाउंट बनाकर 9:16 Reel Maker Studio में अपने गाए हुए गीत सीधे Audio या Video के रूप में पोस्ट कर सकते हैं।
                 </p>
             </div>
             <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
@@ -638,22 +649,21 @@
                 </div>
                 <div class="p-4 rounded-2xl bg-obsidian/70 border border-slate-800 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-magentaWave/15 text-magentaWave flex items-center justify-center text-lg flex-shrink-0">
-                        <i class="fa-solid fa-heart"></i>
+                        <i class="fa-solid fa-users"></i>
                     </div>
                     <div>
-                        <div class="font-rajdhani font-bold text-white text-base sm:text-lg">Soulful Vocals</div>
-                        <div class="text-xs text-slate-400">Heartfelt Melodies for Every Mood</div>
+                        <div class="font-rajdhani font-bold text-white text-base sm:text-lg">Open Singer Community</div>
+                        <div class="text-xs text-slate-400">Record & Post Your 9:16 Reels</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- MONETIZATION BANNER SLOT 2 (FOOTER TOP AD) -->
+    <!-- MONETIZATION BANNER SLOT 2 -->
     <div class="relative z-10 py-2 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="glass-card rounded-2xl p-3 sm:p-4 border border-slate-800/90 text-center">
             <div class="text-[10px] font-rajdhani uppercase tracking-widest text-slate-500 mb-1.5">Sponsored</div>
-            <!-- Google AdSense Slot 2 -->
             <div id="adsense-slot-2" class="min-h-[85px] rounded-xl bg-obsidian/60 border border-dashed border-slate-800 flex flex-col items-center justify-center px-4 py-3">
                 <p class="text-xs text-slate-400 font-rajdhani">
                     <i class="fa-solid fa-rectangle-ad text-magentaWave mr-1.5"></i>
@@ -702,6 +712,87 @@
         </div>
     </footer>
 
+    <!-- MODAL: NORMAL USER SIGN UP & LOGIN -->
+    <div id="user-auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cyanNeon/40 relative">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon/20 to-magentaWave/20 border border-cyanNeon/40 flex items-center justify-center text-cyanNeon">
+                        <i class="fa-solid fa-user-astronaut text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 id="user-modal-title" class="font-orbitron text-lg sm:text-xl font-bold text-white">Create Account</h3>
+                        <p id="user-modal-subtitle" class="text-xs text-slate-400">Rising Star Vocal Studio से जुड़ें</p>
+                    </div>
+                </div>
+                <button onclick="closeUserAuthModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 bg-obsidian p-1 rounded-xl border border-slate-800 mb-5">
+                <button type="button" id="tab-user-signup" onclick="switchUserAuthMode('signup')" class="py-2 rounded-lg text-xs font-orbitron font-bold bg-cyanNeon text-obsidian transition">
+                    New Account (Sign Up)
+                </button>
+                <button type="button" id="tab-user-login" onclick="switchUserAuthMode('login')" class="py-2 rounded-lg text-xs font-orbitron font-bold text-slate-400 hover:text-white transition">
+                    Login
+                </button>
+            </div>
+
+            <!-- Form 1: New User Registration -->
+            <form id="user-signup-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">पूरा नाम (Full Name) *</label>
+                    <input type="text" id="reg-name" required placeholder="उदा. अमित शर्मा" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Email ID या Mobile नंबर *</label>
+                    <input type="text" id="reg-contact" required placeholder="name@email.com या 9876543210" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">पासवर्ड बनाएं (Create Password) *</label>
+                    <div class="relative">
+                        <input type="password" id="reg-password" minlength="4" required placeholder="कम से कम 4 अक्षर/अंक" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none pr-10">
+                        <button type="button" onclick="togglePasswordField('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyanNeon">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">पासवर्ड की पुष्टि करें (Confirm Password) *</label>
+                    <input type="password" id="reg-confirm-password" minlength="4" required placeholder="पासवर्ड दोबारा डालें" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+
+                <button type="submit" id="user-signup-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-sm neon-glow-btn flex items-center justify-center gap-2 mt-2">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>Create My Account</span>
+                </button>
+            </form>
+
+            <!-- Form 2: Existing User Login -->
+            <form id="user-login-form" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Email ID या Mobile नंबर *</label>
+                    <input type="text" id="user-login-contact" required placeholder="अपना Email या Mobile नंबर डालें" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">पासवर्ड (Password) *</label>
+                    <div class="relative">
+                        <input type="password" id="user-login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none pr-10">
+                        <button type="button" onclick="togglePasswordField('user-login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyanNeon">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="user-login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-magentaWave to-purplePulse text-white font-orbitron font-bold text-sm shadow-lg shadow-magentaWave/30 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Login to Account</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL: ADMIN LOGIN -->
     <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cyanNeon/40 relative">
@@ -737,13 +828,13 @@
         </div>
     </div>
 
-    <!-- MODAL: ADD / MANAGE SONGS -->
+    <!-- MODAL: ADD / MANAGE SONGS (ADMIN) -->
     <div id="manage-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="glass-card rounded-3xl max-w-2xl w-full p-5 sm:p-8 border border-cyanNeon/40 relative my-6">
             <div class="flex items-center justify-between mb-5">
                 <div>
                     <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-orbitron uppercase">Admin Authenticated</span>
-                    <h3 class="font-orbitron text-lg sm:text-2xl font-bold text-white mt-1">Manage Your Songs</h3>
+                    <h3 class="font-orbitron text-lg sm:text-2xl font-bold text-white mt-1">Manage All Songs</h3>
                     <p class="text-xs text-slate-400">नए Audio (MP3/Drive/Dropbox) या Video गाने और कवर फोटो यहाँ जोड़ें</p>
                 </div>
                 <button onclick="closeManageModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
@@ -829,7 +920,7 @@
         </div>
     </div>
 
-    <!-- MODAL: CONTACT / SONG REQUEST (GOOGLE SHEET + WHATSAPP) -->
+    <!-- MODAL: CONTACT / SONG REQUEST -->
     <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass-card rounded-3xl max-w-md w-full p-5 sm:p-8 border border-emerald-500/40 relative">
             <div class="flex items-center justify-between mb-4">
@@ -866,10 +957,9 @@
         </div>
     </div>
 
-    <!-- STICKY BOTTOM AUDIO PLAYER BAR (MOBILE + DESKTOP OPTIMIZED) -->
+    <!-- STICKY BOTTOM AUDIO PLAYER BAR -->
     <div id="sticky-player" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-cyanNeon/30 px-3 sm:px-4 py-2.5 sm:py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.75)]">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
-            <!-- Track Info & Mobile Controls -->
             <div class="flex items-center gap-2.5 w-full sm:w-1/3">
                 <div id="player-disc" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyanNeon to-magentaWave p-[2px] flex-shrink-0 overflow-hidden">
                     <div id="player-disc-inner" class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center overflow-hidden">
@@ -880,7 +970,6 @@
                     <div id="player-title" class="font-rajdhani font-bold text-white text-sm sm:text-base truncate">Select a Song to Play</div>
                     <div id="player-subtitle" class="text-[11px] sm:text-xs text-cyanSky truncate">RAHUL • Karaoke Vocal Cover</div>
                 </div>
-                <!-- Mobile Prev / Play / Next -->
                 <div class="flex sm:hidden items-center gap-2 flex-shrink-0">
                     <button onclick="playPrevTrack()" class="w-8 h-8 rounded-full bg-slateDark text-slate-300 flex items-center justify-center text-xs">
                         <i class="fa-solid fa-backward-step"></i>
@@ -894,7 +983,6 @@
                 </div>
             </div>
 
-            <!-- Desktop Controls & Seek Bar -->
             <div class="flex flex-col items-center w-full sm:w-1/3 gap-0.5">
                 <div class="hidden sm:flex items-center gap-5">
                     <button onclick="playPrevTrack()" class="text-slate-400 hover:text-white transition" title="Previous">
@@ -914,7 +1002,6 @@
                 </div>
             </div>
 
-            <!-- Desktop Volume & Share -->
             <div class="hidden sm:flex items-center justify-end gap-4 w-1/3">
                 <div class="flex items-center gap-2 w-28">
                     <i id="volume-icon" class="fa-solid fa-volume-high text-slate-400 text-sm"></i>
@@ -932,10 +1019,11 @@
 
     <script>
         // =========================================================================
-        // 0. CONFIGURATION (GOOGLE APPS SCRIPT & WHATSAPP NUMBER)
+        // 0. CONFIGURATION (GOOGLE APPS SCRIPT, OFFLINE SWITCH & WHATSAPP)
         // =========================================================================
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxSmQbdn7PHknjAKRAHlFHudbRsuQ1WQ6avy0bN-YvLEp4hFFCStHJY_i9TC_7lTCr/exec';
-        const WHATSAPP_NUMBER = '919999999999'; // अपना WhatsApp नंबर 91 लगाकर डालें
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxdr5yRGKucm88qk7C7Ep57eSjF1Q5uzh0rCCmXrtymPKTj5nWV2r86MNJmyyEOW7-SLg/exec';
+        const OFFLINE_USER_DEMO = false;
+        const WHATSAPP_NUMBER = '918181926176';
 
         // ==========================================
         // 1. FALLBACK SAMPLE DATA
@@ -1037,6 +1125,7 @@
         let currentTrackId = null;
         let isPlaying = false;
         let adminSession = null;
+        let currentNormalUser = null;
 
         const htmlAudio = new Audio();
         htmlAudio.crossOrigin = 'anonymous';
@@ -1078,7 +1167,7 @@
         }
 
         // ==========================================
-        // 4. UTILITIES (GOOGLE DRIVE & DROPBOX SUPPORT)
+        // 4. UTILITIES (GOOGLE DRIVE, DROPBOX & BLOB SUPPORT)
         // ==========================================
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, (m) => ({
@@ -1128,6 +1217,7 @@
         function normalizeAudioUrl(url) {
             if (!url) return '';
             const trimmed = String(url).trim();
+            if (trimmed.startsWith('blob:') || trimmed.startsWith('data:')) return trimmed;
             const driveId = extractDriveFileId(trimmed);
             if (driveId) return `https://drive.google.com/uc?export=download&id=${driveId}`;
             return normalizeDropboxDirectUrl(trimmed);
@@ -1136,6 +1226,7 @@
         function normalizeImageUrl(url) {
             if (!url) return '';
             const trimmed = String(url).trim();
+            if (trimmed.startsWith('blob:') || trimmed.startsWith('data:')) return trimmed;
             const driveId = extractDriveFileId(trimmed);
             if (driveId) return `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
             return normalizeDropboxDirectUrl(trimmed);
@@ -1152,7 +1243,7 @@
                 toast.style.opacity = '0';
                 toast.style.transition = 'opacity 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            }, 3400);
         }
 
         function isScriptConfigured() {
@@ -1188,7 +1279,8 @@
                 type: String(s.type || (s.videoUrl ? 'video' : 'audio')).trim().toLowerCase(),
                 url: normalizeAudioUrl(s.url),
                 videoUrl: String(s.videoUrl || '').trim(),
-                thumbnail: normalizeImageUrl(s.thumbnail)
+                thumbnail: normalizeImageUrl(s.thumbnail),
+                ownerId: String(s.ownerId || '').trim()
             }));
 
             audioTracks = normalizedSongs.filter(s => s.type === 'audio');
@@ -1343,6 +1435,7 @@
         function getEmbedVideoUrl(rawUrl) {
             if (!rawUrl) return '';
             const trimmed = String(rawUrl).trim();
+            if (trimmed.startsWith('blob:') || trimmed.startsWith('data:')) return trimmed;
             const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
             if (ytMatch && ytMatch[1]) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
             const driveId = extractDriveFileId(trimmed);
@@ -1394,7 +1487,7 @@
             document.getElementById('cinema-desc').textContent = video.description || video.credits || '';
 
             const src = getEmbedVideoUrl(video.videoUrl || video.url || '');
-            const isDirectVideoFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(src) || /dropboxusercontent\.com/i.test(src);
+            const isDirectVideoFile = src.startsWith('blob:') || src.startsWith('data:') || /\.(mp4|webm|ogg)(\?.*)?$/i.test(src) || /dropboxusercontent\.com/i.test(src);
 
             const container = document.getElementById('cinema-embed-container');
             if (!src) {
@@ -1568,7 +1661,7 @@
         });
 
         // =========================================================================
-        // 8. VOCAL PRACTICE & REEL MAKER STUDIO (WEB AUDIO + CANVAS + RECORDER)
+        // 8. VOCAL PRACTICE & 9:16 REEL MAKER (DIRECT POST AUDIO / VIDEO)
         // =========================================================================
         let studioCtx = null;
         let studioKaraokeAudio = new Audio();
@@ -1588,11 +1681,16 @@
         let isLyricsScrolling = false;
 
         let reelCoverImage = null;
+        let reelCoverDataUrl = '';
         let reelRecorder = null;
         let reelRecordedChunks = [];
         let isReelRecording = false;
         let reelRecSeconds = 0;
+        let lastRecordedDurationStr = '00:30';
         let reelRecTimer = null;
+        let latestReelBlob = null;
+        let latestReelObjectUrl = null;
+        let pendingReelPostTypeAfterLogin = null;
 
         function switchStudioTab(tab) {
             const reelTab = document.getElementById('studio-tab-reel');
@@ -1624,7 +1722,6 @@
 
                 studioStreamDest = studioCtx.createMediaStreamDestination();
 
-                // Connect Karaoke HTML Audio Element
                 studioKaraokeSource = studioCtx.createMediaElementSource(studioKaraokeAudio);
                 studioKaraokeGain = studioCtx.createGain();
                 studioKaraokeGain.gain.value = 0.85;
@@ -1657,7 +1754,7 @@
                 return;
             }
             ensureStudioAudioEngine();
-            if (isPlaying) pauseAudioInternal(); // Pause portfolio player if active
+            if (isPlaying) pauseAudioInternal();
 
             const btn = document.getElementById('studio-play-btn');
             if (isStudioKaraokePlaying) {
@@ -1692,7 +1789,6 @@
 
         async function toggleStudioMic() {
             ensureStudioAudioEngine();
-            const btn = document.getElementById('toggle-mic-btn');
             const textEl = document.getElementById('toggle-mic-text');
             const badge = document.getElementById('studio-mic-badge');
 
@@ -1717,7 +1813,6 @@
                 studioMicGain = studioCtx.createGain();
                 studioMicGain.gain.value = 1.2;
 
-                // Studio Echo / Reverb Chain
                 studioDelayNode = studioCtx.createDelay();
                 studioDelayNode.delayTime.value = 0.24;
                 const feedback = studioCtx.createGain();
@@ -1731,7 +1826,6 @@
                 feedback.connect(studioDelayNode);
                 studioDelayNode.connect(studioEchoGain);
 
-                // Route Mic + Echo to Visualizer & Recorder (and Monitor)
                 studioMicGain.connect(studioAnalyser);
                 studioMicGain.connect(studioStreamDest);
                 studioEchoGain.connect(studioAnalyser);
@@ -1762,7 +1856,6 @@
             }
         }
 
-        // Lyrics Teleprompter Auto-Scroll
         function toggleLyricsAutoScroll() {
             const box = document.getElementById('lyrics-teleprompter-box');
             const btnText = document.getElementById('teleprompter-btn-text');
@@ -1782,16 +1875,20 @@
             }
         }
 
-        // 9:16 Reel Canvas Rendering & Recording
         function handleReelCoverUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            const img = new Image();
-            img.onload = () => {
-                reelCoverImage = img;
-                showToast('Reel कवर फोटो अपडेट हो गई है!');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                reelCoverDataUrl = e.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    reelCoverImage = img;
+                    showToast('Reel कवर फोटो अपडेट हो गई है!');
+                };
+                img.src = reelCoverDataUrl;
             };
-            img.src = URL.createObjectURL(file);
+            reader.readAsDataURL(file);
         }
 
         function initReelCanvasLoop() {
@@ -1803,7 +1900,6 @@
                 const w = canvas.width;
                 const h = canvas.height;
 
-                // Background Gradient
                 const bgGrad = ctx.createLinearGradient(0, 0, w, h);
                 bgGrad.addColorStop(0, '#050811');
                 bgGrad.addColorStop(0.5, '#0f172a');
@@ -1811,7 +1907,6 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Get Audio Energy
                 let energy = 0.15;
                 if (studioAnalyser && studioFreqArray && (isStudioKaraokePlaying || isStudioMicActive)) {
                     studioAnalyser.getByteFrequencyData(studioFreqArray);
@@ -1822,7 +1917,6 @@
                     energy = 0.3 + Math.abs(Math.sin(Date.now() * 0.006)) * 0.45;
                 }
 
-                // Glowing Aura Ring
                 const cx = w / 2;
                 const cy = h * 0.38;
                 const baseRadius = 115 + energy * 38;
@@ -1836,7 +1930,6 @@
                 ctx.arc(cx, cy, baseRadius + 60, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Circular Cover Photo or Mic Emblem
                 ctx.save();
                 ctx.beginPath();
                 ctx.arc(cx, cy, 108, 0, Math.PI * 2);
@@ -1854,14 +1947,12 @@
                 }
                 ctx.restore();
 
-                // Neon Ring Border
                 ctx.strokeStyle = '#00f3ff';
                 ctx.lineWidth = 4;
                 ctx.beginPath();
                 ctx.arc(cx, cy, 110, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // Bottom Circular / Linear Spectrum Bars
                 const barCount = 32;
                 const startX = 50;
                 const totalBarArea = w - 100;
@@ -1887,7 +1978,6 @@
                     ctx.fill();
                 }
 
-                // Song Title & Watermark Text
                 const songTitle = document.getElementById('reel-song-title')?.value || 'Rising Star Vocal Cover';
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 26px Rajdhani, sans-serif';
@@ -1898,9 +1988,10 @@
                 ctx.font = '600 18px Orbitron, sans-serif';
                 ctx.fillText('RISING STAR VOCAL STUDIO', cx, h * 0.86);
 
+                const singerTag = currentNormalUser ? `@${currentNormalUser.name}` : '@rstarvocals • Live Karaoke Session';
                 ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
                 ctx.font = '14px Inter, sans-serif';
-                ctx.fillText('@rstarvocals • Live Karaoke Session', cx, h * 0.90);
+                ctx.fillText(singerTag, cx, h * 0.90);
 
                 requestAnimationFrame(renderReel);
             }
@@ -1911,7 +2002,13 @@
         function toggleReelRecording() {
             const btnText = document.getElementById('reel-record-text');
             const timerBadge = document.getElementById('rec-timer-badge');
-            const downloadLink = document.getElementById('reel-download-link');
+            const postBox = document.getElementById('reel-post-box');
+
+            if (!isReelRecording && !currentNormalUser && !adminSession) {
+                showToast('9:16 Reel बनाने और पोस्ट करने के लिए कृपया पहले Free Account बनाएं या Login करें!');
+                openUserAuthModal('signup');
+                return;
+            }
 
             if (isReelRecording) {
                 if (reelRecorder && reelRecorder.state !== 'inactive') {
@@ -1919,7 +2016,8 @@
                 }
                 isReelRecording = false;
                 clearInterval(reelRecTimer);
-                btnText.textContent = 'Start Recording Reel';
+                lastRecordedDurationStr = formatTime(Math.max(1, reelRecSeconds));
+                btnText.textContent = 'Record Again (9:16)';
                 timerBadge.classList.add('hidden');
                 return;
             }
@@ -1928,7 +2026,6 @@
             const canvas = document.getElementById('reelCanvas');
             const canvasStream = canvas.captureStream(30);
 
-            // Combine Canvas Video + Studio Mixed Audio (Karaoke + Mic)
             const combinedTracks = [
                 ...canvasStream.getVideoTracks(),
                 ...(studioStreamDest ? studioStreamDest.stream.getAudioTracks() : [])
@@ -1947,17 +2044,16 @@
             };
 
             reelRecorder.onstop = () => {
-                const blob = new Blob(reelRecordedChunks, { type: 'video/webm' });
-                const url = URL.createObjectURL(blob);
-                downloadLink.href = url;
-                downloadLink.download = `RisingStar-Reel-${Date.now()}.webm`;
-                downloadLink.classList.remove('hidden');
-                showToast('आपकी 9:16 Reel वीडियो तैयार है! नीचे Download बटन दबाएं।');
+                latestReelBlob = new Blob(reelRecordedChunks, { type: 'video/webm' });
+                if (latestReelObjectUrl) URL.revokeObjectURL(latestReelObjectUrl);
+                latestReelObjectUrl = URL.createObjectURL(latestReelBlob);
+                postBox.classList.remove('hidden');
+                showToast('आपकी 9:16 रिकॉर्डिंग तैयार है! अब Post Audio या Post Video दबाएं।');
             };
 
             reelRecorder.start();
             isReelRecording = true;
-            downloadLink.classList.add('hidden');
+            postBox.classList.add('hidden');
             btnText.textContent = 'Stop & Finish Reel';
             timerBadge.classList.remove('hidden');
 
@@ -1969,6 +2065,124 @@
             }, 1000);
 
             showToast('Reel रिकॉर्डिंग शुरू हो गई है! गाना गाएं और समाप्त होने पर Stop दबाएं।');
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function publishRecordedReel(mediaType) {
+            if (!currentNormalUser && !adminSession) {
+                pendingReelPostTypeAfterLogin = mediaType;
+                showToast('पोस्ट करने के लिए कृपया पहले Login करें!');
+                openUserAuthModal('signup');
+                return;
+            }
+
+            if (!latestReelBlob || !latestReelObjectUrl) {
+                showToast('पहले अपनी 9:16 Reel रिकॉर्ड करें।');
+                return;
+            }
+
+            const title = (document.getElementById('reel-song-title')?.value || '').trim() || 'Rising Star 9:16 Cover';
+            const category = document.getElementById('reel-post-category')?.value || 'Romantic';
+            const singerName = currentNormalUser ? currentNormalUser.name : (adminSession ? adminSession.username : 'RAHUL');
+            const ownerId = currentNormalUser ? currentNormalUser.id : 'admin';
+
+            const audioBtn = document.getElementById('post-reel-audio-btn');
+            const videoBtn = document.getElementById('post-reel-video-btn');
+            audioBtn.disabled = true;
+            videoBtn.disabled = true;
+
+            const activeBtn = mediaType === 'audio' ? audioBtn : videoBtn;
+            const originalHtml = activeBtn.innerHTML;
+            activeBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Posting...</span>`;
+
+            const canvas = document.getElementById('reelCanvas');
+            const snapshotThumb = reelCoverDataUrl || (canvas ? canvas.toDataURL('image/jpeg', 0.72) : '');
+
+            const newId = (mediaType === 'audio' ? 'ua_' : 'uv_') + Date.now();
+            const localMediaUrl = URL.createObjectURL(latestReelBlob);
+
+            const localSongItem = {
+                id: newId,
+                type: mediaType,
+                category,
+                title,
+                credits: `Vocal: ${singerName} • 9:16 Studio`,
+                url: mediaType === 'audio' ? localMediaUrl : '',
+                videoUrl: mediaType === 'video' ? localMediaUrl : '',
+                duration: lastRecordedDurationStr,
+                description: `${singerName} द्वारा Rising Star Studio में रिकॉर्ड किया गया 9:16 ${mediaType === 'audio' ? 'ऑडियो' : 'वीडियो'} गीत।`,
+                thumbnail: snapshotThumb,
+                likes: 0,
+                ownerId
+            };
+
+            // 1. तुरंत वेबसाइट पर Audio या Video कार्ड दिखाएं और चलाएं
+            if (mediaType === 'audio') {
+                audioTracks.unshift(localSongItem);
+                renderAudioGrid();
+                updateStats();
+                document.getElementById('audio-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => playAudioById(newId, true), 450);
+            } else {
+                videoTracks.unshift(localSongItem);
+                renderVideoGrid();
+                updateStats();
+                document.getElementById('video-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => openCinemaVideo(newId), 450);
+            }
+
+            // 2. Google Apps Script Backend में भी सेव करने का प्रयास करें
+            if (!OFFLINE_USER_DEMO && isScriptConfigured()) {
+                try {
+                    let mediaBase64 = '';
+                    // 8MB तक की रिकॉर्डिंग को Base64 में भेजकर Drive/Sheet में स्टोर करें
+                    if (latestReelBlob.size <= 8 * 1024 * 1024) {
+                        mediaBase64 = await blobToBase64(latestReelBlob);
+                    }
+
+                    const payload = {
+                        action: currentNormalUser ? 'userAddSong' : 'addSong',
+                        userId: ownerId,
+                        contact: currentNormalUser ? currentNormalUser.contact : '',
+                        username: adminSession ? adminSession.username : '',
+                        password: adminSession ? adminSession.password : '',
+                        mediaBase64: mediaBase64,
+                        song: {
+                            ...localSongItem,
+                            url: '',
+                            videoUrl: '',
+                            thumbnail: snapshotThumb.length < 40000 ? snapshotThumb : ''
+                        }
+                    };
+
+                    const res = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data.status === 'success' && data.mediaUrl) {
+                        if (mediaType === 'audio') localSongItem.url = normalizeAudioUrl(data.mediaUrl);
+                        else localSongItem.videoUrl = data.mediaUrl;
+                    }
+                } catch (err) {
+                    // यदि सर्वर पर अपलोड में समय लगे तो भी लोकल प्लेबैक चलता रहेगा
+                }
+            }
+
+            audioBtn.disabled = false;
+            videoBtn.disabled = false;
+            activeBtn.innerHTML = originalHtml;
+            showToast(`बधाई हो ${singerName}! आपका ${mediaType === 'audio' ? 'Audio' : 'Video'} गाना पोस्ट होकर चलने लगा है! 🎶`);
         }
 
         // =========================================================================
@@ -1989,7 +2203,7 @@
             { name: 'B', freq: 246.94 }
         ];
 
-        let selectedScaleIdx = 1; // Default C# (पहली काली)
+        let selectedScaleIdx = 1;
         let tanpuraOscSa = null;
         let tanpuraOscPa = null;
         let tanpuraGain = null;
@@ -2042,7 +2256,7 @@
 
             tanpuraOscPa = studioCtx.createOscillator();
             tanpuraOscPa.type = 'triangle';
-            tanpuraOscPa.frequency.value = base * 1.498; // Pancham (Pa)
+            tanpuraOscPa.frequency.value = base * 1.498;
 
             const filter = studioCtx.createBiquadFilter();
             filter.type = 'lowpass';
@@ -2066,7 +2280,6 @@
             if (tanpuraGain) tanpuraGain.gain.value = Number(val);
         }
 
-        // 5-Minute Warm-Up Timer
         let warmupRemaining = 300;
         let warmupInterval = null;
         let isWarmupRunning = false;
@@ -2125,7 +2338,7 @@
             track.likes = (Number(track.likes) || 0) + 1;
             renderAudioGrid();
             showToast(`आपने "${track.title}" को पसंद किया ❤️`);
-            if (isScriptConfigured()) {
+            if (isScriptConfigured() && !String(id).startsWith('ua_')) {
                 try {
                     await fetch(SCRIPT_URL, {
                         method: 'POST',
@@ -2398,7 +2611,6 @@
             showToast('डेमो प्लेलिस्ट रीसेट हो गई।');
         }
 
-        // Contact & WhatsApp Modal
         function openContactModal() { document.getElementById('contact-modal').classList.remove('hidden'); }
         function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
 
@@ -2512,9 +2724,234 @@
             requestAnimationFrame(draw);
         }
 
+        // =========================================================================
+        // 12. NORMAL USER ACCOUNT (SIGN UP / LOGIN / SESSION)
+        // =========================================================================
+        function togglePasswordField(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash text-xs';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye text-xs';
+            }
+        }
+
+        function openUserAuthModal(mode = 'signup') {
+            switchUserAuthMode(mode);
+            document.getElementById('user-auth-modal').classList.remove('hidden');
+        }
+
+        function closeUserAuthModal() {
+            document.getElementById('user-auth-modal').classList.add('hidden');
+        }
+
+        function switchUserAuthMode(mode) {
+            const signupForm = document.getElementById('user-signup-form');
+            const loginForm = document.getElementById('user-login-form');
+            const tabSignup = document.getElementById('tab-user-signup');
+            const tabLogin = document.getElementById('tab-user-login');
+            const title = document.getElementById('user-modal-title');
+            const subtitle = document.getElementById('user-modal-subtitle');
+
+            if (mode === 'signup') {
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabSignup.className = 'py-2 rounded-lg text-xs font-orbitron font-bold bg-cyanNeon text-obsidian transition';
+                tabLogin.className = 'py-2 rounded-lg text-xs font-orbitron font-bold text-slate-400 hover:text-white transition';
+                title.textContent = 'Create Account';
+                subtitle.textContent = 'Email या Mobile नंबर से नया अकाउंट बनाएं';
+            } else {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                tabLogin.className = 'py-2 rounded-lg text-xs font-orbitron font-bold bg-magentaWave text-white transition';
+                tabSignup.className = 'py-2 rounded-lg text-xs font-orbitron font-bold text-slate-400 hover:text-white transition';
+                title.textContent = 'User Login';
+                subtitle.textContent = 'अपने अकाउंट में लॉगिन करें';
+            }
+        }
+
+        function updateNormalUserUI(user) {
+            const authBtn = document.getElementById('user-auth-btn');
+            const profilePill = document.getElementById('user-profile-pill');
+            const displayName = document.getElementById('user-display-name');
+
+            if (user && user.name) {
+                if (authBtn) authBtn.classList.add('hidden');
+                if (profilePill) profilePill.classList.remove('hidden');
+                if (displayName) displayName.textContent = user.name;
+                const senderInput = document.getElementById('sender-name');
+                if (senderInput && !senderInput.value) senderInput.value = user.name;
+
+                if (pendingReelPostTypeAfterLogin && latestReelBlob) {
+                    const postType = pendingReelPostTypeAfterLogin;
+                    pendingReelPostTypeAfterLogin = null;
+                    setTimeout(() => publishRecordedReel(postType), 450);
+                }
+            } else {
+                if (authBtn) authBtn.classList.remove('hidden');
+                if (profilePill) profilePill.classList.add('hidden');
+            }
+        }
+
+        function checkNormalUserSession() {
+            try {
+                const saved = localStorage.getItem('rahul_normal_user');
+                if (saved) {
+                    currentNormalUser = JSON.parse(saved);
+                    updateNormalUserUI(currentNormalUser);
+                } else {
+                    updateNormalUserUI(null);
+                }
+            } catch (e) {
+                updateNormalUserUI(null);
+            }
+        }
+
+        function userLogout() {
+            currentNormalUser = null;
+            localStorage.removeItem('rahul_normal_user');
+            updateNormalUserUI(null);
+            showToast('आप अपने यूज़र अकाउंट से Logout हो गए हैं।');
+        }
+
+        document.getElementById('user-signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const contact = document.getElementById('reg-contact').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+            const confirmPassword = document.getElementById('reg-confirm-password').value.trim();
+            const btn = document.getElementById('user-signup-btn');
+
+            const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+            const isMobile = /^(\+91)?[6-9]\d{9}$/.test(contact.replace(/\s+/g, ''));
+
+            if (!isEmail && !isMobile) {
+                showToast('कृपया सही Email ID या 10 अंकों का Mobile नंबर डालें।');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('दोनों पासवर्ड एक जैसे नहीं हैं! कृपया दोबारा जांचें।');
+                return;
+            }
+
+            if (OFFLINE_USER_DEMO || !isScriptConfigured()) {
+                const demoUsers = JSON.parse(localStorage.getItem('rahul_demo_users') || '[]');
+                if (demoUsers.some(u => u.contact.toLowerCase() === contact.toLowerCase())) {
+                    showToast('यह Email/Mobile पहले से रजिस्टर्ड है!');
+                    return;
+                }
+                const newUser = { id: 'u_' + Date.now(), name, contact, password };
+                demoUsers.push(newUser);
+                localStorage.setItem('rahul_demo_users', JSON.stringify(demoUsers));
+                currentNormalUser = { id: newUser.id, name, contact };
+                localStorage.setItem('rahul_normal_user', JSON.stringify(currentNormalUser));
+                updateNormalUserUI(currentNormalUser);
+                closeUserAuthModal();
+                e.target.reset();
+                showToast(`स्वागत है ${name}! आपका अकाउंट बन गया है।`);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Creating Account...</span>`;
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'userRegister',
+                        name,
+                        contact,
+                        password
+                    })
+                });
+                const result = await response.json();
+
+                if (result.status === 'success' && result.user) {
+                    currentNormalUser = result.user;
+                    localStorage.setItem('rahul_normal_user', JSON.stringify(currentNormalUser));
+                    updateNormalUserUI(currentNormalUser);
+                    closeUserAuthModal();
+                    e.target.reset();
+                    showToast(`स्वागत है ${name}! आपका अकाउंट सफलतापूर्वक बन गया है।`);
+                } else {
+                    showToast(result.message || 'अकाउंट बनाने में समस्या आई।');
+                }
+            } catch (err) {
+                showToast('सर्वर से संपर्क नहीं हो सका। कृपया पुनः प्रयास करें।');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-user-check"></i> <span>Create My Account</span>`;
+            }
+        });
+
+        document.getElementById('user-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const contact = document.getElementById('user-login-contact').value.trim();
+            const password = document.getElementById('user-login-password').value.trim();
+            const btn = document.getElementById('user-login-submit-btn');
+
+            if (OFFLINE_USER_DEMO || !isScriptConfigured()) {
+                const demoUsers = JSON.parse(localStorage.getItem('rahul_demo_users') || '[]');
+                const found = demoUsers.find(u => u.contact.toLowerCase() === contact.toLowerCase() && u.password === password);
+                if (found) {
+                    currentNormalUser = { id: found.id, name: found.name, contact: found.contact };
+                    localStorage.setItem('rahul_normal_user', JSON.stringify(currentNormalUser));
+                    updateNormalUserUI(currentNormalUser);
+                    closeUserAuthModal();
+                    e.target.reset();
+                    showToast(`स्वागत है ${found.name}!`);
+                } else {
+                    showToast('गलत Email/Mobile या Password!');
+                }
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Logging in...</span>`;
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'userLogin',
+                        contact,
+                        password
+                    })
+                });
+                const result = await response.json();
+
+                if (result.status === 'success' && result.user) {
+                    currentNormalUser = result.user;
+                    localStorage.setItem('rahul_normal_user', JSON.stringify(currentNormalUser));
+                    updateNormalUserUI(currentNormalUser);
+                    closeUserAuthModal();
+                    e.target.reset();
+                    showToast(`स्वागत है ${result.user.name}! Login सफल रहा।`);
+                } else {
+                    showToast(result.message || 'गलत Email/Mobile या Password!');
+                }
+            } catch (err) {
+                showToast('लॉगिन करते समय त्रुटि हुई।');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> <span>Login to Account</span>`;
+            }
+        });
+
         // Initialize Everything
         document.addEventListener('DOMContentLoaded', () => {
             checkAdminSession();
+            checkNormalUserSession();
             fetchSongsFromSheet(false);
             initHeroVisualizer();
             initReelCanvasLoop();

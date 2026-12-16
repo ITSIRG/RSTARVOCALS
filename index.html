@@ -2,7 +2,7 @@
 <html lang="hi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAHUL | Rising Star Vocal Studio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -164,38 +164,42 @@
                 <a href="#contact-section" class="text-slate-300 hover:text-cyanNeon transition">Contact</a>
             </nav>
 
-            <!-- Right Actions (User Auth + Admin + Mobile Menu Toggle) -->
+            <!-- Right Actions (Sign up & Unified Sign in + Role Badges) -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-                <!-- Normal User Account Button (Logged Out State) -->
+                <!-- Sign up Button (Logged Out State) -->
                 <button id="user-auth-btn" onclick="openUserAuthModal('signup')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-user-plus"></i>
-                    <span>Sign Up / Login</span>
+                    <span>Sign up</span>
                 </button>
 
-                <!-- Normal User Profile Badge (Logged In State - No +Post Button) -->
+                <!-- Normal User Role Badge (Logged In State) -->
                 <div id="user-profile-pill" class="hidden flex items-center gap-1.5 sm:gap-2">
                     <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] sm:text-xs font-semibold">
                         <i class="fa-solid fa-circle-user text-emerald-400"></i>
-                        <span id="user-display-name" class="max-w-[75px] sm:max-w-[120px] truncate">User</span>
-                        <button onclick="userLogout()" class="ml-1 text-slate-400 hover:text-red-400" title="User Logout">
+                        <span id="user-display-name" class="max-w-[75px] sm:max-w-[110px] truncate">User</span>
+                        <span class="px-1.5 py-0.2 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-orbitron uppercase">Normal</span>
+                        <button onclick="userLogout()" class="ml-1 text-slate-400 hover:text-red-400" title="Sign out">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Admin Login Button -->
-                <button id="admin-login-btn" onclick="openLoginModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-slateDark/90 hover:bg-slate-800 text-slate-300 hover:text-cyanNeon border border-slate-700/80 transition flex items-center gap-1.5" title="Admin Login">
-                    <i class="fa-solid fa-lock text-cyanSky"></i>
-                    <span class="hidden sm:inline">Admin</span>
+                <!-- Unified Sign in Button (For both Admin & Normal User) -->
+                <button id="admin-login-btn" onclick="openLoginModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-gradient-to-r from-magentaWave/20 to-purplePulse/20 hover:from-magentaWave/30 hover:to-purplePulse/30 text-white border border-magentaWave/50 transition flex items-center gap-1.5" title="Sign in (Admin / User)">
+                    <i class="fa-solid fa-right-to-bracket text-magentaWave"></i>
+                    <span>Sign in</span>
                 </button>
 
-                <!-- Admin Controls (Logged In State) -->
+                <!-- Admin Role Controls (Logged In State) -->
                 <div id="admin-controls" class="hidden flex items-center gap-1.5">
+                    <span class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-orbitron font-bold uppercase">
+                        <i class="fa-solid fa-crown text-[9px]"></i> Admin
+                    </span>
                     <button onclick="openManageModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/40 transition flex items-center gap-1">
-                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-sliders"></i>
                         <span class="hidden sm:inline">Admin Panel</span>
                     </button>
-                    <button onclick="adminLogout()" class="px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition" title="Admin Logout">
+                    <button onclick="adminLogout()" class="px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition" title="Admin Sign out">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
                 </div>
@@ -712,17 +716,17 @@
         </div>
     </footer>
 
-    <!-- MODAL: NORMAL USER SIGN UP & LOGIN -->
+    <!-- MODAL: NEW USER SIGN UP -->
     <div id="user-auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cyanNeon/40 relative">
             <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon/20 to-magentaWave/20 border border-cyanNeon/40 flex items-center justify-center text-cyanNeon">
-                        <i class="fa-solid fa-user-astronaut text-lg"></i>
+                        <i class="fa-solid fa-user-plus text-lg"></i>
                     </div>
                     <div>
-                        <h3 id="user-modal-title" class="font-orbitron text-lg sm:text-xl font-bold text-white">Create Account</h3>
-                        <p id="user-modal-subtitle" class="text-xs text-slate-400">Rising Star Vocal Studio से जुड़ें</p>
+                        <h3 id="user-modal-title" class="font-orbitron text-lg sm:text-xl font-bold text-white">Sign up</h3>
+                        <p id="user-modal-subtitle" class="text-xs text-slate-400">नया यूज़र अकाउंट बनाएं (Normal Role)</p>
                     </div>
                 </div>
                 <button onclick="closeUserAuthModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
@@ -730,13 +734,9 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-2 bg-obsidian p-1 rounded-xl border border-slate-800 mb-5">
-                <button type="button" id="tab-user-signup" onclick="switchUserAuthMode('signup')" class="py-2 rounded-lg text-xs font-orbitron font-bold bg-cyanNeon text-obsidian transition">
-                    New Account (Sign Up)
-                </button>
-                <button type="button" id="tab-user-login" onclick="switchUserAuthMode('login')" class="py-2 rounded-lg text-xs font-orbitron font-bold text-slate-400 hover:text-white transition">
-                    Login
-                </button>
+            <div class="hidden">
+                <button type="button" id="tab-user-signup"></button>
+                <button type="button" id="tab-user-login"></button>
             </div>
 
             <!-- Form 1: New User Registration -->
@@ -765,8 +765,12 @@
 
                 <button type="submit" id="user-signup-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-sm neon-glow-btn flex items-center justify-center gap-2 mt-2">
                     <i class="fa-solid fa-user-check"></i>
-                    <span>Create My Account</span>
+                    <span>Sign up</span>
                 </button>
+
+                <p class="text-center text-xs text-slate-400 pt-1">
+                    पहले से अकाउंट है? <button type="button" onclick="closeUserAuthModal(); openLoginModal();" class="text-magentaWave hover:underline font-semibold">Sign in करें</button>
+                </p>
             </form>
 
             <!-- Form 2: Existing User Login -->
@@ -793,17 +797,17 @@
         </div>
     </div>
 
-    <!-- MODAL: ADMIN LOGIN -->
+    <!-- MODAL: UNIFIED SIGN IN (ADMIN & NORMAL USER) -->
     <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cyanNeon/40 relative">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-magentaWave/40 relative">
             <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-cyanNeon/15 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon">
-                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon/20 to-magentaWave/20 border border-magentaWave/40 flex items-center justify-center text-magentaWave">
+                        <i class="fa-solid fa-right-to-bracket text-lg"></i>
                     </div>
                     <div>
-                        <h3 class="font-orbitron text-lg sm:text-xl font-bold text-white">Admin Login</h3>
-                        <p class="text-xs text-slate-400">केवल Admin के लिए लॉगिन</p>
+                        <h3 class="font-orbitron text-lg sm:text-xl font-bold text-white">Sign in</h3>
+                        <p class="text-xs text-slate-400">Admin या Normal User अकाउंट से लॉगिन करें</p>
                     </div>
                 </div>
                 <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
@@ -813,17 +817,31 @@
 
             <form id="admin-login-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Admin Username / ID</label>
-                    <input type="text" id="login-username" required placeholder="Enter Admin ID" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Username / Email / Mobile *</label>
+                    <input type="text" id="login-username" required placeholder="Admin Username या Email / Mobile नंबर" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Password (Google Sheet Verified)</label>
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none">
+                    <label class="block text-xs font-rajdhani uppercase tracking-wider text-cyanSky mb-1">Password *</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:border-cyanNeon focus:outline-none pr-10">
+                        <button type="button" onclick="togglePasswordField('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyanNeon">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
                 </div>
-                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-cyanSky text-obsidian font-orbitron font-bold text-sm neon-glow-btn flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-unlock-keyhole"></i>
-                    <span>Verify & Login</span>
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-magentaWave to-purplePulse text-white font-orbitron font-bold text-sm shadow-lg shadow-magentaWave/30 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Sign in</span>
                 </button>
+
+                <div class="pt-2 border-t border-slate-800/80 text-center space-y-1">
+                    <p class="text-[11px] text-slate-400">
+                        Admin ID से लॉगिन पर <span class="text-amber-300 font-semibold">Admin Role</span> और यूज़र अकाउंट से <span class="text-emerald-300 font-semibold">Normal Role</span> मिलेगा।
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        नया अकाउंट बनाना है? <button type="button" onclick="closeLoginModal(); openUserAuthModal('signup');" class="text-cyanNeon hover:underline font-semibold">Sign up करें</button>
+                    </p>
+                </div>
             </form>
         </div>
     </div>
@@ -1274,14 +1292,19 @@
         }
 
         function applySongsData(songsList) {
-            const normalizedSongs = songsList.map(s => ({
-                ...s,
-                type: String(s.type || (s.videoUrl ? 'video' : 'audio')).trim().toLowerCase(),
-                url: normalizeAudioUrl(s.url),
-                videoUrl: String(s.videoUrl || '').trim(),
-                thumbnail: normalizeImageUrl(s.thumbnail),
-                ownerId: String(s.ownerId || '').trim()
-            }));
+            const normalizedSongs = songsList.map(s => {
+                const rawCat = String(s.category || s.Category || s.tag || s.Tag || '').trim();
+                const cleanCat = (!rawCat || rawCat.toLowerCase() === 'undefined' || rawCat.toLowerCase() === 'null') ? 'Romantic' : rawCat;
+                return {
+                    ...s,
+                    type: String(s.type || (s.videoUrl ? 'video' : 'audio')).trim().toLowerCase(),
+                    category: cleanCat,
+                    url: normalizeAudioUrl(s.url),
+                    videoUrl: String(s.videoUrl || '').trim(),
+                    thumbnail: normalizeImageUrl(s.thumbnail),
+                    ownerId: String(s.ownerId || '').trim()
+                };
+            });
 
             audioTracks = normalizedSongs.filter(s => s.type === 'audio');
             videoTracks = normalizedSongs.filter(s => s.type === 'video');
@@ -1369,6 +1392,15 @@
             return audioTracks.filter(t => String(t.category).toLowerCase() === currentFilter.toLowerCase());
         }
 
+        function canUserDeleteSong(song) {
+            if (!song) return false;
+            if (adminSession) return true;
+            if (currentNormalUser && song.ownerId && String(song.ownerId).trim() === String(currentNormalUser.id).trim()) {
+                return true;
+            }
+            return false;
+        }
+
         function renderAudioGrid() {
             const grid = document.getElementById('audio-grid');
             if (!grid) return;
@@ -1381,51 +1413,86 @@
 
             grid.innerHTML = tracks.map(track => {
                 const activeTrack = track.id === currentTrackId && isPlaying;
-                const coverImg = normalizeImageUrl(track.thumbnail);
-
-                const leftMediaHtml = coverImg
-                    ? `<div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border border-cyanSky/30">
-                           <img src="${escapeHTML(coverImg)}" alt="${escapeHTML(track.title)}" onerror="this.style.display='none'" class="w-full h-full object-cover">
-                           <button onclick="playAudioById('${escapeHTML(track.id)}')" class="absolute inset-0 bg-obsidian/55 hover:bg-obsidian/35 text-cyanNeon flex items-center justify-center transition">
-                               <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-0.5'} text-base"></i>
-                           </button>
-                       </div>`
-                    : `<button onclick="playAudioById('${escapeHTML(track.id)}')" class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyanNeon to-cyanSky text-obsidian flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyanNeon/20 transition">
-                           <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-0.5'}"></i>
-                       </button>`;
+                const coverImg = normalizeImageUrl(track.thumbnail) || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80';
+                const canDelete = canUserDeleteSong(track);
 
                 return `
-                    <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition ${activeTrack ? 'border-cyanNeon/70' : ''}">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                ${leftMediaHtml}
-                                <div class="min-w-0">
-                                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-rajdhani font-semibold bg-cyanSky/10 text-cyanSky border border-cyanSky/20 mb-1">
-                                        ${escapeHTML(track.category || 'Karaoke')}
-                                    </span>
-                                    <h3 class="font-rajdhani font-bold text-base sm:text-lg text-white leading-snug truncate">${escapeHTML(track.title)}</h3>
-                                    <p class="text-xs text-slate-400 truncate">${escapeHTML(track.credits || 'Vocal: RAHUL')}</p>
-                                </div>
+                    <div class="glass-card rounded-2xl overflow-hidden group transition flex flex-col justify-between ${activeTrack ? 'border-cyanNeon/80 shadow-[0_0_25px_rgba(0,243,255,0.22)]' : ''}">
+                        <!-- 1:1 Square Cover Photo Block with Live Visualization Overlay -->
+                        <div class="relative w-full aspect-square bg-slateDark overflow-hidden">
+                            <img src="${escapeHTML(coverImg)}" alt="${escapeHTML(track.title)}" onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            
+                            <!-- Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-black/25"></div>
+
+                            <!-- Top Badges: Category & Owner Delete Button -->
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-rajdhani font-bold bg-obsidian/80 text-cyanNeon border border-cyanNeon/35 backdrop-blur-md">
+                                    ${escapeHTML(track.category || 'General')}
+                                </span>
+                                ${canDelete ? `
+                                    <button onclick="event.stopPropagation(); deleteUserOrAdminSong('audio', '${escapeHTML(track.id)}')" class="w-8 h-8 rounded-full bg-red-600/85 hover:bg-red-500 text-white flex items-center justify-center shadow-lg transition backdrop-blur-md" title="Delete Your Song">
+                                        <i class="fa-solid fa-trash-can text-xs"></i>
+                                    </button>
+                                ` : ''}
                             </div>
-                            ${activeTrack ? `
-                                <div class="flex items-end gap-1 h-5 flex-shrink-0">
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                </div>` : ''}
+
+                            <!-- Center Play / Pause Button -->
+                            <button onclick="playAudioById('${escapeHTML(track.id)}')" class="absolute inset-0 flex items-center justify-center z-0 group/play" aria-label="Play ${escapeHTML(track.title)}">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full ${activeTrack ? 'bg-cyanNeon text-obsidian scale-105' : 'bg-obsidian/75 text-cyanNeon border border-cyanNeon/60 group-hover/play:bg-cyanNeon group-hover/play:text-obsidian group-hover/play:scale-110'} flex items-center justify-center shadow-[0_0_25px_rgba(0,243,255,0.4)] transition duration-300 backdrop-blur-sm">
+                                    <i class="fa-solid ${activeTrack ? 'fa-pause' : 'fa-play ml-1'} text-xl sm:text-2xl"></i>
+                                </div>
+                            </button>
+
+                            <!-- Visualization Overlay on Cover Photo -->
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 pointer-events-none z-10">
+                                <div class="flex items-end gap-1 h-7 px-2.5 py-1 rounded-xl bg-obsidian/70 border border-cyanNeon/25 backdrop-blur-sm">
+                                    ${activeTrack ? `
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="text-[10px] font-orbitron text-cyanNeon ml-1.5 tracking-wider">PLAYING</span>
+                                    ` : `
+                                        <span class="w-[3px] h-2 bg-cyanSky/50 rounded-full"></span>
+                                        <span class="w-[3px] h-3.5 bg-cyanNeon/60 rounded-full"></span>
+                                        <span class="w-[3px] h-2.5 bg-magentaWave/60 rounded-full"></span>
+                                        <span class="w-[3px] h-4 bg-cyanSky/60 rounded-full"></span>
+                                        <span class="w-[3px] h-2 bg-cyanNeon/50 rounded-full"></span>
+                                        <span class="text-[10px] font-rajdhani text-slate-300 ml-1.5">TAP TO PLAY</span>
+                                    `}
+                                </div>
+                                <span class="px-2.5 py-1 rounded-xl bg-obsidian/75 border border-slate-700/80 text-[11px] font-mono text-cyanSky backdrop-blur-sm">
+                                    <i class="fa-regular fa-clock mr-1"></i>${escapeHTML(track.duration || '03:45')}
+                                </span>
+                            </div>
                         </div>
 
-                        <div class="flex items-center justify-between pt-2.5 border-t border-slate-800/80 text-xs text-slate-400">
-                            <span class="font-mono"><i class="fa-regular fa-clock mr-1 text-cyanSky"></i>${escapeHTML(track.duration || '03:45')}</span>
-                            <div class="flex items-center gap-3">
-                                <button onclick="toggleLike('${escapeHTML(track.id)}')" class="hover:text-pink-400 transition flex items-center gap-1 py-1 px-1.5">
-                                    <i class="fa-solid fa-heart text-pink-500"></i>
-                                    <span>${Number(track.likes) || 0}</span>
+                        <!-- Song Name & Other Details Below Cover -->
+                        <div class="p-4 flex flex-col justify-between gap-3 flex-1 bg-obsidian/40">
+                            <div class="min-w-0">
+                                <h3 onclick="playAudioById('${escapeHTML(track.id)}')" class="cursor-pointer font-rajdhani font-bold text-lg sm:text-xl text-white hover:text-cyanNeon transition leading-snug line-clamp-1">
+                                    ${escapeHTML(track.title)}
+                                </h3>
+                                <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHTML(track.credits || 'Vocal: RAHUL')}</p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2.5 border-t border-slate-800/80 text-xs text-slate-400">
+                                <button onclick="playAudioById('${escapeHTML(track.id)}')" class="text-cyanSky hover:text-cyanNeon font-rajdhani font-bold text-xs flex items-center gap-1.5 transition">
+                                    <i class="fa-solid ${activeTrack ? 'fa-volume-high' : 'fa-headphones'}"></i>
+                                    <span>${activeTrack ? 'Now Playing' : 'Listen Track'}</span>
                                 </button>
-                                <button onclick="shareTrackById('${escapeHTML(track.id)}')" class="hover:text-cyanNeon transition flex items-center gap-1 py-1 px-1.5">
-                                    <i class="fa-solid fa-share-nodes"></i>
-                                </button>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="toggleLike('${escapeHTML(track.id)}')" class="hover:text-pink-400 transition flex items-center gap-1 py-1 px-2 rounded-lg bg-slateDark/70 border border-slate-800">
+                                        <i class="fa-solid fa-heart text-pink-500"></i>
+                                        <span>${Number(track.likes) || 0}</span>
+                                    </button>
+                                    <button onclick="shareTrackById('${escapeHTML(track.id)}')" class="hover:text-cyanNeon transition flex items-center gap-1 py-1 px-2 rounded-lg bg-slateDark/70 border border-slate-800" title="Share">
+                                        <i class="fa-solid fa-share-nodes"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>`;
@@ -1454,6 +1521,7 @@
 
             grid.innerHTML = videoTracks.map(video => {
                 const thumb = normalizeImageUrl(video.thumbnail) || 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80';
+                const canDelete = canUserDeleteSong(video);
                 return `
                     <div onclick="openCinemaVideo('${escapeHTML(video.id)}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group transition flex flex-col">
                         <div class="relative aspect-video bg-black overflow-hidden">
@@ -1464,9 +1532,16 @@
                                     <i class="fa-solid fa-play text-lg sm:text-xl ml-0.5"></i>
                                 </div>
                             </div>
-                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-magentaWave/40 text-magentaWave text-[11px] font-rajdhani font-semibold">
-                                ${escapeHTML(video.category || 'Video Cover')}
-                            </span>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-magentaWave/40 text-magentaWave text-[11px] font-rajdhani font-semibold">
+                                    ${escapeHTML(video.category || 'Video Cover')}
+                                </span>
+                                ${canDelete ? `
+                                    <button onclick="event.stopPropagation(); deleteUserOrAdminSong('video', '${escapeHTML(video.id)}')" class="w-8 h-8 rounded-full bg-red-600/85 hover:bg-red-500 text-white flex items-center justify-center shadow-lg transition backdrop-blur-md" title="Delete Your Video">
+                                        <i class="fa-solid fa-trash-can text-xs"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
                         </div>
                         <div class="p-4 sm:p-5 space-y-1.5">
                             <h3 class="font-rajdhani font-bold text-lg sm:text-xl text-white group-hover:text-magentaWave transition line-clamp-1">${escapeHTML(video.title)}</h3>
@@ -1553,6 +1628,14 @@
             document.getElementById('mobile-play-btn').innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
         }
 
+        function setPlayingUIState(playing, statusText) {
+            isPlaying = playing;
+            updatePlayButtonsUI();
+            const statusEl = document.getElementById('hero-player-status');
+            if (statusEl && statusText) statusEl.textContent = statusText;
+            renderAudioGrid();
+        }
+
         function playAudioById(trackId, forcePlay = true) {
             const track = audioTracks.find(t => t.id === trackId);
             if (!track) return;
@@ -1571,31 +1654,37 @@
 
             document.getElementById('hero-now-playing').textContent = `♪ ${track.title}`;
 
-            if (isSameTrack && isPlaying && forcePlay) {
-                pauseAudioInternal();
+            if (isSameTrack && isPlaying) {
+                if (forcePlay) pauseAudioInternal();
                 return;
             }
 
             if (!isSameTrack) {
                 demoProgress = 0;
+                htmlAudio.pause();
                 htmlAudio.currentTime = 0;
                 document.getElementById('current-time').textContent = '0:00';
                 document.getElementById('seek-slider').value = 0;
             }
-
-            isPlaying = true;
-            updatePlayButtonsUI();
-            document.getElementById('hero-player-status').textContent = 'NOW PLAYING';
-            renderAudioGrid();
 
             const streamUrl = normalizeAudioUrl(track.url);
             if (streamUrl) {
                 stopSynthFallback();
                 setupWebAudioAnalyser();
                 if (htmlAudio.src !== streamUrl) htmlAudio.src = streamUrl;
-                htmlAudio.play().catch(() => startSynthFallback(track));
+                setPlayingUIState(true, 'LOADING...');
+                htmlAudio.play()
+                    .then(() => {
+                        setPlayingUIState(true, 'NOW PLAYING');
+                    })
+                    .catch(() => {
+                        showToast('ऑडियो स्ट्रीम लोड नहीं हो सका, डेमो टाइमर चलाया जा रहा है।');
+                        setPlayingUIState(true, 'DEMO PLAYBACK');
+                        startSynthFallback(track);
+                    });
             } else {
                 htmlAudio.pause();
+                setPlayingUIState(true, 'DEMO PLAYBACK');
                 startSynthFallback(track);
             }
         }
@@ -1610,14 +1699,19 @@
                 pauseAudioInternal();
             } else {
                 const track = audioTracks.find(t => t.id === currentTrackId);
-                isPlaying = true;
-                updatePlayButtonsUI();
-                document.getElementById('hero-player-status').textContent = 'NOW PLAYING';
-                renderAudioGrid();
-                if (track && track.url && !isUsingSynthFallback) {
+                if (!track) return;
+                const streamUrl = normalizeAudioUrl(track.url);
+                if (streamUrl && !isUsingSynthFallback) {
                     setupWebAudioAnalyser();
-                    htmlAudio.play().catch(() => startSynthFallback(track));
-                } else if (track) {
+                    setPlayingUIState(true, 'LOADING...');
+                    htmlAudio.play()
+                        .then(() => setPlayingUIState(true, 'NOW PLAYING'))
+                        .catch(() => {
+                            setPlayingUIState(true, 'DEMO PLAYBACK');
+                            startSynthFallback(track);
+                        });
+                } else {
+                    setPlayingUIState(true, 'DEMO PLAYBACK');
                     startSynthFallback(track);
                 }
             }
@@ -1645,6 +1739,15 @@
             }
         });
         htmlAudio.addEventListener('ended', playNextTrack);
+        htmlAudio.addEventListener('error', () => {
+            if (!currentTrackId || isUsingSynthFallback) return;
+            const track = audioTracks.find(t => t.id === currentTrackId);
+            if (track && isPlaying) {
+                showToast('ऑडियो फ़ाइल लोड करने में समस्या आई, डेमो मोड सक्रिय।');
+                setPlayingUIState(true, 'DEMO PLAYBACK');
+                startSynthFallback(track);
+            }
+        });
 
         document.getElementById('seek-slider').addEventListener('input', (e) => {
             const pct = Number(e.target.value) / 100;
@@ -1668,9 +1771,13 @@
         let studioKaraokeSource = null;
         let studioKaraokeGain = null;
         let studioMicStream = null;
+        let studioMicSource = null;
         let studioMicGain = null;
         let studioDelayNode = null;
+        let studioEchoFeedback = null;
         let studioEchoGain = null;
+        let currentMicGainVal = 1.2;
+        let currentEchoMixVal = 0.25;
         let studioAnalyser = null;
         let studioStreamDest = null;
         let studioFreqArray = null;
@@ -1787,16 +1894,30 @@
             }
         }
 
+        function disconnectStudioMicNodes() {
+            [studioMicSource, studioMicGain, studioDelayNode, studioEchoFeedback, studioEchoGain].forEach(node => {
+                if (node) {
+                    try { node.disconnect(); } catch (e) {}
+                }
+            });
+            studioMicSource = null;
+            studioMicGain = null;
+            studioDelayNode = null;
+            studioEchoFeedback = null;
+            studioEchoGain = null;
+            if (studioMicStream) {
+                studioMicStream.getTracks().forEach(t => t.stop());
+                studioMicStream = null;
+            }
+        }
+
         async function toggleStudioMic() {
             ensureStudioAudioEngine();
             const textEl = document.getElementById('toggle-mic-text');
             const badge = document.getElementById('studio-mic-badge');
 
             if (isStudioMicActive) {
-                if (studioMicStream) {
-                    studioMicStream.getTracks().forEach(t => t.stop());
-                    studioMicStream = null;
-                }
+                disconnectStudioMicNodes();
                 isStudioMicActive = false;
                 textEl.textContent = 'Enable Live Mic';
                 badge.textContent = 'MIC: OFF';
@@ -1806,24 +1927,25 @@
             }
 
             try {
+                disconnectStudioMicNodes();
                 studioMicStream = await navigator.mediaDevices.getUserMedia({
                     audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
                 });
-                const micSource = studioCtx.createMediaStreamSource(studioMicStream);
+                studioMicSource = studioCtx.createMediaStreamSource(studioMicStream);
                 studioMicGain = studioCtx.createGain();
-                studioMicGain.gain.value = 1.2;
+                studioMicGain.gain.value = currentMicGainVal;
 
                 studioDelayNode = studioCtx.createDelay();
                 studioDelayNode.delayTime.value = 0.24;
-                const feedback = studioCtx.createGain();
-                feedback.gain.value = 0.28;
+                studioEchoFeedback = studioCtx.createGain();
+                studioEchoFeedback.gain.value = 0.28;
                 studioEchoGain = studioCtx.createGain();
-                studioEchoGain.gain.value = 0.25;
+                studioEchoGain.gain.value = currentEchoMixVal;
 
-                micSource.connect(studioMicGain);
+                studioMicSource.connect(studioMicGain);
                 studioMicGain.connect(studioDelayNode);
-                studioDelayNode.connect(feedback);
-                feedback.connect(studioDelayNode);
+                studioDelayNode.connect(studioEchoFeedback);
+                studioEchoFeedback.connect(studioDelayNode);
                 studioDelayNode.connect(studioEchoGain);
 
                 studioMicGain.connect(studioAnalyser);
@@ -1838,6 +1960,7 @@
                 badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
                 showToast('Live Mic चालू हो गया है! अब आप गा सकते हैं।');
             } catch (err) {
+                disconnectStudioMicNodes();
                 showToast('माइक की अनुमति (Permission) नहीं मिली। ब्राउज़र सेटिंग्स जांचें।');
             }
         }
@@ -1848,9 +1971,11 @@
                 document.getElementById('val-karaoke-vol').textContent = `${Math.round(v * 100)}%`;
                 if (studioKaraokeGain) studioKaraokeGain.gain.value = v;
             } else if (type === 'mic') {
+                currentMicGainVal = v;
                 document.getElementById('val-mic-gain').textContent = `${Math.round(v * 100)}%`;
                 if (studioMicGain) studioMicGain.gain.value = v;
             } else if (type === 'echo') {
+                currentEchoMixVal = v;
                 document.getElementById('val-echo-mix').textContent = `${Math.round(v * 100)}%`;
                 if (studioEchoGain) studioEchoGain.gain.value = v;
             }
@@ -2171,8 +2296,15 @@
                     });
                     const data = await res.json();
                     if (data.status === 'success' && data.mediaUrl) {
-                        if (mediaType === 'audio') localSongItem.url = normalizeAudioUrl(data.mediaUrl);
-                        else localSongItem.videoUrl = data.mediaUrl;
+                        if (mediaType === 'audio') {
+                            localSongItem.url = normalizeAudioUrl(data.mediaUrl);
+                            renderAudioGrid();
+                        } else {
+                            localSongItem.videoUrl = data.mediaUrl;
+                            renderVideoGrid();
+                        }
+                    } else {
+                        showToast('नोट: क्लाउड पर सेव नहीं हुआ, यह रिकॉर्डिंग केवल इस सेशन में चलेगी।');
                     }
                 } catch (err) {
                     // यदि सर्वर पर अपलोड में समय लगे तो भी लोकल प्लेबैक चलता रहेगा
@@ -2246,6 +2378,8 @@
                 return;
             }
 
+            if (isPlaying) pauseAudioInternal();
+            if (isStudioKaraokePlaying) toggleStudioKaraoke();
             const base = TANPURA_SCALES[selectedScaleIdx].freq;
             tanpuraGain = studioCtx.createGain();
             tanpuraGain.gain.value = 0.22;
@@ -2371,9 +2505,34 @@
             shareTrackById(currentTrackId);
         }
 
+        function refreshAuthHeaderState() {
+            const signupBtn = document.getElementById('user-auth-btn');
+            const signinBtn = document.getElementById('admin-login-btn');
+            const userPill = document.getElementById('user-profile-pill');
+            const adminCtrls = document.getElementById('admin-controls');
+
+            if (adminSession) {
+                signupBtn?.classList.add('hidden');
+                signinBtn?.classList.add('hidden');
+                userPill?.classList.add('hidden');
+                adminCtrls?.classList.remove('hidden');
+            } else if (currentNormalUser && currentNormalUser.name) {
+                signupBtn?.classList.add('hidden');
+                signinBtn?.classList.add('hidden');
+                adminCtrls?.classList.add('hidden');
+                userPill?.classList.remove('hidden');
+            } else {
+                signupBtn?.classList.remove('hidden');
+                signinBtn?.classList.remove('hidden');
+                userPill?.classList.add('hidden');
+                adminCtrls?.classList.add('hidden');
+            }
+        }
+
         function updateAdminUI(isLoggedIn) {
-            document.getElementById('admin-login-btn')?.classList.toggle('hidden', isLoggedIn);
-            document.getElementById('admin-controls')?.classList.toggle('hidden', !isLoggedIn);
+            refreshAuthHeaderState();
+            renderAudioGrid();
+            renderVideoGrid();
         }
 
         function checkAdminSession() {
@@ -2381,6 +2540,7 @@
                 const saved = sessionStorage.getItem('rahul_admin_session');
                 if (saved) {
                     adminSession = JSON.parse(saved);
+                    adminSession.role = 'admin';
                     updateAdminUI(true);
                 } else {
                     updateAdminUI(false);
@@ -2398,50 +2558,93 @@
 
         document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const username = document.getElementById('login-username').value.trim();
+            const identifier = document.getElementById('login-username').value.trim();
             const password = document.getElementById('login-password').value.trim();
             const submitBtn = document.getElementById('login-submit-btn');
 
-            if (!isScriptConfigured()) {
-                if (username.toLowerCase() === 'rahul' && password === 'rahul123') {
-                    adminSession = { username, password };
+            if (OFFLINE_USER_DEMO || !isScriptConfigured()) {
+                // 1. Check Admin credentials in Demo/Offline mode
+                if (identifier.toLowerCase() === 'rahul' && password === 'rahul123') {
+                    currentNormalUser = null;
+                    localStorage.removeItem('rahul_normal_user');
+                    adminSession = { username: identifier, password, role: 'admin' };
                     sessionStorage.setItem('rahul_admin_session', JSON.stringify(adminSession));
                     updateAdminUI(true);
                     closeLoginModal();
                     e.target.reset();
+                    showToast(`स्वागत है ${identifier}! आपको Admin रोल प्राप्त हुआ है।`);
                     openManageModal();
+                    return;
+                }
+                // 2. Check Normal User credentials in Demo/Offline mode
+                const demoUsers = JSON.parse(localStorage.getItem('rahul_demo_users') || '[]');
+                const found = demoUsers.find(u => u.contact.toLowerCase() === identifier.toLowerCase() && u.password === password);
+                if (found) {
+                    adminSession = null;
+                    sessionStorage.removeItem('rahul_admin_session');
+                    currentNormalUser = { id: found.id, name: found.name, contact: found.contact, role: 'normal' };
+                    localStorage.setItem('rahul_normal_user', JSON.stringify(currentNormalUser));
+                    updateNormalUserUI(currentNormalUser);
+                    closeLoginModal();
+                    e.target.reset();
+                    showToast(`स्वागत है ${found.name}! आपको Normal यूज़र रोल प्राप्त हुआ है।`);
                 } else {
-                    showToast('Demo Mode: Username "rahul" और Password "rahul123" डालें।');
+                    showToast('गलत Username/Email/Mobile या Password!');
                 }
                 return;
             }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying...</span>`;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Signing in...</span>`;
             try {
-                const response = await fetch(SCRIPT_URL, {
+                // Step 1: Try Admin Login first (Admin Sheet)
+                const adminRes = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'login', username, password })
+                    body: JSON.stringify({ action: 'login', username: identifier, password })
                 });
-                const result = await response.json();
-                if (result.status === 'success') {
-                    adminSession = { username, password };
+                const adminResult = await adminRes.json();
+
+                if (adminResult.status === 'success') {
+                    currentNormalUser = null;
+                    localStorage.removeItem('rahul_normal_user');
+                    adminSession = { username: identifier, password, role: 'admin' };
                     sessionStorage.setItem('rahul_admin_session', JSON.stringify(adminSession));
                     updateAdminUI(true);
                     closeLoginModal();
                     e.target.reset();
-                    showToast(`स्वागत है ${username}!`);
+                    showToast(`स्वागत है ${identifier}! आपको Admin रोल प्राप्त हुआ है।`);
                     openManageModal();
+                    return;
+                }
+
+                // Step 2: If not Admin, try Normal User Login (Users Sheet)
+                const userRes = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'userLogin', contact: identifier, password })
+                });
+                const userResult = await userRes.json();
+
+                if (userResult.status === 'success' && userResult.user) {
+                    adminSession = null;
+                    sessionStorage.removeItem('rahul_admin_session');
+                    currentNormalUser = { ...userResult.user, role: 'normal' };
+                    localStorage.setItem('rahul_normal_user', JSON.stringify(currentNormalUser));
+                    updateNormalUserUI(currentNormalUser);
+                    closeLoginModal();
+                    e.target.reset();
+                    showToast(`स्वागत है ${userResult.user.name}! आपको Normal यूज़र रोल प्राप्त हुआ है।`);
                 } else {
-                    showToast(result.message || 'गलत Username या Password!');
+                    showToast('गलत Username / Email / Mobile या Password!');
                 }
             } catch (err) {
-                showToast('Google Sheet से सत्यापन नहीं हो सका।');
+                showToast('सर्वर से सत्यापन नहीं हो सका। कृपया पुनः प्रयास करें।');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fa-solid fa-unlock-keyhole"></i> <span>Verify & Login</span>`;
+                submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> <span>Sign in</span>`;
             }
         });
 
@@ -2488,10 +2691,13 @@
                 if (ytMatch && ytMatch[1]) finalThumbnail = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
             }
 
+            const selectedCategory = String(category || 'Romantic').trim();
             const newSongPayload = {
                 id: (type === 'audio' ? 'a_' : 'v_') + Date.now(),
                 type,
-                category,
+                category: selectedCategory,
+                Category: selectedCategory,
+                tag: selectedCategory,
                 title,
                 credits,
                 url: type === 'audio' ? url : '',
@@ -2509,7 +2715,7 @@
                 renderManageList();
                 e.target.reset();
                 toggleFormFields();
-                showToast('Demo Mode: गाना जोड़ा गया।');
+                showToast(`Demo Mode: गाना "${selectedCategory}" टैग के साथ जोड़ा गया।`);
                 return;
             }
 
@@ -2524,12 +2730,23 @@
                         action: 'addSong',
                         username: adminSession.username,
                         password: adminSession.password,
+                        category: selectedCategory,
                         song: newSongPayload
                     })
                 });
                 const result = await response.json();
                 if (result.status === 'success') {
-                    showToast('गाना Google Sheet में सेव हो गया है!');
+                    // Add immediately with exact chosen category and sync cache
+                    if (type === 'audio') {
+                        audioTracks.unshift({ ...newSongPayload, url: normalizeAudioUrl(url) });
+                        renderAudioGrid();
+                    } else {
+                        videoTracks.unshift(newSongPayload);
+                        renderVideoGrid();
+                    }
+                    updateStats();
+                    renderManageList();
+                    showToast(`गाना "${selectedCategory}" टैग के साथ Google Sheet में सेव हो गया है!`);
                     e.target.reset();
                     toggleFormFields();
                     await fetchSongsFromSheet(false);
@@ -2569,29 +2786,84 @@
         }
 
         async function deleteItem(type, id) {
-            if (!adminSession) return;
-            if (!isScriptConfigured()) {
-                if (type === 'audio') { audioTracks = audioTracks.filter(a => a.id !== id); renderAudioGrid(); }
-                else { videoTracks = videoTracks.filter(v => v.id !== id); renderVideoGrid(); }
-                updateStats();
-                renderManageList();
+            return deleteUserOrAdminSong(type, id);
+        }
+
+        async function deleteUserOrAdminSong(type, id) {
+            const list = type === 'audio' ? audioTracks : videoTracks;
+            const song = list.find(item => item.id === id);
+            if (!song) return;
+
+            if (!canUserDeleteSong(song)) {
+                showToast('आप केवल अपने द्वारा पोस्ट किए गए गाने ही डिलीट कर सकते हैं!');
                 return;
             }
+
+            if (!confirm(`क्या आप वाकई "${song.title}" को डिलीट करना चाहते हैं?`)) {
+                return;
+            }
+
+            // Stop playback if the deleted track is currently playing
+            if (type === 'audio' && currentTrackId === id) {
+                currentTrackId = null;
+                pauseAudioInternal();
+            }
+
+            // Remove locally immediately for instant feedback
+            if (type === 'audio') {
+                audioTracks = audioTracks.filter(a => a.id !== id);
+                renderAudioGrid();
+            } else {
+                videoTracks = videoTracks.filter(v => v.id !== id);
+                renderVideoGrid();
+            }
+            updateStats();
+            if (adminSession) renderManageList();
+
+            // Update local cache if present
+            try {
+                const cached = JSON.parse(localStorage.getItem('rahul_cached_songs') || '[]');
+                if (Array.isArray(cached) && cached.length > 0) {
+                    localStorage.setItem('rahul_cached_songs', JSON.stringify(cached.filter(s => s.id !== id)));
+                }
+            } catch (e) {}
+
+            if (OFFLINE_USER_DEMO || !isScriptConfigured()) {
+                showToast('गाना सफलतापूर्वक हटा दिया गया है।');
+                return;
+            }
+
             showToast('Google Sheet से गाना हटाया जा रहा है...');
             try {
+                const payload = adminSession
+                    ? {
+                        action: 'deleteSong',
+                        username: adminSession.username,
+                        password: adminSession.password,
+                        id
+                    }
+                    : {
+                        action: 'userDeleteSong',
+                        userId: currentNormalUser.id,
+                        contact: currentNormalUser.contact,
+                        id
+                    };
+
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     redirect: 'follow',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'deleteSong', username: adminSession.username, password: adminSession.password, id })
+                    body: JSON.stringify(payload)
                 });
                 const result = await response.json();
                 if (result.status === 'success') {
-                    showToast('गाना हटा दिया गया है।');
+                    showToast('गाना सफलतापूर्वक डिलीट कर दिया गया है!');
                     await fetchSongsFromSheet(false);
+                } else {
+                    showToast(result.message || 'सर्वर से गाना डिलीट करने में समस्या आई।');
                 }
             } catch (err) {
-                showToast('त्रुटि हुई।');
+                showToast('गाना लोकल लिस्ट से हटा दिया गया है।');
             }
         }
 
@@ -2750,38 +3022,26 @@
         }
 
         function switchUserAuthMode(mode) {
+            if (mode === 'login') {
+                closeUserAuthModal();
+                openLoginModal();
+                return;
+            }
             const signupForm = document.getElementById('user-signup-form');
             const loginForm = document.getElementById('user-login-form');
-            const tabSignup = document.getElementById('tab-user-signup');
-            const tabLogin = document.getElementById('tab-user-login');
             const title = document.getElementById('user-modal-title');
             const subtitle = document.getElementById('user-modal-subtitle');
-
-            if (mode === 'signup') {
-                signupForm.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-                tabSignup.className = 'py-2 rounded-lg text-xs font-orbitron font-bold bg-cyanNeon text-obsidian transition';
-                tabLogin.className = 'py-2 rounded-lg text-xs font-orbitron font-bold text-slate-400 hover:text-white transition';
-                title.textContent = 'Create Account';
-                subtitle.textContent = 'Email या Mobile नंबर से नया अकाउंट बनाएं';
-            } else {
-                signupForm.classList.add('hidden');
-                loginForm.classList.remove('hidden');
-                tabLogin.className = 'py-2 rounded-lg text-xs font-orbitron font-bold bg-magentaWave text-white transition';
-                tabSignup.className = 'py-2 rounded-lg text-xs font-orbitron font-bold text-slate-400 hover:text-white transition';
-                title.textContent = 'User Login';
-                subtitle.textContent = 'अपने अकाउंट में लॉगिन करें';
-            }
+            if (signupForm) signupForm.classList.remove('hidden');
+            if (loginForm) loginForm.classList.add('hidden');
+            if (title) title.textContent = 'Sign up';
+            if (subtitle) subtitle.textContent = 'नया यूज़र अकाउंट बनाएं (Normal Role)';
         }
 
         function updateNormalUserUI(user) {
-            const authBtn = document.getElementById('user-auth-btn');
-            const profilePill = document.getElementById('user-profile-pill');
             const displayName = document.getElementById('user-display-name');
 
             if (user && user.name) {
-                if (authBtn) authBtn.classList.add('hidden');
-                if (profilePill) profilePill.classList.remove('hidden');
+                user.role = 'normal';
                 if (displayName) displayName.textContent = user.name;
                 const senderInput = document.getElementById('sender-name');
                 if (senderInput && !senderInput.value) senderInput.value = user.name;
@@ -2791,10 +3051,10 @@
                     pendingReelPostTypeAfterLogin = null;
                     setTimeout(() => publishRecordedReel(postType), 450);
                 }
-            } else {
-                if (authBtn) authBtn.classList.remove('hidden');
-                if (profilePill) profilePill.classList.add('hidden');
             }
+            refreshAuthHeaderState();
+            renderAudioGrid();
+            renderVideoGrid();
         }
 
         function checkNormalUserSession() {

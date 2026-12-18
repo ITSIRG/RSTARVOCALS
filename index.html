@@ -359,7 +359,11 @@
                     </label>
                 </div>
 
-                <audio id="sing-karaoke-player" controls class="hidden w-full h-10"></audio>
+                <!-- Karaoke Audio Player + Drive Warning -->
+                <audio id="sing-karaoke-player" controls playsinline class="hidden w-full h-10"></audio>
+                <p id="audio-error-hint" class="hidden text-[11px] text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5">
+                    ⚠️ Audio play nahi ho saka. Agar Google Drive link hai to usay <strong>GitHub Pages MP3</strong> ya <strong>Dropbox (?dl=1)</strong> direct link se badlein.
+                </p>
                 <audio id="sing-preview-audio" controls class="hidden w-full h-10"></audio>
 
                 <!-- Studio Audio Mixer -->
@@ -532,7 +536,6 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // ✅ आपका Deployed Google Apps Script Web App URL यहाँ पहले से सेट है
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbw1kODqhm-Rrmke0fcFDAxpAfqzf5Pn4lzKk7GJrZQaJ0nLLeF0h3N6yrU0Oqk3moHy/exec';
 
     let state = { users: [], songs: [], moments: [], messages: [], queue: [], roomChat: [] };
@@ -541,9 +544,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let isRecording = false, recTimer = null, recSeconds = 0, trackDuration = 30, vocalMonitorOn = false;
     let cameraOn = false, cameraStream = null, micStream = null, audioCtx = null, monitorGain = null;
 
-    // ✅ Automatic Live Sync Variables
     let autoSyncTimer = null;
     let isSyncing = false;
+
+    const kp = document.getElementById('sing-karaoke-player');
 
     function startAutoSync() {
         stopAutoSync();
@@ -569,14 +573,11 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 isSyncing = false;
             }
-        }, 5000); // हर 5 सेकंड में अपने-आप सिंक
+        }, 5000);
     }
 
     function stopAutoSync() {
-        if (autoSyncTimer) {
-            clearInterval(autoSyncTimer);
-            autoSyncTimer = null;
-        }
+        if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
     }
 
     function setLoading(show, text = 'Google Sheet se sync ho raha hai...') {
@@ -715,6 +716,29 @@ document.addEventListener('DOMContentLoaded', () => {
         switchTab('room');
         startAutoSync();
     }
+
+    function stopCamera() {
+        if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+        cameraOn = false;
+        document.getElementById('sing-camera-video-solo').classList.add('hidden');
+        document.getElementById('sing-camera-video-duet').classList.add('hidden');
+        document.getElementById('duet-right-fallback').classList.remove('hidden');
+        document.getElementById('camera-icon').className = 'fa-solid fa-video-slash text-slate-400';
+        document.getElementById('camera-label').textContent = 'Camera OFF';
+    }
+
+    document.getElementById('btn-toggle-camera').addEventListener('click', async () => {
+        if (cameraOn) return stopCamera();
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+            cameraOn = true;
+            const v = document.getElementById(isDuetMode ? 'sing-camera-video-duet' : 'sing-camera-video-solo');
+            v.srcObject = cameraStream; v.classList.remove('hidden');
+            if (isDuetMode) document.getElementById('duet-right-fallback').classList.add('hidden');
+            document.getElementById('camera-icon').className = 'fa-solid fa-video text-cyan-400';
+            document.getElementById('camera-label').textContent = 'Camera ON';
+        } catch { showToast('Camera unavailable', 'error'); }
+    });
 
     function performLogout() {
         stopAutoSync();
@@ -866,7 +890,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const box = document.getElementById('sing-lyrics-scroll');
         if (!list.length) { box.innerHTML = `<p class="lrc-line active-Both">♪ No LRC lyrics ♪</p>`; return; }
         box.innerHTML = list.map((it, i) => `<p class="lrc-line ${i === idx ? getActiveClass(it.part) : (i < idx ? 'past' : 'upcoming')}" data-idx="${i}" data-time="${it.time}">${isDuetMode ? `<span class="text-[9px] font-mono opacity-80 mr-1">[${it.part}]</span>` : ''}${it.text}</p>`).join('');
-        box.querySelectorAll('.lrc-line').forEach(el => el.addEventListener('click', () => { recSeconds = parseInt(el.dataset.time, 10) || 0; updateLrcByTime(recSeconds); }));
+        box.querySelectorAll('.lrc-line').forEach(el => el.addEventListener('click', () => {
+            const t = parseInt(el.dataset.time, 10) || 0;
+            recSeconds = t;
+            if (kp.src) kp.currentTime = t;
+            updateLrcByTime(t);
+        }));
     }
     function updateLrcByTime(sec) {
         let idx = 0; for (let i = 0; i < parsedLrc.length; i++) { if (sec >= parsedLrc[i].time) idx = i; }
@@ -880,20 +909,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function populateSongs() {
-        const sel = document.getElementById('sing-song-select');
-        if (!state.songs.length) { sel.innerHTML = '<option value="">No songs in Sheet</option>'; return; }
-        sel.innerHTML = state.songs.map(s => `<option value="${s.id}">${s.title} — ${s.artist}</option>`).join('');
-        loadSelectedSong();
-    }
-function toPlayableAudioUrl(url) {
+    function toPlayableAudioUrl(url) {
         if (!url) return '';
-        const match = String(url).match(/[-\w]{25,}/);
-        // Google Drive लिंक को सीधे ऑडियो स्ट्रीमिंग लिंक में बदलें
-        if (String(url).includes('drive.google.com') && match) {
+        const clean = String(url).trim();
+        // Dropbox link auto-convert to direct stream
+        if (clean.includes('dropbox.com')) {
+            return clean.replace(/[?&]dl=0/, '').includes('?') ? clean.replace('dl=0', 'dl=1') : clean + '?dl=1';
+        }
+        // Google Drive link format
+        const match = clean.match(/[-\w]{25,}/);
+        if (clean.includes('drive.google.com') && match) {
             return `https://docs.google.com/uc?export=open&id=${match[0]}`;
         }
-        return url;
+        return clean;
+    }
+
+    function populateSongs() {
+        const sel = document.getElementById('sing-song-select');
+        const prev = sel.value;
+        if (!state.songs.length) { sel.innerHTML = '<option value="">No songs in Sheet</option>'; return; }
+        sel.innerHTML = state.songs.map(s => `<option value="${s.id}">${s.title} — ${s.artist}</option>`).join('');
+        if (prev && state.songs.some(s => s.id === prev)) sel.value = prev;
+        loadSelectedSong();
     }
 
     function loadSelectedSong() {
@@ -901,7 +938,7 @@ function toPlayableAudioUrl(url) {
         if (!song) return;
         document.getElementById('reel-song-title').textContent = song.title;
         document.getElementById('reel-singer-handle').textContent = currentUser ? `@${currentUser.username}` : '@singer';
-        const kp = document.getElementById('sing-karaoke-player');
+        document.getElementById('audio-error-hint').classList.add('hidden');
         const playUrl = toPlayableAudioUrl(song.audioUrl);
         if (playUrl) {
             kp.src = playUrl;
@@ -916,30 +953,63 @@ function toPlayableAudioUrl(url) {
         renderLRC(parseLRC(song.lyrics), 0);
     }
 
-    // Music Volume Slider को सीधे Karaoke Player से जोड़ें
+    // ✅ FIXED: Song selection change listener
+    document.getElementById('sing-song-select').addEventListener('change', loadSelectedSong);
+
+    // ✅ FIXED: Audio Player time sync with Lyrics + Error notice
+    kp.addEventListener('timeupdate', () => {
+        if (!kp.duration) return;
+        const sec = Math.floor(kp.currentTime);
+        document.getElementById('sing-time-current').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        const tot = Math.floor(kp.duration);
+        document.getElementById('sing-time-total').textContent = `${String(Math.floor(tot / 60)).padStart(2, '0')}:${String(tot % 60).padStart(2, '0')}`;
+        document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (kp.currentTime / kp.duration) * 100)}%`;
+        updateLrcByTime(sec);
+    });
+    kp.addEventListener('error', () => {
+        if (kp.src) {
+            document.getElementById('audio-error-hint').classList.remove('hidden');
+            showToast('Audio load failed! Direct MP3 link use karein.', 'error');
+        }
+    });
+
+    // Music Volume Slider
     document.getElementById('music-vol-slider').addEventListener('input', (e) => {
         const v = parseInt(e.target.value, 10) || 0;
         document.getElementById('music-vol-val').textContent = `${v}%`;
-        document.getElementById('sing-karaoke-player').volume = v / 100;
+        kp.volume = v / 100;
     });
+
+    document.getElementById('btn-vocal-monitor').addEventListener('click', () => {
+        vocalMonitorOn = !vocalMonitorOn;
+        if (monitorGain) monitorGain.gain.value = vocalMonitorOn ? 0.65 : 0;
+        document.getElementById('monitor-desc').textContent = vocalMonitorOn ? 'ON (Use headphones)' : 'OFF (Recommended to prevent feedback)';
+        document.getElementById('monitor-desc').className = `text-[10px] ${vocalMonitorOn ? 'text-emerald-400' : 'text-rose-400'}`;
+        document.getElementById('monitor-pill').className = `w-10 h-5 rounded-full p-0.5 flex items-center transition ${vocalMonitorOn ? 'bg-emerald-500' : 'bg-slate-700'}`;
+        document.getElementById('monitor-knob').className = `w-4 h-4 rounded-full transition-transform ${vocalMonitorOn ? 'bg-white translate-x-5' : 'bg-slate-400'}`;
+    });
+
     function stopRecording() {
-const kp = document.getElementById('sing-karaoke-player');
-kp.pause();
+        kp.pause();
         isRecording = false; clearInterval(recTimer);
         if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
         if (audioCtx) { audioCtx.close(); audioCtx = null; }
         document.getElementById('record-btn-icon').className = 'fa-solid fa-microphone';
         document.getElementById('sing-rec-status').textContent = 'READY';
     }
+
     document.getElementById('btn-record-toggle').addEventListener('click', () => {
         if (!isRecording) {
-const kp = document.getElementById('sing-karaoke-player');
-if (kp.src) { kp.currentTime = 0; kp.play().catch(() => showToast('Player par Play dabayein', 'info')); }
+            if (kp.src) {
+                kp.currentTime = 0;
+                kp.play().catch(() => showToast('Player par Play button dabayein', 'info'));
+            }
             isRecording = true; recSeconds = 0;
             document.getElementById('btn-post-moment').classList.add('hidden');
             document.getElementById('record-btn-icon').className = 'fa-solid fa-stop';
             document.getElementById('sing-rec-status').textContent = 'RECORDING';
             recTimer = setInterval(() => {
+                if (kp.src && !kp.paused) return; // Audio chal raha ho to timeupdate handle karega
                 recSeconds++;
                 document.getElementById('sing-time-current').textContent = `00:${String(recSeconds % 60).padStart(2, '0')}`;
                 document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (recSeconds / trackDuration) * 100)}%`;
@@ -1015,7 +1085,7 @@ if (kp.src) { kp.currentTime = 0; kp.play().catch(() => showToast('Player par Pl
         document.getElementById('me-moments-list').innerHTML = myM.map(m => `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 text-xs font-bold text-white">♪ ${m.songTitle}</div>`).join('');
     }
 
-    // ADMIN DASHBOARD (LIVE ROLE + DRIVE IMPORT + DELETE)
+    // ADMIN DASHBOARD
     document.getElementById('header-admin-btn').addEventListener('click', () => { document.getElementById('admin-modal').classList.remove('hidden'); setAdminTab('users'); });
     document.getElementById('btn-close-admin').addEventListener('click', () => document.getElementById('admin-modal').classList.add('hidden'));
     function setAdminTab(tab) {
@@ -1051,10 +1121,10 @@ if (kp.src) { kp.currentTime = 0; kp.play().catch(() => showToast('Player par Pl
         } else if (currentAdminTab === 'songs') {
             body.innerHTML = `
                 <form id="adm-drive-form" class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 space-y-2 mb-3">
-                    <p class="text-xs font-bold text-cyan-400">+ Add Song / Google Drive Import</p>
+                    <p class="text-xs font-bold text-cyan-400">+ Add Song (GitHub / Dropbox Direct MP3 Best)</p>
                     <input id="adm-s-title" required placeholder="Song Title" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                     <input id="adm-s-artist" required placeholder="Artist" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
-                    <input id="adm-s-audio" placeholder="Google Drive Audio File ID / URL" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                    <input id="adm-s-audio" placeholder="Direct MP3 URL / Dropbox / Drive ID" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                     <input id="adm-s-lrcid" placeholder="Optional: Drive .lrc/.txt File ID" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                     <textarea id="adm-s-lrc" rows="3" placeholder="[00:00] [Both] ♪ Intro ♪" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white font-mono"></textarea>
                     <button type="submit" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold text-xs">Save to Google Sheet</button>

@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- PeerJS for Real-Time Live Voice Streaming -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -153,7 +155,7 @@
 
     <!-- ==================== MAIN APP ==================== -->
     <div id="main-app" class="hidden flex-1 flex flex-col min-h-screen">
-        <!-- Fixed Header with Auto-Live Indicator -->
+        <!-- Fixed Header -->
         <header class="sticky top-0 z-30 px-4 py-3 bg-[#0f172a]/95 backdrop-blur border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center shrink-0">
@@ -180,7 +182,7 @@
         <!-- Scrollable Content -->
         <main class="flex-1 overflow-y-auto no-scrollbar pb-24">
 
-            <!-- 1. SINGINGROOM TAB -->
+            <!-- 1. SINGINGROOM TAB (LIVE MULTI-USER + PEERJS VOICE) -->
             <section id="tab-room" class="p-4 space-y-4">
                 <div class="relative rounded-3xl bg-[#1e293b] border border-slate-700/70 p-4 overflow-hidden">
                     <div id="room-reactions-layer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
@@ -217,6 +219,25 @@
                             <i class="fa-solid fa-forward-step text-cyan-400 mr-1"></i>End Turn
                         </button>
                     </div>
+
+                    <!-- Live Voice Audio Controls (PeerJS / WebRTC) -->
+                    <div id="live-audio-bar" class="mt-3 pt-3 border-t border-slate-700/70 flex items-center justify-between gap-2">
+                        <span id="live-audio-status" class="text-[11px] font-semibold text-slate-400 truncate">
+                            <i class="fa-solid fa-tower-broadcast mr-1"></i> Voice: Standby
+                        </span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="btn-live-broadcast" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">
+                                <i class="fa-solid fa-broadcast-tower mr-1"></i> Go Live
+                            </button>
+                            <button type="button" id="btn-live-listen" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold">
+                                <i class="fa-solid fa-headphones mr-1"></i> Listen
+                            </button>
+                            <button type="button" id="btn-live-mute" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 text-[10px] font-bold">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <audio id="live-remote-audio" autoplay playsinline class="hidden"></audio>
                 </div>
 
                 <!-- Live Mic Queue -->
@@ -296,10 +317,8 @@
 
                 <!-- 9:16 Vertical Reel Preview Card -->
                 <div class="relative mx-auto w-full max-w-[270px] aspect-[9/16] rounded-3xl overflow-hidden border border-slate-700 bg-gradient-to-b from-slate-900 via-[#0f172a] to-slate-950 shadow-2xl shadow-cyan-500/10">
-                    <!-- SOLO Camera Background -->
                     <video id="sing-camera-video-solo" autoplay muted playsinline class="hidden absolute inset-0 w-full h-full object-cover z-0"></video>
 
-                    <!-- SPLIT-SCREEN DUET STAGE -->
                     <div id="duet-split-stage" class="hidden absolute inset-0 grid grid-cols-2 z-0">
                         <div class="relative h-full bg-slate-900/90 border-r border-slate-700/80 flex flex-col items-center justify-center p-2 text-center">
                             <img id="duet-left-avatar" src="https://placehold.co/120x120/06b6d4/ffffff?text=A" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 shadow-md mb-1.5">
@@ -316,10 +335,8 @@
                         </div>
                     </div>
 
-                    <!-- Recorded / Uploaded Video Playback -->
                     <video id="sing-preview-video" controls playsinline class="hidden absolute inset-0 w-full h-full object-cover z-20 bg-black"></video>
 
-                    <!-- Overlay with Color-Coded Synced LRC Lyrics -->
                     <div class="relative z-10 w-full h-full flex flex-col justify-between p-3.5 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-slate-950/80 pointer-events-none">
                         <div class="flex items-center justify-between">
                             <span class="px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-700 text-[10px] font-bold text-cyan-400 flex items-center gap-1">
@@ -329,10 +346,8 @@
                             <span id="stage-mode-badge" class="px-2 py-0.5 rounded-full bg-slate-900/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-400">9:16 REEL</span>
                         </div>
 
-                        <!-- Synced Scrolling Lyrics Container -->
                         <div id="sing-lyrics-scroll" class="w-full h-56 overflow-y-auto no-scrollbar pointer-events-auto text-center space-y-2 my-auto py-16 px-1"></div>
 
-                        <!-- Footer Overlay & Progress -->
                         <div class="space-y-1.5">
                             <p id="reel-song-title" class="text-xs font-bold text-white text-center truncate">Track Title</p>
                             <p id="reel-singer-handle" class="text-[10px] text-emerald-400 text-center font-mono">@singer</p>
@@ -359,7 +374,7 @@
                     </label>
                 </div>
 
-                <!-- Karaoke Audio Player + Drive Warning -->
+                <!-- Karaoke Audio Player + Error Notice -->
                 <audio id="sing-karaoke-player" controls playsinline class="hidden w-full h-10"></audio>
                 <p id="audio-error-hint" class="hidden text-[11px] text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5">
                     ⚠️ Audio play nahi ho saka. Agar Google Drive link hai to usay <strong>GitHub Pages MP3</strong> ya <strong>Dropbox (?dl=1)</strong> direct link se badlein.
@@ -457,7 +472,13 @@
             <!-- 5. ME TAB -->
             <section id="tab-me" class="hidden p-4 space-y-4">
                 <div class="bg-[#1e293b] border border-slate-700/70 rounded-3xl p-5 text-center relative">
-                    <img id="me-avatar" src="https://placehold.co/120x120/06b6d4/ffffff?text=U" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-cyan-400/50 mb-3">
+                    <div class="relative w-20 h-20 mx-auto mb-3">
+                        <img id="me-avatar" src="https://placehold.co/120x120/06b6d4/ffffff?text=U" class="w-20 h-20 rounded-full object-cover border-4 border-cyan-400/50">
+                        <label for="me-avatar-input" title="Change Profile Photo" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-cyan-500 text-slate-950 border-2 border-[#1e293b] flex items-center justify-center cursor-pointer hover:bg-cyan-400 transition">
+                            <i class="fa-solid fa-camera text-[11px]"></i>
+                        </label>
+                        <input id="me-avatar-input" type="file" accept="image/*" class="hidden">
+                    </div>
                     <h3 id="me-displayname" class="text-lg font-bold text-white"></h3>
                     <p id="me-username" class="text-xs text-cyan-400 font-mono mb-1"></p>
                     <p id="me-bio" class="text-xs text-slate-300 mb-4"></p>
@@ -527,6 +548,7 @@
             <div class="flex border-b border-slate-800 bg-slate-900/50 text-xs font-semibold">
                 <button type="button" data-admtab="users" class="adm-tab flex-1 py-3 border-b-2 border-cyan-400 text-cyan-400">Users</button>
                 <button type="button" data-admtab="songs" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Songs & Drive</button>
+                <button type="button" data-admtab="sync" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Sync Studio</button>
                 <button type="button" data-admtab="moments" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Moments</button>
             </div>
             <div id="admin-modal-body" class="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar"></div>
@@ -536,16 +558,19 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbw1kODqhm-Rrmke0fcFDAxpAfqzf5Pn4lzKk7GJrZQaJ0nLLeF0h3N6yrU0Oqk3moHy/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyStiP1uNwosZGZBz04E3QemVYoSCPk6xkFdDJXrhQUNEEiImb1_3OS4ZkeeLTMnySO/exec';
 
     let state = { users: [], songs: [], moments: [], messages: [], queue: [], roomChat: [] };
     let currentUser = null, authMode = 'signin', currentTab = 'room', activePeerId = null, currentAdminTab = 'users';
-    let isDuetMode = false, duetPartner = null, selectedDuetPart = 'B', parsedLrc = [], activeLrcIdx = -1;
+    let isDuetMode = false, duetPartner = null, parsedLrc = [], activeLrcIdx = -1;
     let isRecording = false, recTimer = null, recSeconds = 0, trackDuration = 30, vocalMonitorOn = false;
     let cameraOn = false, cameraStream = null, micStream = null, audioCtx = null, monitorGain = null;
 
-    let autoSyncTimer = null;
-    let isSyncing = false;
+    let autoSyncTimer = null, isSyncing = false;
+    let roomTurnInterval = null, roomTurnSeconds = 0;
+
+    // PeerJS Live Voice Variables
+    let peer = null, liveLocalStream = null, isBroadcasting = false, isMicMuted = false;
 
     const kp = document.getElementById('sing-karaoke-player');
 
@@ -623,25 +648,46 @@ document.addEventListener('DOMContentLoaded', () => {
         const json = await res.json();
         if (json.status !== 'ok') throw new Error(json.message || 'Sheet fetch error');
         state.users = (json.users || []).map(u => ({
-            id: String(u.id || ''), username: String(u.username || '').trim(), password: String(u.password || ''),
-            displayName: String(u.name || u.username || 'Singer'), role: String(u.role || 'user').toLowerCase(),
-            bio: String(u.bio || ''), following: safeArr(u.following), avatar: avatarFor(u.name || u.username)
+            id: String(u.id || ''),
+            username: String(u.username || '').trim(),
+            password: String(u.password || ''),
+            displayName: String(u.name || u.username || 'Singer'),
+            role: String(u.role || 'user').toLowerCase(),
+            bio: String(u.bio || ''),
+            following: safeArr(u.following),
+            avatar: u.avatar ? String(u.avatar) : avatarFor(u.name || u.username)
         }));
         state.songs = (json.songs || []).map(s => ({
-            id: String(s.id || ''), title: String(s.title || 'Untitled'), artist: String(s.artist || ''),
-            audioUrl: String(s.audioUrl || ''), lyrics: String(s.lrcLyrics || '')
+            id: String(s.id || ''),
+            title: String(s.title || 'Untitled'),
+            artist: String(s.artist || ''),
+            audioUrl: String(s.audioUrl || ''),
+            lyrics: String(s.lrcLyrics || '')
         }));
         state.moments = (json.moments || []).map(m => ({
-            id: String(m.id || ''), userId: String(m.userId || ''), username: String(m.username || ''),
-            songTitle: String(m.songTitle || ''), isDuet: String(m.isDuet).toUpperCase() === 'TRUE',
-            duetPartnerName: String(m.partnerUsername || ''), mediaUrl: String(m.mediaUrl || ''),
-            likes: safeArr(m.likes), comments: safeArr(m.comments), createdAt: String(m.createdAt || '').slice(0, 10)
+            id: String(m.id || ''),
+            userId: String(m.userId || ''),
+            username: String(m.username || ''),
+            songTitle: String(m.songTitle || ''),
+            isDuet: String(m.isDuet).toUpperCase() === 'TRUE',
+            duetPartnerName: String(m.partnerUsername || ''),
+            mediaUrl: String(m.mediaUrl || ''),
+            likes: safeArr(m.likes),
+            comments: safeArr(m.comments),
+            createdAt: String(m.createdAt || '').slice(0, 10)
         }));
         state.messages = (json.messages || []).map(m => ({
-            id: String(m.id || ''), from: String(m.fromUser || ''), to: String(m.toUser || ''),
-            text: String(m.text || ''), time: String(m.createdAt || '').slice(11, 16)
+            id: String(m.id || ''),
+            from: String(m.fromUser || ''),
+            to: String(m.toUser || ''),
+            text: String(m.text || ''),
+            time: String(m.createdAt || '').slice(11, 16)
         }));
         state.queue = json.queue || [];
+        state.roomChat = state.messages
+            .filter(m => m.to === 'ROOM_CHAT')
+            .slice(-30)
+            .map(m => ({ user: m.from, text: m.text }));
     }
 
     async function postToSheet(action, data) {
@@ -715,6 +761,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('header-admin-btn').classList.toggle('hidden', user.role !== 'admin');
         switchTab('room');
         startAutoSync();
+        initLivePeer();
     }
 
     function stopCamera() {
@@ -742,7 +789,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function performLogout() {
         stopAutoSync();
-        stopRecording(); stopCamera(); currentUser = null; activePeerId = null;
+        stopRecording(); stopCamera();
+        if (liveLocalStream) { liveLocalStream.getTracks().forEach(t => t.stop()); liveLocalStream = null; }
+        if (peer) { peer.destroy(); peer = null; }
+        currentUser = null; activePeerId = null; isBroadcasting = false;
         document.getElementById('main-app').classList.add('hidden');
         document.getElementById('auth-screen').classList.remove('hidden');
     }
@@ -768,57 +818,201 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.getElementById('moment-go-sing').addEventListener('click', () => { setDuetMode(false); switchTab('sing'); });
 
-    // ROOM
+    // ==================== LIVE MULTI-USER SINGINGROOM ====================
+    function startRoomTimer() {
+        clearInterval(roomTurnInterval);
+        roomTurnSeconds = 0;
+        roomTurnInterval = setInterval(() => {
+            roomTurnSeconds++;
+            const m = String(Math.floor(roomTurnSeconds / 60)).padStart(2, '0');
+            const s = String(roomTurnSeconds % 60).padStart(2, '0');
+            document.getElementById('room-turn-timer').textContent = `${m}:${s}`;
+        }, 1000);
+    }
+
     function renderRoom() {
         const active = state.queue[0];
+        const isMyTurn = active && currentUser && active.username.toLowerCase() === currentUser.username.toLowerCase();
+
         if (active) {
-            document.getElementById('stage-singer-name').textContent = '@' + active.username;
+            document.getElementById('stage-singer-name').textContent = isMyTurn ? `You (@${active.username})` : `@${active.username}`;
             document.getElementById('stage-song-name').textContent = `♪ ${active.songTitle || 'Open Mic'}`;
             document.getElementById('stage-avatar').src = avatarFor(active.username);
             document.getElementById('stage-avatar-ring').classList.add('active-speaker');
             document.getElementById('room-viz').classList.remove('opacity-30');
+            if (!roomTurnInterval) startRoomTimer();
         } else {
+            clearInterval(roomTurnInterval);
+            roomTurnInterval = null;
+            document.getElementById('room-turn-timer').textContent = '00:00';
             document.getElementById('stage-singer-name').textContent = 'Stage is Open';
             document.getElementById('stage-song-name').textContent = 'Join the mic queue to sing!';
             document.getElementById('stage-avatar-ring').classList.remove('active-speaker');
             document.getElementById('room-viz').classList.add('opacity-30');
         }
+
+        const inQueue = currentUser && state.queue.some(q => q.username.toLowerCase() === currentUser.username.toLowerCase());
+        document.getElementById('btn-mic-queue-text').textContent = inQueue ? 'In Queue' : 'Join Queue';
         document.getElementById('room-queue-count').textContent = `${state.queue.length} waiting`;
         document.getElementById('room-queue-list').innerHTML = state.queue.length
-            ? state.queue.map((q, i) => `<span class="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200">${i + 1}. @${q.username}</span>`).join('')
+            ? state.queue.map((q, i) => `
+                <span class="shrink-0 px-2.5 py-1 rounded-full border text-[11px] ${i === 0 ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-200'}">
+                    ${i === 0 ? '🎤 ' : (i + 1) + '. '}@${q.username}
+                </span>`).join('')
             : `<span class="text-slate-500 text-[11px]">Queue is empty</span>`;
-        document.getElementById('room-users-grid').innerHTML = state.users.map(u => `
+
+        document.getElementById('room-users-grid').innerHTML = state.users.map(u => {
+            const onStage = active && active.username.toLowerCase() === u.username.toLowerCase();
+            return `
             <div class="flex flex-col items-center text-center">
-                <img src="${u.avatar}" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700">
-                <span class="text-[10px] text-slate-300 mt-1 truncate w-full">${u.username}</span>
-            </div>`).join('');
+                <div class="relative">
+                    <img src="${u.avatar}" class="w-12 h-12 rounded-full object-cover border-2 ${onStage ? 'border-emerald-400 active-speaker' : 'border-slate-700'}">
+                    ${onStage ? `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-slate-950 text-[8px] flex items-center justify-center"><i class="fa-solid fa-microphone"></i></span>` : ''}
+                </div>
+                <span class="text-[10px] ${onStage ? 'text-emerald-300 font-bold' : 'text-slate-300'} mt-1 truncate w-full">${u.username}</span>
+            </div>`;
+        }).join('');
+
         const chatBox = document.getElementById('room-chat-list');
-        chatBox.innerHTML = state.roomChat.map(c => `<div><span class="font-bold text-cyan-400">${c.user}:</span> <span class="text-slate-200">${c.text}</span></div>`).join('');
+        chatBox.innerHTML = state.roomChat.length
+            ? state.roomChat.map(c => `<div><span class="font-bold text-cyan-400">${c.user}:</span> <span class="text-slate-200">${c.text}</span></div>`).join('')
+            : `<p class="text-[11px] text-slate-500 text-center py-4">Say hello to everyone in the room!</p>`;
         chatBox.scrollTop = chatBox.scrollHeight;
     }
+
     document.getElementById('btn-mic-queue').addEventListener('click', async () => {
         if (!currentUser) return;
+        const alreadyIn = state.queue.some(q => q.username.toLowerCase() === currentUser.username.toLowerCase());
+        if (alreadyIn) return showToast('Aap pehle se Mic Queue mein hain!', 'info');
         const sel = document.getElementById('sing-song-select');
         const songTitle = sel.options[sel.selectedIndex]?.text || 'Open Mic';
         setLoading(true, 'Queue Sheet mein update ho raha hai...');
         await postToSheet('joinQueue', { id: 'q_' + Date.now(), username: currentUser.username, songTitle, status: 'waiting' });
         setTimeout(() => syncAll(true), 1200);
     });
+
+    document.getElementById('btn-take-mic').addEventListener('click', () => {
+        if (!currentUser) return;
+        const active = state.queue[0];
+        if (!active) return showToast('Pehle Join Queue par click karein!', 'info');
+        if (active.username.toLowerCase() !== currentUser.username.toLowerCase() && currentUser.role !== 'admin') {
+            return showToast(`Abhi @${active.username} ki baari hai!`, 'info');
+        }
+        switchTab('sing');
+        showToast('Stage Live! Record dabakar gaana shuru karein.', 'success');
+    });
+
+    document.getElementById('btn-end-turn').addEventListener('click', async () => {
+        if (!currentUser || !state.queue.length) return;
+        const active = state.queue[0];
+        const canEnd = active.username.toLowerCase() === currentUser.username.toLowerCase() || currentUser.role === 'admin';
+        if (!canEnd) return showToast('Sirf stage singer ya Admin turn khatam kar sakta hai.', 'error');
+        setLoading(true, 'Turn khatam ho raha hai...');
+        await postToSheet('deleteById', { sheet: 'QUEUE', id: active.id });
+        setTimeout(() => syncAll(true), 1200);
+    });
+
     document.querySelectorAll('.gift-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
             const layer = document.getElementById('room-reactions-layer');
             const el = document.createElement('div');
             el.className = 'floating-gift'; el.style.left = `${15 + Math.random() * 70}%`; el.textContent = btn.dataset.gift;
             layer.appendChild(el); setTimeout(() => el.remove(), 2000);
-            if (currentUser) { state.roomChat.push({ user: currentUser.displayName, text: `sent ${btn.dataset.gift} ${btn.dataset.giftName}!` }); renderRoom(); }
+            if (currentUser) {
+                const msgText = `sent ${btn.dataset.gift} ${btn.dataset.giftName}!`;
+                state.roomChat.push({ user: currentUser.displayName, text: msgText });
+                renderRoom();
+                await postToSheet('addMessage', { id: 'rc_' + Date.now(), fromUser: currentUser.username, toUser: 'ROOM_CHAT', text: msgText });
+            }
         });
     });
-    document.getElementById('room-chat-form').addEventListener('submit', (e) => {
+
+    document.getElementById('room-chat-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const inp = document.getElementById('room-chat-input'); const txt = inp.value.trim();
         if (!txt || !currentUser) return;
+        inp.value = '';
         state.roomChat.push({ user: currentUser.displayName, text: txt });
-        inp.value = ''; renderRoom();
+        renderRoom();
+        await postToSheet('addMessage', { id: 'rc_' + Date.now(), fromUser: currentUser.username, toUser: 'ROOM_CHAT', text: txt });
+    });
+
+    // ==================== REAL-TIME LIVE VOICE (PEERJS / WEBRTC) ====================
+    function makePeerId(username) {
+        return 'rstarvocals-room-' + String(username || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function setVoiceStatus(text, colorClass = 'text-slate-400') {
+        const el = document.getElementById('live-audio-status');
+        el.className = `text-[11px] font-semibold truncate ${colorClass}`;
+        el.innerHTML = `<i class="fa-solid fa-tower-broadcast mr-1"></i> ${text}`;
+    }
+
+    function initLivePeer() {
+        if (!currentUser || peer || typeof Peer === 'undefined') return;
+        peer = new Peer(makePeerId(currentUser.username), { debug: 0 });
+        peer.on('open', () => setVoiceStatus('Voice: Ready', 'text-emerald-400'));
+        peer.on('call', (call) => {
+            if (isBroadcasting && liveLocalStream) call.answer(liveLocalStream);
+            else call.answer();
+        });
+        peer.on('error', (err) => {
+            if (err.type === 'unavailable-id') setVoiceStatus('Voice: Connected (Alt)', 'text-cyan-400');
+        });
+    }
+
+    document.getElementById('btn-live-broadcast').addEventListener('click', async () => {
+        if (!currentUser) return;
+        initLivePeer();
+        if (isBroadcasting) {
+            isBroadcasting = false;
+            if (liveLocalStream) { liveLocalStream.getTracks().forEach(t => t.stop()); liveLocalStream = null; }
+            document.getElementById('btn-live-broadcast').innerHTML = `<i class="fa-solid fa-broadcast-tower mr-1"></i> Go Live`;
+            document.getElementById('btn-live-mute').classList.add('hidden');
+            setVoiceStatus('Voice: Stopped', 'text-slate-400');
+            return;
+        }
+        try {
+            liveLocalStream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
+            });
+            isBroadcasting = true; isMicMuted = false;
+            document.getElementById('btn-live-broadcast').innerHTML = `<i class="fa-solid fa-stop mr-1"></i> Stop Live`;
+            document.getElementById('btn-live-mute').classList.remove('hidden');
+            document.getElementById('btn-live-mute').innerHTML = `<i class="fa-solid fa-microphone text-emerald-400"></i>`;
+            setVoiceStatus('ON AIR • Live Mic', 'text-rose-400');
+            showToast('Aap Live hain! Baaki users Listen dabakar sun sakte hain.', 'success');
+        } catch { showToast('Mic permission allow karein!', 'error'); }
+    });
+
+    document.getElementById('btn-live-listen').addEventListener('click', () => {
+        if (!currentUser) return;
+        initLivePeer();
+        const active = state.queue[0];
+        if (!active) return showToast('Abhi stage par koi singer live nahi hai.', 'info');
+        if (active.username.toLowerCase() === currentUser.username.toLowerCase()) {
+            return showToast('Aap khud stage par hain! Go Live dabayein.', 'info');
+        }
+        setVoiceStatus(`Connecting to @${active.username}...`, 'text-cyan-400');
+        const call = peer.call(makePeerId(active.username), new MediaStream());
+        call.on('stream', (remoteStream) => {
+            const remoteAudio = document.getElementById('live-remote-audio');
+            remoteAudio.srcObject = remoteStream;
+            remoteAudio.play().catch(() => {});
+            setVoiceStatus(`Listening: @${active.username}`, 'text-emerald-400');
+            showToast(`@${active.username} ki live voice connect ho gayi!`, 'success');
+        });
+        call.on('error', () => setVoiceStatus('Singer offline / not broadcasting', 'text-rose-400'));
+    });
+
+    document.getElementById('btn-live-mute').addEventListener('click', () => {
+        if (!liveLocalStream) return;
+        isMicMuted = !isMicMuted;
+        liveLocalStream.getAudioTracks().forEach(t => { t.enabled = !isMicMuted; });
+        document.getElementById('btn-live-mute').innerHTML = isMicMuted
+            ? `<i class="fa-solid fa-microphone-slash text-rose-400"></i>`
+            : `<i class="fa-solid fa-microphone text-emerald-400"></i>`;
+        setVoiceStatus(isMicMuted ? 'MIC MUTED' : 'ON AIR • Live Mic', isMicMuted ? 'text-amber-400' : 'text-rose-400');
     });
 
     // MOMENTS
@@ -871,7 +1065,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('mode-duet-btn').addEventListener('click', () => setDuetMode(true));
 
     function parseLRC(raw) {
-        return String(raw || '').split('\n').map((line, i) => {
+        const textBlock = Array.isArray(raw) ? raw.join('\n') : String(raw || '');
+        return textBlock.split('\n').map((line, i) => {
             const clean = line.trim(); if (!clean) return null;
             const m = clean.match(/^\[(\d{1,2}):(\d{2})\]\s*(.*)$/);
             let time = i * 5, text = clean;
@@ -912,11 +1107,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function toPlayableAudioUrl(url) {
         if (!url) return '';
         const clean = String(url).trim();
-        // Dropbox link auto-convert to direct stream
         if (clean.includes('dropbox.com')) {
             return clean.replace(/[?&]dl=0/, '').includes('?') ? clean.replace('dl=0', 'dl=1') : clean + '?dl=1';
         }
-        // Google Drive link format
         const match = clean.match(/[-\w]{25,}/);
         if (clean.includes('drive.google.com') && match) {
             return `https://docs.google.com/uc?export=open&id=${match[0]}`;
@@ -946,17 +1139,13 @@ document.addEventListener('DOMContentLoaded', () => {
             kp.load();
             kp.classList.remove('hidden');
         } else {
-            kp.pause();
-            kp.removeAttribute('src');
-            kp.classList.add('hidden');
+            kp.pause(); kp.removeAttribute('src'); kp.classList.add('hidden');
         }
         renderLRC(parseLRC(song.lyrics), 0);
     }
 
-    // ✅ FIXED: Song selection change listener
     document.getElementById('sing-song-select').addEventListener('change', loadSelectedSong);
 
-    // ✅ FIXED: Audio Player time sync with Lyrics + Error notice
     kp.addEventListener('timeupdate', () => {
         if (!kp.duration) return;
         const sec = Math.floor(kp.currentTime);
@@ -973,7 +1162,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Music Volume Slider
     document.getElementById('music-vol-slider').addEventListener('input', (e) => {
         const v = parseInt(e.target.value, 10) || 0;
         document.getElementById('music-vol-val').textContent = `${v}%`;
@@ -989,50 +1177,105 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('monitor-knob').className = `w-4 h-4 rounded-full transition-transform ${vocalMonitorOn ? 'bg-white translate-x-5' : 'bg-slate-400'}`;
     });
 
+    let mediaRecorder = null, recordedChunks = [], recordedBlob = null;
+
     function stopRecording() {
         kp.pause();
-        isRecording = false; clearInterval(recTimer);
+        isRecording = false;
+        clearInterval(recTimer);
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.stop();
+        }
         if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
         if (audioCtx) { audioCtx.close(); audioCtx = null; }
         document.getElementById('record-btn-icon').className = 'fa-solid fa-microphone';
         document.getElementById('sing-rec-status').textContent = 'READY';
     }
 
-    document.getElementById('btn-record-toggle').addEventListener('click', () => {
+    document.getElementById('btn-record-toggle').addEventListener('click', async () => {
         if (!isRecording) {
-            if (kp.src) {
-                kp.currentTime = 0;
-                kp.play().catch(() => showToast('Player par Play button dabayein', 'info'));
+            try {
+                micStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                });
+                recordedChunks = [];
+                recordedBlob = null;
+
+                mediaRecorder = new MediaRecorder(micStream);
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    recordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    const preview = document.getElementById('sing-preview-audio');
+                    preview.src = URL.createObjectURL(recordedBlob);
+                    preview.classList.remove('hidden');
+                };
+                mediaRecorder.start();
+
+                if (kp.src) {
+                    kp.currentTime = 0;
+                    kp.play().catch(() => showToast('Player par Play button dabayein', 'info'));
+                }
+                isRecording = true; recSeconds = 0;
+                document.getElementById('btn-post-moment').classList.add('hidden');
+                document.getElementById('record-btn-icon').className = 'fa-solid fa-stop';
+                document.getElementById('sing-rec-status').textContent = 'RECORDING';
+                recTimer = setInterval(() => {
+                    if (kp.src && !kp.paused) return;
+                    recSeconds++;
+                    document.getElementById('sing-time-current').textContent = `00:${String(recSeconds % 60).padStart(2, '0')}`;
+                    document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (recSeconds / trackDuration) * 100)}%`;
+                    updateLrcByTime(recSeconds);
+                }, 1000);
+            } catch {
+                showToast('Microphone permission allow karein!', 'error');
             }
-            isRecording = true; recSeconds = 0;
-            document.getElementById('btn-post-moment').classList.add('hidden');
-            document.getElementById('record-btn-icon').className = 'fa-solid fa-stop';
-            document.getElementById('sing-rec-status').textContent = 'RECORDING';
-            recTimer = setInterval(() => {
-                if (kp.src && !kp.paused) return; // Audio chal raha ho to timeupdate handle karega
-                recSeconds++;
-                document.getElementById('sing-time-current').textContent = `00:${String(recSeconds % 60).padStart(2, '0')}`;
-                document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (recSeconds / trackDuration) * 100)}%`;
-                updateLrcByTime(recSeconds);
-            }, 1000);
         } else {
             stopRecording();
             document.getElementById('btn-post-moment').classList.remove('hidden');
         }
     });
 
+    function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    }
+
     document.getElementById('btn-post-moment').addEventListener('click', async () => {
         if (!currentUser) return;
         const song = state.songs.find(s => s.id === document.getElementById('sing-song-select').value) || { id: '', title: 'Live Cover' };
-        setLoading(true, 'Moment Google Sheet mein post ho raha hai...');
+        setLoading(true, 'Recording Google Drive mein save ho rahi hai...');
+
+        let mediaBase64 = '';
+        let mediaMime = 'audio/webm';
+        if (recordedBlob) {
+            mediaMime = recordedBlob.type || 'audio/webm';
+            mediaBase64 = await blobToBase64(recordedBlob);
+        }
+
         await postToSheet('addMoment', {
-            id: 'm_' + Date.now(), userId: currentUser.id, username: currentUser.username,
-            songId: song.id, songTitle: song.title, isDuet: isDuetMode,
+            id: 'm_' + Date.now(),
+            userId: currentUser.id,
+            username: currentUser.username,
+            songId: song.id,
+            songTitle: song.title,
+            isDuet: isDuetMode,
             partnerUsername: isDuetMode && duetPartner ? (duetPartner.username || duetPartner.displayName) : '',
-            mediaUrl: '', likes: [], comments: []
+            mediaBase64,
+            mediaMime,
+            mediaUrl: '',
+            likes: [],
+            comments: []
         });
+
+        recordedBlob = null;
         document.getElementById('btn-post-moment').classList.add('hidden');
-        setTimeout(() => { syncAll(true); switchTab('moment'); }, 1200);
+        setTimeout(() => { syncAll(true); switchTab('moment'); }, 1800);
     });
 
     // MESSAGES
@@ -1072,7 +1315,49 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { syncAll(false).then(renderThread); }, 1000);
     });
 
-    // PROFILE
+    // PROFILE PHOTO EDIT (Outside renderProfile so it always works once)
+    document.getElementById('me-avatar-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentUser) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = async () => {
+                // Resize to 200x200 square
+                const size = 200;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const min = Math.min(img.width, img.height);
+                const sx = (img.width - min) / 2;
+                const sy = (img.height - min) / 2;
+                ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
+
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                currentUser.avatar = dataUrl;
+                document.getElementById('me-avatar').src = dataUrl;
+
+                // Update local state immediately
+                const uObj = state.users.find(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
+                if (uObj) uObj.avatar = dataUrl;
+
+                setLoading(true, 'Profile photo save ho rahi hai...');
+                await postToSheet('updateUserAvatar', {
+                    id: currentUser.id,
+                    username: currentUser.username,
+                    avatar: dataUrl
+                });
+                setLoading(false);
+                showToast('Profile photo updated!', 'success');
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // PROFILE (1x1 Square Song Cover Grid)
     function renderProfile() {
         if (!currentUser) return;
         const myM = state.moments.filter(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
@@ -1082,20 +1367,63 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('me-bio').textContent = currentUser.bio;
         document.getElementById('me-stat-posts').textContent = myM.length;
         document.getElementById('me-stat-following').textContent = currentUser.following.length;
-        document.getElementById('me-moments-list').innerHTML = myM.map(m => `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 text-xs font-bold text-white">♪ ${m.songTitle}</div>`).join('');
+
+        const listEl = document.getElementById('me-moments-list');
+        if (!myM.length) {
+            listEl.className = 'space-y-2.5';
+            listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Abhi koi song post nahi kiya hai.</p>`;
+            return;
+        }
+
+        // 1x1 Square Cover Card Grid
+        listEl.className = 'grid grid-cols-3 gap-2';
+        listEl.innerHTML = [...myM].reverse().map(m => {
+            const coverLabel = encodeURIComponent((m.songTitle || 'SONG').slice(0, 12));
+            const coverUrl = m.coverUrl || `https://placehold.co/300x300/0f172a/06b6d4?text=${coverLabel}`;
+            return `
+            <div class="group relative aspect-square rounded-xl overflow-hidden bg-[#1e293b] border border-slate-700/80">
+                <img src="${coverUrl}" alt="${m.songTitle}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/15 to-transparent flex flex-col justify-between p-1.5">
+                    <div class="flex justify-between items-start">
+                        <span class="px-1 py-0.5 rounded bg-slate-950/75 text-[8px] font-bold ${m.isDuet ? 'text-amber-300' : 'text-cyan-300'}">
+                            ${m.isDuet ? 'DUET' : 'SOLO'}
+                        </span>
+                        <span class="w-5 h-5 rounded-full bg-cyan-500/90 text-slate-950 flex items-center justify-center">
+                            <i class="fa-solid fa-play text-[8px] ml-0.5"></i>
+                        </span>
+                    </div>
+                    <p class="text-[10px] font-bold text-white truncate">♪ ${m.songTitle}</p>
+                </div>
+            </div>`;
+        }).join('');
     }
 
-    // ADMIN DASHBOARD
-    document.getElementById('header-admin-btn').addEventListener('click', () => { document.getElementById('admin-modal').classList.remove('hidden'); setAdminTab('users'); });
-    document.getElementById('btn-close-admin').addEventListener('click', () => document.getElementById('admin-modal').classList.add('hidden'));
+    /* ============================================================
+       ADMIN DASHBOARD (Users, Songs & Drive, Sync Studio, Moments)
+    ============================================================ */
+    document.getElementById('header-admin-btn').addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        document.getElementById('admin-modal').classList.remove('hidden');
+        setAdminTab('users');
+    });
+    document.getElementById('btn-close-admin').addEventListener('click', () => {
+        document.getElementById('admin-modal').classList.add('hidden');
+        const p = document.getElementById('sync-orig-player');
+        if (p) p.pause();
+    });
+
     function setAdminTab(tab) {
         currentAdminTab = tab;
-        document.querySelectorAll('.adm-tab').forEach(btn => btn.className = `adm-tab flex-1 py-3 border-b-2 ${btn.dataset.admtab === tab ? 'border-cyan-400 text-cyan-400' : 'border-transparent text-slate-400'}`);
+        document.querySelectorAll('.adm-tab').forEach(btn => {
+            btn.className = `adm-tab flex-1 py-3 border-b-2 ${btn.dataset.admtab === tab ? 'border-cyan-400 text-cyan-400' : 'border-transparent text-slate-400'}`;
+        });
         renderAdminBody();
     }
     document.querySelectorAll('.adm-tab').forEach(btn => btn.addEventListener('click', () => setAdminTab(btn.dataset.admtab)));
+
     function renderAdminBody() {
         const body = document.getElementById('admin-modal-body');
+
         if (currentAdminTab === 'users') {
             body.innerHTML = state.users.map(u => {
                 const isAdm = u.role === 'admin';
@@ -1118,10 +1446,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 await postToSheet('updateUserRole', { id: btn.dataset.roleId, role: btn.dataset.nextRole });
                 setTimeout(() => syncAll(true).then(renderAdminBody), 1200);
             }));
+
         } else if (currentAdminTab === 'songs') {
             body.innerHTML = `
                 <form id="adm-drive-form" class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 space-y-2 mb-3">
-                    <p class="text-xs font-bold text-cyan-400">+ Add Song (GitHub / Dropbox Direct MP3 Best)</p>
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold text-cyan-400">+ Add Song (GitHub / Dropbox MP3)</p>
+                        <label class="text-[10px] font-semibold text-emerald-400 bg-[#0f172a] border border-emerald-500/40 px-2 py-1 rounded-lg cursor-pointer">
+                            <i class="fa-solid fa-file-import mr-1"></i> Import .lrc/.txt
+                            <input id="adm-lrc-import" type="file" accept=".lrc,.txt" class="hidden">
+                        </label>
+                    </div>
                     <input id="adm-s-title" required placeholder="Song Title" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                     <input id="adm-s-artist" required placeholder="Artist" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                     <input id="adm-s-audio" placeholder="Direct MP3 URL / Dropbox / Drive ID" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
@@ -1130,6 +1465,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button type="submit" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold text-xs">Save to Google Sheet</button>
                 </form>
                 <div class="space-y-2">${state.songs.map(s => `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex justify-between items-center"><span class="text-xs font-bold text-white truncate">${s.title}</span><button type="button" data-del="SONGS" data-id="${s.id}" class="adm-del px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold">Delete</button></div>`).join('')}</div>`;
+            document.getElementById('adm-lrc-import').addEventListener('change', (e) => {
+                const file = e.target.files[0]; if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => { document.getElementById('adm-s-lrc').value = ev.target.result || ''; showToast(`Imported ${file.name}`, 'success'); };
+                reader.readAsText(file);
+            });
             document.getElementById('adm-drive-form').addEventListener('submit', async (e) => {
                 e.preventDefault(); setLoading(true, 'Song save ho raha hai...');
                 await postToSheet('importSongFromDrive', {
@@ -1139,9 +1480,128 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 setTimeout(() => syncAll(true).then(renderAdminBody), 1200);
             });
+
+        } else if (currentAdminTab === 'sync') {
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <div id="sync-step-1" class="p-3.5 rounded-2xl bg-[#1e293b] border border-slate-700 space-y-2.5">
+                        <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Step 1: Tracks & Lyrics Input</h4>
+                        <input id="sync-title" placeholder="Song Title (e.g., Dil Ibadat)" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                        <input id="sync-artist" placeholder="Artist Name (e.g., KK)" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                        <div>
+                            <label class="text-[10px] text-emerald-400 font-semibold block mb-1">Karaoke Track URL (GitHub/Dropbox MP3 - Library mein save hoga)</label>
+                            <input id="sync-karaoke-url" placeholder="https://.../karaoke.mp3" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-cyan-300 font-semibold block mb-1">Original Track (Timing Sync ke liye - File ya URL)</label>
+                            <input id="sync-orig-file" type="file" accept="audio/*" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500/20 file:text-cyan-300 file:font-bold">
+                            <input id="sync-orig-url" placeholder="Ya Original MP3 URL paste karein" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-300 font-semibold block mb-1">Plain Lyrics Paste Karein (Har line alag row mein)</label>
+                            <textarea id="sync-raw-lyrics" rows="5" placeholder="Dil ibadat kar raha hai&#10;Dhadkanein meri sun" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white"></textarea>
+                        </div>
+                        <button type="button" id="btn-sync-next" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">
+                            Next: Start Timing Sync <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <div id="sync-step-2" class="hidden p-3.5 rounded-2xl bg-[#1e293b] border border-emerald-500/40 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Step 2: Play & Press Spacebar</h4>
+                            <span id="sync-clock" class="text-xs font-mono font-bold text-cyan-300">00:00</span>
+                        </div>
+                        <audio id="sync-orig-player" controls class="w-full h-10"></audio>
+                        <div id="sync-lines-window" class="max-h-52 overflow-y-auto bg-[#0f172a] border border-slate-700 rounded-xl p-2 space-y-1.5 no-scrollbar"></div>
+                        <button type="button" id="btn-sync-tap" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-xs active:scale-95 transition">
+                            <i class="fa-solid fa-hand-pointer mr-1"></i> STAMP LINE (ya SPACEBAR dabayein)
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-sync-reset" class="py-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-xs font-bold">Reset Timing</button>
+                            <button type="button" id="btn-sync-save" class="py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Save to Library</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            let syncLines = [], syncIdx = 0, stampedLrc = [];
+            const origPlayer = document.getElementById('sync-orig-player');
+            const fmtTime = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+            function drawSyncWindow() {
+                const win = document.getElementById('sync-lines-window');
+                win.innerHTML = syncLines.map((line, i) => {
+                    const done = stampedLrc[i], active = i === syncIdx;
+                    return `<div class="px-2.5 py-1.5 rounded-lg text-xs flex justify-between items-center gap-2 ${
+                        active ? 'bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-bold'
+                        : done ? 'bg-emerald-500/10 text-emerald-300/80' : 'text-slate-400'
+                    }"><span class="truncate">${line}</span><span class="font-mono text-[10px] shrink-0">${done ? `[${done.ts}]` : '--:--'}</span></div>`;
+                }).join('');
+                if (win.children[syncIdx]) win.children[syncIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function stampCurrentLine() {
+                if (syncIdx >= syncLines.length) return showToast('Saari lines sync ho chuki hain! Save dabayein.', 'info');
+                stampedLrc[syncIdx] = { ts: fmtTime(origPlayer.currentTime || 0), text: syncLines[syncIdx] };
+                syncIdx++;
+                drawSyncWindow();
+            }
+
+            origPlayer.addEventListener('timeupdate', () => {
+                document.getElementById('sync-clock').textContent = fmtTime(origPlayer.currentTime || 0);
+            });
+
+            document.getElementById('btn-sync-next').addEventListener('click', () => {
+                const raw = document.getElementById('sync-raw-lyrics').value.trim();
+                const file = document.getElementById('sync-orig-file').files[0];
+                const url = document.getElementById('sync-orig-url').value.trim();
+                if (!raw) return showToast('Pehle lyrics paste karein.', 'error');
+                if (!file && !url) return showToast('Original Track file ya URL dalein.', 'error');
+                syncLines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+                syncIdx = 0; stampedLrc = [];
+                origPlayer.src = file ? URL.createObjectURL(file) : toPlayableAudioUrl(url);
+                document.getElementById('sync-step-2').classList.remove('hidden');
+                drawSyncWindow();
+                showToast('Original Track play karein aur Spacebar dabate jayein!', 'success');
+            });
+
+            document.getElementById('btn-sync-tap').addEventListener('click', stampCurrentLine);
+
+            if (window.syncSpaceHandler) document.removeEventListener('keydown', window.syncSpaceHandler);
+            window.syncSpaceHandler = (e) => {
+                const step2 = document.getElementById('sync-step-2');
+                if (!step2 || step2.classList.contains('hidden')) return;
+                if (e.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                    e.preventDefault();
+                    stampCurrentLine();
+                }
+            };
+            document.addEventListener('keydown', window.syncSpaceHandler);
+
+            document.getElementById('btn-sync-reset').addEventListener('click', () => {
+                syncIdx = 0; stampedLrc = []; origPlayer.currentTime = 0; drawSyncWindow();
+            });
+
+            document.getElementById('btn-sync-save').addEventListener('click', async () => {
+                const title = document.getElementById('sync-title').value.trim();
+                const artist = document.getElementById('sync-artist').value.trim() || 'Unknown';
+                const karaokeUrl = document.getElementById('sync-karaoke-url').value.trim();
+                if (!title || !karaokeUrl) return showToast('Song Title aur Karaoke Track URL zaroori hai.', 'error');
+                const finalLrc = stampedLrc.filter(Boolean).map(it => `[${it.ts}] [Both] ${it.text}`).join('\n');
+                if (!finalLrc) return showToast('Kam se kam 1 line stamp karein.', 'error');
+
+                setLoading(true, 'Karaoke + Synced Lyrics Library mein save ho raha hai...');
+                await postToSheet('importSongFromDrive', {
+                    id: 's_' + Date.now(), title, artist, audioFileId: karaokeUrl, lyricsFileId: '', lrcLyrics: finalLrc
+                });
+                origPlayer.pause();
+                setTimeout(() => { syncAll(true); setAdminTab('songs'); }, 1300);
+            });
+
         } else {
             body.innerHTML = state.moments.map(m => `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex justify-between items-center"><span class="text-xs font-bold text-white truncate">${m.songTitle} (@${m.username})</span><button type="button" data-del="MOMENTS" data-id="${m.id}" class="adm-del px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold">Delete</button></div>`).join('');
         }
+
         body.querySelectorAll('.adm-del').forEach(btn => btn.addEventListener('click', async () => {
             setLoading(true, 'Delete ho raha hai...');
             await postToSheet('deleteById', { sheet: btn.dataset.del, id: btn.dataset.id });

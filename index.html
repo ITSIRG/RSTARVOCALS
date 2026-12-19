@@ -10,8 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- PeerJS for Real-Time Live Voice Streaming -->
-    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -57,7 +55,10 @@
             0%, 100% { transform: scaleY(0.25); }
             50% { transform: scaleY(1); }
         }
-        .viz-bar { transform-origin: bottom; animation: waveBar 0.9s ease-in-out infinite; }
+        .viz-bar {
+            transform-origin: bottom;
+            animation: waveBar 0.9s ease-in-out infinite;
+        }
 
         @keyframes floatReaction {
             0% { transform: translateY(0) scale(0.9); opacity: 1; }
@@ -81,21 +82,41 @@
             border-radius: 9999px;
             line-height: 1.35;
         }
-        .lrc-line.past { color: rgba(148, 163, 184, 0.42); font-size: 0.76rem; transform: scale(0.95); }
-        .lrc-line.upcoming { color: rgba(203, 213, 225, 0.65); font-size: 0.78rem; transform: scale(0.97); }
+        .lrc-line.past {
+            color: rgba(148, 163, 184, 0.42);
+            font-size: 0.76rem;
+            transform: scale(0.95);
+        }
+        .lrc-line.upcoming {
+            color: rgba(203, 213, 225, 0.65);
+            font-size: 0.78rem;
+            transform: scale(0.97);
+        }
         .lrc-line.active-A {
-            color: #67e8f9; font-size: 0.9rem; font-weight: 700; transform: scale(1.03);
-            background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(6, 182, 212, 0.6);
+            color: #67e8f9;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transform: scale(1.03);
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.6);
             box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
         }
         .lrc-line.active-B {
-            color: #6ee7b7; font-size: 0.9rem; font-weight: 700; transform: scale(1.03);
-            background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.6);
+            color: #6ee7b7;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transform: scale(1.03);
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.6);
             box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
         }
         .lrc-line.active-Both {
-            color: #fcd34d; font-size: 0.9rem; font-weight: 700; transform: scale(1.03);
-            background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.65);
+            color: #fcd34d;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transform: scale(1.03);
+            background: rgba(245, 158, 11, 0.22);
+            border: 1px solid rgba(245, 158, 11, 0.65);
             box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
         }
     </style>
@@ -103,16 +124,10 @@
 <body>
 
 <div id="app-shell">
-    <!-- Global Sync Loader -->
-    <div id="sync-overlay" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[130] flex flex-col items-center justify-center">
-        <div class="w-10 h-10 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
-        <p id="sync-text" class="mt-3 text-xs font-semibold text-cyan-300">Google Sheet se sync ho raha hai...</p>
-    </div>
-
-    <!-- Toast Notification Container -->
+    <!-- Toast Notification Container (No alert() popups) -->
     <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-[440px] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ==================== AUTH SCREEN (LIVE GOOGLE SHEETS) ==================== -->
+    <!-- ==================== AUTH SCREEN ==================== -->
     <section id="auth-screen" class="flex-1 flex flex-col justify-center p-6 bg-gradient-to-b from-slate-900 via-[#0f172a] to-slate-950">
         <div class="text-center mb-6">
             <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-cyan-500 to-emerald-400 p-[2px] shadow-lg shadow-cyan-500/20">
@@ -121,7 +136,7 @@
                 </div>
             </div>
             <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">RSTARVOCALS</h1>
-            <p class="text-xs text-emerald-400 mt-1 font-semibold">Rising Star Vocal Studio • Live Cloud</p>
+            <p class="text-xs text-slate-400 mt-1">Rising Star Vocal Studio • Live Karaoke & Duets</p>
         </div>
 
         <!-- Sign In / Sign Up Switch -->
@@ -137,11 +152,11 @@
         <form id="auth-form" class="space-y-3.5" novalidate>
             <div id="signup-displayname-wrap" class="hidden">
                 <label class="block text-xs font-medium text-slate-300 mb-1 ml-1">Display Name</label>
-                <input id="auth-displayname" type="text" placeholder="e.g., Rahul Gupta" class="w-full px-4 py-3 rounded-xl bg-[#1e293b] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                <input id="auth-displayname" type="text" placeholder="e.g., Riya Kapoor" class="w-full px-4 py-3 rounded-xl bg-[#1e293b] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
             </div>
             <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1 ml-1">Username</label>
-                <input id="auth-username" type="text" autocomplete="username" placeholder="Enter username" class="w-full px-4 py-3 rounded-xl bg-[#1e293b] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                <input id="auth-username" type="text" autocomplete="username" placeholder="Enter username (e.g. aarav)" class="w-full px-4 py-3 rounded-xl bg-[#1e293b] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
             </div>
             <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1 ml-1">Password</label>
@@ -151,6 +166,28 @@
                 Sign In to Studio
             </button>
         </form>
+
+        <!-- Quick-Fill Buttons -->
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button type="button" id="btn-fill-user" class="py-2.5 px-3 rounded-xl bg-[#1e293b] border border-emerald-500/40 text-emerald-400 text-xs font-semibold hover:bg-slate-800 active:scale-95 transition">
+                <i class="fa-solid fa-user mr-1"></i> Fill User Login
+            </button>
+            <button type="button" id="btn-fill-admin" class="py-2.5 px-3 rounded-xl bg-[#1e293b] border border-cyan-500/40 text-cyan-400 text-xs font-semibold hover:bg-slate-800 active:scale-95 transition">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Fill Admin Login
+            </button>
+        </div>
+
+        <!-- Default Accounts + Reset App Data -->
+        <div class="mt-5 p-3.5 rounded-2xl bg-[#1e293b]/60 border border-slate-700/60 text-xs text-slate-400 space-y-1.5">
+            <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-200"><i class="fa-solid fa-circle-info text-cyan-400 mr-1"></i>Default Accounts</span>
+                <button type="button" id="btn-reset-app" class="text-[11px] font-semibold text-rose-400 hover:underline">
+                    <i class="fa-solid fa-rotate-left mr-0.5"></i> Reset App Data
+                </button>
+            </div>
+            <p>• User: <span class="text-emerald-400 font-mono">aarav</span> / <span class="text-emerald-400 font-mono">1234</span></p>
+            <p>• Admin: <span class="text-cyan-400 font-mono">admin</span> / <span class="text-cyan-400 font-mono">admin123</span></p>
+        </div>
     </section>
 
     <!-- ==================== MAIN APP ==================== -->
@@ -163,13 +200,10 @@
                 </div>
                 <div class="min-w-0">
                     <h2 class="text-sm font-extrabold tracking-tight text-white truncate">RSTARVOCALS</h2>
-                    <p id="header-user-badge" class="text-[10px] text-cyan-400 font-medium truncate">@user</p>
+                    <p id="header-user-badge" class="text-[10px] text-emerald-400 font-medium truncate">@user</p>
                 </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <span class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> LIVE
-                </span>
+            <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="header-admin-btn" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold flex items-center gap-1 hover:bg-cyan-500/30 transition">
                     <i class="fa-solid fa-shield-halved"></i> Admin
                 </button>
@@ -182,7 +216,7 @@
         <!-- Scrollable Content -->
         <main class="flex-1 overflow-y-auto no-scrollbar pb-24">
 
-            <!-- 1. SINGINGROOM TAB (LIVE MULTI-USER + PEERJS VOICE) -->
+            <!-- 1. SINGINGROOM TAB -->
             <section id="tab-room" class="p-4 space-y-4">
                 <div class="relative rounded-3xl bg-[#1e293b] border border-slate-700/70 p-4 overflow-hidden">
                     <div id="room-reactions-layer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
@@ -219,31 +253,12 @@
                             <i class="fa-solid fa-forward-step text-cyan-400 mr-1"></i>End Turn
                         </button>
                     </div>
-
-                    <!-- Live Voice Audio Controls (PeerJS / WebRTC) -->
-                    <div id="live-audio-bar" class="mt-3 pt-3 border-t border-slate-700/70 flex items-center justify-between gap-2">
-                        <span id="live-audio-status" class="text-[11px] font-semibold text-slate-400 truncate">
-                            <i class="fa-solid fa-tower-broadcast mr-1"></i> Voice: Standby
-                        </span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" id="btn-live-broadcast" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">
-                                <i class="fa-solid fa-broadcast-tower mr-1"></i> Go Live
-                            </button>
-                            <button type="button" id="btn-live-listen" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold">
-                                <i class="fa-solid fa-headphones mr-1"></i> Listen
-                            </button>
-                            <button type="button" id="btn-live-mute" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 text-[10px] font-bold">
-                                <i class="fa-solid fa-microphone"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <audio id="live-remote-audio" autoplay playsinline class="hidden"></audio>
                 </div>
 
                 <!-- Live Mic Queue -->
                 <div class="bg-[#1e293b]/70 border border-slate-700/60 rounded-2xl p-3">
                     <div class="flex items-center justify-between mb-2">
-                        <h4 class="text-xs font-bold text-slate-200">Mic Queue (Google Sheet)</h4>
+                        <h4 class="text-xs font-bold text-slate-200">Mic Queue</h4>
                         <span id="room-queue-count" class="text-[10px] font-mono text-emerald-400">0 waiting</span>
                     </div>
                     <div id="room-queue-list" class="flex gap-2 overflow-x-auto no-scrollbar text-xs"></div>
@@ -287,7 +302,7 @@
                 <!-- Song Selector & Mode Switch -->
                 <div class="bg-[#1e293b] border border-slate-700/70 rounded-2xl p-3 space-y-3">
                     <div>
-                        <label for="sing-song-select" class="text-[11px] font-semibold text-slate-400 block mb-1.5">Select Karaoke Track (from Sheet)</label>
+                        <label for="sing-song-select" class="text-[11px] font-semibold text-slate-400 block mb-1.5">Select Karaoke Track</label>
                         <select id="sing-song-select" class="w-full px-3 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
                     </div>
 
@@ -301,11 +316,11 @@
                         </button>
                     </div>
 
-                    <!-- Duet Part Selector -->
+                    <!-- Duet Part Selector (Shown in Duet Mode) -->
                     <div id="duet-part-wrap" class="hidden space-y-1.5">
                         <div class="flex items-center justify-between text-[10px]">
                             <span class="text-slate-400 font-semibold">Select Your Vocal Part</span>
-                            <span id="duet-partner-pill" class="text-emerald-400 font-bold">Partner</span>
+                            <span id="duet-partner-pill" class="text-emerald-400 font-bold">Partner: Studio Star</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <button type="button" data-part="A" class="duet-part-btn py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500/20 border border-cyan-400 text-cyan-300">Part A</button>
@@ -317,14 +332,18 @@
 
                 <!-- 9:16 Vertical Reel Preview Card -->
                 <div class="relative mx-auto w-full max-w-[270px] aspect-[9/16] rounded-3xl overflow-hidden border border-slate-700 bg-gradient-to-b from-slate-900 via-[#0f172a] to-slate-950 shadow-2xl shadow-cyan-500/10">
+                    <!-- SOLO Camera Background -->
                     <video id="sing-camera-video-solo" autoplay muted playsinline class="hidden absolute inset-0 w-full h-full object-cover z-0"></video>
 
+                    <!-- SPLIT-SCREEN DUET STAGE -->
                     <div id="duet-split-stage" class="hidden absolute inset-0 grid grid-cols-2 z-0">
+                        <!-- Left: Original Singer -->
                         <div class="relative h-full bg-slate-900/90 border-r border-slate-700/80 flex flex-col items-center justify-center p-2 text-center">
-                            <img id="duet-left-avatar" src="https://placehold.co/120x120/06b6d4/ffffff?text=A" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 shadow-md mb-1.5">
-                            <p id="duet-left-name" class="text-[10px] font-bold text-cyan-300 truncate w-full">Partner</p>
+                            <img id="duet-left-avatar" src="https://placehold.co/120x120/ec4899/ffffff?text=PV" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 shadow-md mb-1.5">
+                            <p id="duet-left-name" class="text-[10px] font-bold text-cyan-300 truncate w-full">Priya Verma</p>
                             <span class="mt-1 px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-[9px] font-mono text-cyan-200">PART A</span>
                         </div>
+                        <!-- Right: Current User / Live Camera -->
                         <div class="relative h-full bg-slate-950 flex flex-col items-center justify-center p-2 text-center overflow-hidden">
                             <video id="sing-camera-video-duet" autoplay muted playsinline class="hidden absolute inset-0 w-full h-full object-cover"></video>
                             <div id="duet-right-fallback" class="relative z-10 flex flex-col items-center">
@@ -335,8 +354,10 @@
                         </div>
                     </div>
 
+                    <!-- Recorded / Uploaded Video Playback -->
                     <video id="sing-preview-video" controls playsinline class="hidden absolute inset-0 w-full h-full object-cover z-20 bg-black"></video>
 
+                    <!-- Overlay with Color-Coded Synced LRC Lyrics -->
                     <div class="relative z-10 w-full h-full flex flex-col justify-between p-3.5 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-slate-950/80 pointer-events-none">
                         <div class="flex items-center justify-between">
                             <span class="px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-700 text-[10px] font-bold text-cyan-400 flex items-center gap-1">
@@ -346,8 +367,10 @@
                             <span id="stage-mode-badge" class="px-2 py-0.5 rounded-full bg-slate-900/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-400">9:16 REEL</span>
                         </div>
 
+                        <!-- Synced Scrolling Lyrics Container (Click-to-seek) -->
                         <div id="sing-lyrics-scroll" class="w-full h-56 overflow-y-auto no-scrollbar pointer-events-auto text-center space-y-2 my-auto py-16 px-1"></div>
 
+                        <!-- Footer Overlay & Progress -->
                         <div class="space-y-1.5">
                             <p id="reel-song-title" class="text-xs font-bold text-white text-center truncate">Track Title</p>
                             <p id="reel-singer-handle" class="text-[10px] text-emerald-400 text-center font-mono">@singer</p>
@@ -374,11 +397,7 @@
                     </label>
                 </div>
 
-                <!-- Karaoke Audio Player + Error Notice -->
-                <audio id="sing-karaoke-player" controls playsinline class="hidden w-full h-10"></audio>
-                <p id="audio-error-hint" class="hidden text-[11px] text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5">
-                    ⚠️ Audio play nahi ho saka. Agar Google Drive link hai to usay <strong>GitHub Pages MP3</strong> ya <strong>Dropbox (?dl=1)</strong> direct link se badlein.
-                </p>
+                <!-- Audio Preview -->
                 <audio id="sing-preview-audio" controls class="hidden w-full h-10"></audio>
 
                 <!-- Studio Audio Mixer -->
@@ -412,6 +431,7 @@
                         <input id="echo-vol-slider" type="range" min="0" max="100" value="35" class="w-full accent-cyan-300 h-1.5 bg-slate-700 rounded-lg cursor-pointer">
                     </div>
 
+                    <!-- Mic Meter -->
                     <div class="w-full h-2 bg-[#0f172a] rounded-full overflow-hidden">
                         <div id="mic-level-bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-cyan-400 to-rose-400 transition-all duration-75"></div>
                     </div>
@@ -435,7 +455,7 @@
                     </button>
                     <p id="record-hint" class="text-xs text-slate-400 text-center">Tap to start singing & recording</p>
                     <button type="button" id="btn-post-moment" class="hidden w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-sm active:scale-95 transition">
-                        <i class="fa-solid fa-paper-plane mr-1.5"></i> <span id="post-moment-label">Post to Moment (Google Sheet)</span>
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> <span id="post-moment-label">Post Audio/Video to Moment</span>
                     </button>
                 </div>
             </section>
@@ -444,8 +464,12 @@
             <section id="tab-message" class="hidden p-4 space-y-4">
                 <div id="msg-list-view" class="space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-white mb-2 px-1">All Singers / Chats</h3>
+                        <h3 class="text-sm font-bold text-white mb-2 px-1">Following Chats</h3>
                         <div id="msg-following-list" class="space-y-2"></div>
+                    </div>
+                    <div id="discover-follow-box" class="hidden bg-[#1e293b]/70 border border-slate-700/70 rounded-2xl p-3.5">
+                        <p class="text-xs font-semibold text-cyan-400 mb-2">Discover & Follow</p>
+                        <div id="discover-follow-chips" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
 
@@ -458,7 +482,7 @@
                         <img id="thread-peer-avatar" src="https://placehold.co/80x80/06b6d4/ffffff?text=U" class="w-9 h-9 rounded-full object-cover border border-cyan-400/50">
                         <div>
                             <h4 id="thread-peer-name" class="text-sm font-bold text-white leading-tight"></h4>
-                            <p class="text-[10px] text-emerald-400">Live Sheet Chat</p>
+                            <p class="text-[10px] text-emerald-400">Online</p>
                         </div>
                     </div>
                     <div id="thread-messages" class="flex-1 overflow-y-auto p-3 space-y-2 no-scrollbar"></div>
@@ -472,21 +496,19 @@
             <!-- 5. ME TAB -->
             <section id="tab-me" class="hidden p-4 space-y-4">
                 <div class="bg-[#1e293b] border border-slate-700/70 rounded-3xl p-5 text-center relative">
-                    <div class="relative w-20 h-20 mx-auto mb-3">
-                        <img id="me-avatar" src="https://placehold.co/120x120/06b6d4/ffffff?text=U" class="w-20 h-20 rounded-full object-cover border-4 border-cyan-400/50">
-                        <label for="me-avatar-input" title="Change Profile Photo" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-cyan-500 text-slate-950 border-2 border-[#1e293b] flex items-center justify-center cursor-pointer hover:bg-cyan-400 transition">
-                            <i class="fa-solid fa-camera text-[11px]"></i>
-                        </label>
-                        <input id="me-avatar-input" type="file" accept="image/*" class="hidden">
-                    </div>
+                    <img id="me-avatar" src="https://placehold.co/120x120/06b6d4/ffffff?text=U" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-cyan-400/50 mb-3">
                     <h3 id="me-displayname" class="text-lg font-bold text-white"></h3>
                     <p id="me-username" class="text-xs text-cyan-400 font-mono mb-1"></p>
                     <p id="me-bio" class="text-xs text-slate-300 mb-4"></p>
 
-                    <div class="grid grid-cols-2 gap-2 py-3 border-y border-slate-700/70 mb-4">
+                    <div class="grid grid-cols-3 gap-2 py-3 border-y border-slate-700/70 mb-4">
                         <div>
                             <p id="me-stat-posts" class="text-base font-bold text-white">0</p>
                             <p class="text-[10px] text-slate-400 uppercase">Posts</p>
+                        </div>
+                        <div>
+                            <p id="me-stat-followers" class="text-base font-bold text-white">0</p>
+                            <p class="text-[10px] text-slate-400 uppercase">Followers</p>
                         </div>
                         <div>
                             <p id="me-stat-following" class="text-base font-bold text-white">0</p>
@@ -494,9 +516,24 @@
                         </div>
                     </div>
 
-                    <button type="button" id="btn-me-logout" class="w-full py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 text-xs font-semibold hover:bg-rose-500/30 transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
-                    </button>
+                    <!-- Inline Edit Profile Form -->
+                    <div id="edit-profile-inline" class="hidden text-left space-y-2.5 mb-3 bg-[#0f172a] p-3 rounded-2xl border border-slate-700">
+                        <input id="edit-me-name" type="text" placeholder="Display Name" class="w-full px-3 py-2 rounded-xl bg-[#1e293b] border border-slate-700 text-xs text-white">
+                        <textarea id="edit-me-bio" rows="2" placeholder="Your bio" class="w-full px-3 py-2 rounded-xl bg-[#1e293b] border border-slate-700 text-xs text-white"></textarea>
+                        <div class="flex gap-2">
+                            <button type="button" id="btn-cancel-profile" class="flex-1 py-2 rounded-xl bg-slate-700 text-slate-200 text-xs font-semibold">Cancel</button>
+                            <button type="button" id="btn-save-profile" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-edit-profile" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Profile
+                        </button>
+                        <button type="button" id="btn-me-logout" class="py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 text-xs font-semibold hover:bg-rose-500/30 transition">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                        </button>
+                    </div>
                 </div>
 
                 <div>
@@ -541,13 +578,13 @@
             <div class="p-4 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-cyan-400 text-lg"></i>
-                    <h3 class="text-base font-bold text-white">Admin Dashboard (Live Sheet)</h3>
+                    <h3 class="text-base font-bold text-white">Admin Dashboard</h3>
                 </div>
                 <button type="button" id="btn-close-admin" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="flex border-b border-slate-800 bg-slate-900/50 text-xs font-semibold">
                 <button type="button" data-admtab="users" class="adm-tab flex-1 py-3 border-b-2 border-cyan-400 text-cyan-400">Users</button>
-                <button type="button" data-admtab="songs" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Songs & Drive</button>
+                <button type="button" data-admtab="songs" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Songs</button>
                 <button type="button" data-admtab="sync" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Sync Studio</button>
                 <button type="button" data-admtab="moments" class="adm-tab flex-1 py-3 border-b-2 border-transparent text-slate-400">Moments</button>
             </div>
@@ -558,58 +595,181 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyStiP1uNwosZGZBz04E3QemVYoSCPk6xkFdDJXrhQUNEEiImb1_3OS4ZkeeLTMnySO/exec';
+    /* ============================================================
+       1. STORAGE & AUTOMATIC DEFAULT SEEDING
+    ============================================================ */
+    const STORAGE_KEY = 'rstarvocals_v3_data';
 
-    let state = { users: [], songs: [], moments: [], messages: [], queue: [], roomChat: [] };
-    let currentUser = null, authMode = 'signin', currentTab = 'room', activePeerId = null, currentAdminTab = 'users';
-    let isDuetMode = false, duetPartner = null, parsedLrc = [], activeLrcIdx = -1;
-    let isRecording = false, recTimer = null, recSeconds = 0, trackDuration = 30, vocalMonitorOn = false;
-    let cameraOn = false, cameraStream = null, micStream = null, audioCtx = null, monitorGain = null;
-
-    let autoSyncTimer = null, isSyncing = false;
-    let roomTurnInterval = null, roomTurnSeconds = 0;
-
-    // PeerJS Live Voice Variables
-    let peer = null, liveLocalStream = null, isBroadcasting = false, isMicMuted = false;
-
-    const kp = document.getElementById('sing-karaoke-player');
-
-    function startAutoSync() {
-        stopAutoSync();
-        autoSyncTimer = setInterval(async () => {
-            if (!currentUser || isRecording || isSyncing || document.hidden) return;
-            isSyncing = true;
-            try {
-                await fetchSheetData();
-                const fresh = state.users.find(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
-                if (fresh) {
-                    currentUser = fresh;
-                    document.getElementById('header-admin-btn').classList.toggle('hidden', fresh.role !== 'admin');
+    function getDefaultState() {
+        return {
+            users: [
+                {
+                    id: 'u_aarav', username: 'aarav', password: '1234', displayName: 'Aarav Sharma', role: 'user',
+                    bio: 'Live karaoke singer & Bollywood lover 🎤',
+                    avatar: 'https://placehold.co/120x120/06b6d4/ffffff?text=AS',
+                    followers: ['u_priya'], following: ['u_priya']
+                },
+                {
+                    id: 'u_admin', username: 'admin', password: 'admin123', displayName: 'Admin Studio', role: 'admin',
+                    bio: 'Official RSTARVOCALS Studio Administrator',
+                    avatar: 'https://placehold.co/120x120/10b981/ffffff?text=AD',
+                    followers: [], following: []
+                },
+                {
+                    id: 'u_priya', username: 'priya', password: '1234', displayName: 'Priya Verma', role: 'user',
+                    bio: 'Melody & Acoustic vibes ✨ Join my Duet!',
+                    avatar: 'https://placehold.co/120x120/ec4899/ffffff?text=PV',
+                    followers: ['u_aarav'], following: ['u_aarav']
                 }
-                if (currentTab === 'room') renderRoom();
-                if (currentTab === 'moment') renderMoments();
-                if (currentTab === 'message') {
-                    if (activePeerId) renderThread();
-                    else renderMessagesTab();
+            ],
+            songs: [
+                {
+                    id: 's1', title: 'Mera Dil Bhi Kitna Pagal Hai', artist: 'Classic Romantic', duration: 30, audioUrl: '',
+                    lyrics: [
+                        '[00:00] [Both] ♪ (Romantic Intro Music...) ♪',
+                        '[00:05] [A] Mera dil bhi kitna pagal hai...',
+                        '[00:10] [A] Ye pyaar to tumse karta hai...',
+                        '[00:15] [B] Par saamne jab tum aate ho...',
+                        '[00:20] [B] Kuch bhi kehne se darta hai...',
+                        '[00:25] [Both] O mere saajan, o mere saajan ♪'
+                    ]
+                },
+                {
+                    id: 's2', title: 'Dil Ibadat', artist: 'Modern Soul', duration: 30, audioUrl: '',
+                    lyrics: [
+                        '[00:00] [Both] ♪ (Acoustic Guitar Intro...) ♪',
+                        '[00:05] [A] Dil ibadat kar raha hai...',
+                        '[00:10] [B] Dhadkanein meri sun...',
+                        '[00:15] [A] Tujhko main kar loon haasil...',
+                        '[00:20] [B] Lagi hai yahi dhun...',
+                        '[00:25] [Both] Zindagi ki har shaakh pe tu hi tu ♪'
+                    ]
+                },
+                {
+                    id: 's3', title: 'Sochenge Tumhe Pyaar', artist: 'Evergreen 90s', duration: 30, audioUrl: '',
+                    lyrics: [
+                        '[00:00] [Both] ♪ (Melodic Flute Intro...) ♪',
+                        '[00:05] [A] Sochenge tumhe pyaar kare ke nahi...',
+                        '[00:10] [B] Ye dil bekarar kare ke nahi...',
+                        '[00:15] [A] Khwabon mein chhupaya tumko...',
+                        '[00:20] [B] Yaadon mein basaya tumko...',
+                        '[00:25] [Both] Miloge hamein tum jaane kahaan ♪'
+                    ]
+                },
+                {
+                    id: 's4', title: 'Keh Do Ek Baar Sajna', artist: 'Bollywood Duet', duration: 30, audioUrl: '',
+                    lyrics: [
+                        '[00:00] [Both] ♪ (Soft Beats Intro...) ♪',
+                        '[00:05] [A] Keh do ek baar sajna...',
+                        '[00:10] [B] Itna kyun pyaar hai tumse...',
+                        '[00:15] [A] Tera naam likha hai dil pe...',
+                        '[00:20] [B] Har khushi judi hai tujhse...',
+                        '[00:25] [Both] Saath nibhana mere yaara ♪'
+                    ]
                 }
-                if (currentTab === 'me') renderProfile();
-            } catch (err) {
-                console.warn('Auto-sync skipped:', err);
-            } finally {
-                isSyncing = false;
+            ],
+            moments: [
+                {
+                    id: 'm1', userId: 'u_priya', songTitle: 'Mera Dil Bhi Kitna Pagal Hai',
+                    caption: 'Late night studio vibe! Join Duet for Part B ✨',
+                    mediaUrl: '', mediaType: 'simulated', isDuet: false, duetPartnerName: '',
+                    likes: ['u_aarav'], comments: [{ user: 'Aarav Sharma', text: 'Bahut khoob Priya! 👏' }],
+                    createdAt: '2h ago'
+                }
+            ],
+            messages: [
+                { id: 'msg1', from: 'u_priya', to: 'u_aarav', text: 'Hi Aarav! Mera Dil Bhi Kitna Pagal Hai duet karein?', time: '10:30 AM' }
+            ],
+            roomChat: [
+                { user: 'Priya Verma', text: 'Welcome to RSTARVOCALS Live! 🎤' }
+            ]
+        };
+    }
+
+    function ensureDefaultUsers(data) {
+        if (!Array.isArray(data.users)) data.users = [];
+        const defaults = getDefaultState().users;
+        ['aarav', 'admin'].forEach(uname => {
+            if (!data.users.some(u => u && String(u.username || '').trim().toLowerCase() === uname)) {
+                const seed = defaults.find(d => d.username === uname);
+                if (seed) data.users.push(seed);
             }
-        }, 5000);
+        });
+        if (!Array.isArray(data.songs) || !data.songs.length) data.songs = getDefaultState().songs;
+        if (!Array.isArray(data.moments)) data.moments = [];
+        if (!Array.isArray(data.messages)) data.messages = [];
+        if (!Array.isArray(data.roomChat)) data.roomChat = [];
+        return data;
     }
 
-    function stopAutoSync() {
-        if (autoSyncTimer) { clearInterval(autoSyncTimer); autoSyncTimer = null; }
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                const fresh = getDefaultState();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+                return fresh;
+            }
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid state');
+            const verified = ensureDefaultUsers(parsed);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(verified));
+            return verified;
+        } catch (err) {
+            const fresh = getDefaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+            return fresh;
+        }
     }
 
-    function setLoading(show, text = 'Google Sheet se sync ho raha hai...') {
-        document.getElementById('sync-text').textContent = text;
-        document.getElementById('sync-overlay').classList.toggle('hidden', !show);
+    let state = loadState();
+    function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    /* ============================================================
+       2. RUNTIME STATE
+    ============================================================ */
+    let currentUser = null;
+    let authMode = 'signin';
+    let currentTab = 'room';
+    let activePeerId = null;
+    let currentAdminTab = 'users';
+
+    // SingingRoom
+    let micQueue = [];
+    let activeSpeakerId = null;
+    let turnTimer = null;
+    let turnSeconds = 0;
+
+    // Sing & Duet Studio
+    let isDuetMode = false;
+    let duetPartner = null;
+    let selectedDuetPart = 'B';
+    let parsedLrc = [];
+    let activeLrcIdx = -1;
+    let isRecording = false;
+    let recTimer = null;
+    let recSeconds = 0;
+    let trackDuration = 30;
+    let vocalMonitorOn = false;
+    let cameraOn = false;
+    let cameraStream = null;
+    let micStream = null;
+    let audioCtx = null;
+    let micGain = null;
+    let delayNode = null;
+    let feedbackGain = null;
+    let echoGain = null;
+    let monitorGain = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let pendingMediaUrl = '';
+    let pendingMediaType = 'simulated';
+
+    /* ============================================================
+       3. UI HELPERS
+    ============================================================ */
     function showToast(msg, type = 'info') {
         const box = document.getElementById('toast-container');
         const colors = {
@@ -633,124 +793,84 @@ document.addEventListener('DOMContentLoaded', () => {
         el.textContent = msg;
     }
 
-    function safeArr(v) {
-        if (Array.isArray(v)) return v;
-        try { const p = JSON.parse(v || '[]'); return Array.isArray(p) ? p : []; } catch { return []; }
-    }
-
-    function avatarFor(name) {
-        const initials = encodeURIComponent(String(name || 'U').slice(0, 2).toUpperCase());
-        return `https://placehold.co/120x120/06b6d4/ffffff?text=${initials}`;
-    }
-
-    async function fetchSheetData() {
-        const res = await fetch(`${GAS_URL}?action=syncAll&t=${Date.now()}`);
-        const json = await res.json();
-        if (json.status !== 'ok') throw new Error(json.message || 'Sheet fetch error');
-        state.users = (json.users || []).map(u => ({
-            id: String(u.id || ''),
-            username: String(u.username || '').trim(),
-            password: String(u.password || ''),
-            displayName: String(u.name || u.username || 'Singer'),
-            role: String(u.role || 'user').toLowerCase(),
-            bio: String(u.bio || ''),
-            following: safeArr(u.following),
-            avatar: u.avatar ? String(u.avatar) : avatarFor(u.name || u.username)
-        }));
-        state.songs = (json.songs || []).map(s => ({
-            id: String(s.id || ''),
-            title: String(s.title || 'Untitled'),
-            artist: String(s.artist || ''),
-            audioUrl: String(s.audioUrl || ''),
-            lyrics: String(s.lrcLyrics || '')
-        }));
-        state.moments = (json.moments || []).map(m => ({
-            id: String(m.id || ''),
-            userId: String(m.userId || ''),
-            username: String(m.username || ''),
-            songTitle: String(m.songTitle || ''),
-            isDuet: String(m.isDuet).toUpperCase() === 'TRUE',
-            duetPartnerName: String(m.partnerUsername || ''),
-            mediaUrl: String(m.mediaUrl || ''),
-            likes: safeArr(m.likes),
-            comments: safeArr(m.comments),
-            createdAt: String(m.createdAt || '').slice(0, 10)
-        }));
-        state.messages = (json.messages || []).map(m => ({
-            id: String(m.id || ''),
-            from: String(m.fromUser || ''),
-            to: String(m.toUser || ''),
-            text: String(m.text || ''),
-            time: String(m.createdAt || '').slice(11, 16)
-        }));
-        state.queue = json.queue || [];
-        state.roomChat = state.messages
-            .filter(m => m.to === 'ROOM_CHAT')
-            .slice(-30)
-            .map(m => ({ user: m.from, text: m.text }));
-    }
-
-    async function postToSheet(action, data) {
-        await fetch(GAS_URL, {
-            method: 'POST', mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action, data })
-        });
-    }
-
-    async function syncAll(showSpinner = false) {
-        try {
-            if (showSpinner) setLoading(true, 'Live data fetch ho raha hai...');
-            await fetchSheetData();
-            if (currentUser) {
-                const fresh = state.users.find(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
-                if (fresh) currentUser = fresh;
-            }
-            renderCurrentTab();
-            if (showSpinner) showToast('Google Sheet synced!', 'success');
-        } catch (err) { showToast(err.message, 'error'); }
-        finally { if (showSpinner) setLoading(false); }
-    }
-
-    // AUTH
+    /* ============================================================
+       4. AUTHENTICATION LOGIC
+    ============================================================ */
     function setAuthMode(mode) {
         authMode = mode;
-        const isUp = mode === 'signup';
-        document.getElementById('auth-mode-signup').className = `flex-1 py-2.5 text-sm font-semibold rounded-xl ${isUp ? 'bg-cyan-500 text-slate-950' : 'text-slate-400'}`;
-        document.getElementById('auth-mode-signin').className = `flex-1 py-2.5 text-sm font-semibold rounded-xl ${!isUp ? 'bg-cyan-500 text-slate-950' : 'text-slate-400'}`;
-        document.getElementById('signup-displayname-wrap').classList.toggle('hidden', !isUp);
-        document.getElementById('auth-submit-btn').textContent = isUp ? 'Create Account on Sheet' : 'Sign In to Studio';
+        const inBtn = document.getElementById('auth-mode-signin');
+        const upBtn = document.getElementById('auth-mode-signup');
+        const wrap = document.getElementById('signup-displayname-wrap');
+        const submit = document.getElementById('auth-submit-btn');
+        document.getElementById('auth-status-msg').classList.add('hidden');
+        if (mode === 'signup') {
+            upBtn.className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl bg-cyan-500 text-slate-950 transition';
+            inBtn.className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 transition';
+            wrap.classList.remove('hidden');
+            submit.textContent = 'Create Account';
+        } else {
+            inBtn.className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl bg-cyan-500 text-slate-950 transition';
+            upBtn.className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 transition';
+            wrap.classList.add('hidden');
+            submit.textContent = 'Sign In to Studio';
+        }
     }
+
     document.getElementById('auth-mode-signin').addEventListener('click', () => setAuthMode('signin'));
     document.getElementById('auth-mode-signup').addEventListener('click', () => setAuthMode('signup'));
 
-    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    document.getElementById('btn-fill-user').addEventListener('click', () => {
+        setAuthMode('signin');
+        document.getElementById('auth-username').value = 'aarav';
+        document.getElementById('auth-password').value = '1234';
+        setAuthStatus('Filled default User credentials. Tap Sign In!', false);
+    });
+
+    document.getElementById('btn-fill-admin').addEventListener('click', () => {
+        setAuthMode('signin');
+        document.getElementById('auth-username').value = 'admin';
+        document.getElementById('auth-password').value = 'admin123';
+        setAuthStatus('Filled default Admin credentials. Tap Sign In!', false);
+    });
+
+    document.getElementById('btn-reset-app').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', (e) => {
         e.preventDefault();
+        state = ensureDefaultUsers(state);
         const username = document.getElementById('auth-username').value.trim().toLowerCase();
         const password = document.getElementById('auth-password').value.trim();
-        if (!username || !password) return setAuthStatus('Username aur Password dalein.', true);
 
-        setLoading(true, authMode === 'signup' ? 'Account save ho raha hai...' : 'User verify ho raha hai...');
-        try {
-            await fetchSheetData();
-            if (authMode === 'signup') {
-                if (state.users.some(u => u.username.toLowerCase() === username)) {
-                    setLoading(false); return setAuthStatus('Ye username pehle se Sheet mein hai.', true);
-                }
-                const name = document.getElementById('auth-displayname').value.trim() || username;
-                await postToSheet('addUser', { id: 'u_' + Date.now(), username, password, name, role: 'user', bio: 'Rising Star Vocalist', following: [] });
-                setTimeout(async () => {
-                    await fetchSheetData();
-                    currentUser = state.users.find(u => u.username.toLowerCase() === username) || { id: 'u_' + Date.now(), username, displayName: name, role: 'user', bio: 'Rising Star Vocalist', following: [], avatar: avatarFor(name) };
-                    setLoading(false); enterApp(currentUser); showToast('Account created on Google Sheet!', 'success');
-                }, 1300);
-            } else {
-                const found = state.users.find(u => u.username.toLowerCase() === username && u.password === password);
-                setLoading(false);
-                if (!found) return setAuthStatus('Sheet mein user nahi mila ya password galat hai.', true);
-                enterApp(found); showToast(`Welcome, ${found.displayName}!`, 'success');
+        if (!username || !password) return setAuthStatus('Please enter both username and password.', true);
+
+        if (authMode === 'signup') {
+            const displayName = document.getElementById('auth-displayname').value.trim() || username;
+            if (state.users.some(u => String(u.username || '').trim().toLowerCase() === username)) {
+                return setAuthStatus('Username already taken. Try another one.', true);
             }
-        } catch (err) { setLoading(false); setAuthStatus(err.message, true); }
+            const newUser = {
+                id: 'u_' + Date.now(),
+                username, password, displayName, role: 'user',
+                bio: 'New Rising Star on RSTARVOCALS 🎤',
+                avatar: `https://placehold.co/120x120/06b6d4/ffffff?text=${encodeURIComponent(displayName.slice(0,2).toUpperCase())}`,
+                followers: [], following: []
+            };
+            state.users.push(newUser);
+            saveState();
+            enterApp(newUser);
+            showToast('Account created & signed in!', 'success');
+        } else {
+            const found = state.users.find(u =>
+                String(u.username || '').trim().toLowerCase() === username &&
+                String(u.password || '') === password
+            );
+            if (!found) return setAuthStatus('Invalid username or password. Use Quick-Fill below.', true);
+            enterApp(found);
+            showToast(`Welcome back, ${found.displayName}!`, 'success');
+        }
     });
 
     function enterApp(user) {
@@ -760,317 +880,404 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('header-user-badge').textContent = `${user.displayName} (@${user.username})`;
         document.getElementById('header-admin-btn').classList.toggle('hidden', user.role !== 'admin');
         switchTab('room');
-        startAutoSync();
-        initLivePeer();
     }
-
-    function stopCamera() {
-        if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
-        cameraOn = false;
-        document.getElementById('sing-camera-video-solo').classList.add('hidden');
-        document.getElementById('sing-camera-video-duet').classList.add('hidden');
-        document.getElementById('duet-right-fallback').classList.remove('hidden');
-        document.getElementById('camera-icon').className = 'fa-solid fa-video-slash text-slate-400';
-        document.getElementById('camera-label').textContent = 'Camera OFF';
-    }
-
-    document.getElementById('btn-toggle-camera').addEventListener('click', async () => {
-        if (cameraOn) return stopCamera();
-        try {
-            cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-            cameraOn = true;
-            const v = document.getElementById(isDuetMode ? 'sing-camera-video-duet' : 'sing-camera-video-solo');
-            v.srcObject = cameraStream; v.classList.remove('hidden');
-            if (isDuetMode) document.getElementById('duet-right-fallback').classList.add('hidden');
-            document.getElementById('camera-icon').className = 'fa-solid fa-video text-cyan-400';
-            document.getElementById('camera-label').textContent = 'Camera ON';
-        } catch { showToast('Camera unavailable', 'error'); }
-    });
 
     function performLogout() {
-        stopAutoSync();
-        stopRecording(); stopCamera();
-        if (liveLocalStream) { liveLocalStream.getTracks().forEach(t => t.stop()); liveLocalStream = null; }
-        if (peer) { peer.destroy(); peer = null; }
-        currentUser = null; activePeerId = null; isBroadcasting = false;
+        stopRecording();
+        stopCamera();
+        currentUser = null;
+        activePeerId = null;
         document.getElementById('main-app').classList.add('hidden');
         document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('auth-password').value = '';
+        document.getElementById('auth-status-msg').classList.add('hidden');
+        showToast('Logged out successfully', 'info');
     }
+
     document.getElementById('header-logout-btn').addEventListener('click', performLogout);
     document.getElementById('btn-me-logout').addEventListener('click', performLogout);
 
+    /* ============================================================
+       5. NAVIGATION
+    ============================================================ */
     function switchTab(tab) {
         currentTab = tab;
-        ['room', 'moment', 'sing', 'message', 'me'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
+        ['room', 'moment', 'sing', 'message', 'me'].forEach(t => {
+            document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        });
         document.querySelectorAll('.nav-tab').forEach(btn => {
             if (btn.dataset.tab === 'sing') return;
-            btn.className = `nav-tab flex flex-col items-center gap-1 p-1.5 transition ${btn.dataset.tab === tab ? 'text-cyan-400' : 'text-slate-400'}`;
+            const active = btn.dataset.tab === tab;
+            btn.className = `nav-tab flex flex-col items-center gap-1 p-1.5 transition ${active ? 'text-cyan-400' : 'text-slate-400'}`;
         });
-        renderCurrentTab();
+        if (tab === 'room') renderRoom();
+        if (tab === 'moment') renderMoments();
+        if (tab === 'sing') populateSongs();
+        if (tab === 'message') renderMessagesTab();
+        if (tab === 'me') renderProfile();
     }
-    function renderCurrentTab() {
-        if (currentTab === 'room') renderRoom();
-        if (currentTab === 'moment') renderMoments();
-        if (currentTab === 'sing') populateSongs();
-        if (currentTab === 'message') renderMessagesTab();
-        if (currentTab === 'me') renderProfile();
-    }
-    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    document.getElementById('moment-go-sing').addEventListener('click', () => { setDuetMode(false); switchTab('sing'); });
 
-    // ==================== LIVE MULTI-USER SINGINGROOM ====================
-    function startRoomTimer() {
-        clearInterval(roomTurnInterval);
-        roomTurnSeconds = 0;
-        roomTurnInterval = setInterval(() => {
-            roomTurnSeconds++;
-            const m = String(Math.floor(roomTurnSeconds / 60)).padStart(2, '0');
-            const s = String(roomTurnSeconds % 60).padStart(2, '0');
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('moment-go-sing').addEventListener('click', () => {
+        setDuetMode(false);
+        switchTab('sing');
+    });
+
+    /* ============================================================
+       6. SINGINGROOM TAB
+    ============================================================ */
+    function startTurnTimer() {
+        clearInterval(turnTimer);
+        turnSeconds = 0;
+        document.getElementById('room-turn-timer').textContent = '00:00';
+        turnTimer = setInterval(() => {
+            turnSeconds++;
+            const m = String(Math.floor(turnSeconds / 60)).padStart(2, '0');
+            const s = String(turnSeconds % 60).padStart(2, '0');
             document.getElementById('room-turn-timer').textContent = `${m}:${s}`;
         }, 1000);
     }
 
     function renderRoom() {
-        const active = state.queue[0];
-        const isMyTurn = active && currentUser && active.username.toLowerCase() === currentUser.username.toLowerCase();
-
-        if (active) {
-            document.getElementById('stage-singer-name').textContent = isMyTurn ? `You (@${active.username})` : `@${active.username}`;
-            document.getElementById('stage-song-name').textContent = `♪ ${active.songTitle || 'Open Mic'}`;
-            document.getElementById('stage-avatar').src = avatarFor(active.username);
+        const speaker = state.users.find(u => u.id === activeSpeakerId);
+        const song = state.songs[0];
+        if (speaker) {
+            document.getElementById('stage-avatar').src = speaker.avatar;
             document.getElementById('stage-avatar-ring').classList.add('active-speaker');
+            document.getElementById('stage-singer-name').textContent = speaker.displayName;
+            document.getElementById('stage-song-name').textContent = song ? `♪ Singing: ${song.title}` : 'Live on Mic';
             document.getElementById('room-viz').classList.remove('opacity-30');
-            if (!roomTurnInterval) startRoomTimer();
         } else {
-            clearInterval(roomTurnInterval);
-            roomTurnInterval = null;
-            document.getElementById('room-turn-timer').textContent = '00:00';
+            document.getElementById('stage-avatar').src = 'https://placehold.co/120x120/1e293b/06b6d4?text=MIC';
+            document.getElementById('stage-avatar-ring').classList.remove('active-speaker');
             document.getElementById('stage-singer-name').textContent = 'Stage is Open';
             document.getElementById('stage-song-name').textContent = 'Join the mic queue to sing!';
-            document.getElementById('stage-avatar-ring').classList.remove('active-speaker');
             document.getElementById('room-viz').classList.add('opacity-30');
+            clearInterval(turnTimer);
+            document.getElementById('room-turn-timer').textContent = '00:00';
         }
 
-        const inQueue = currentUser && state.queue.some(q => q.username.toLowerCase() === currentUser.username.toLowerCase());
-        document.getElementById('btn-mic-queue-text').textContent = inQueue ? 'In Queue' : 'Join Queue';
-        document.getElementById('room-queue-count').textContent = `${state.queue.length} waiting`;
-        document.getElementById('room-queue-list').innerHTML = state.queue.length
-            ? state.queue.map((q, i) => `
-                <span class="shrink-0 px-2.5 py-1 rounded-full border text-[11px] ${i === 0 ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-200'}">
-                    ${i === 0 ? '🎤 ' : (i + 1) + '. '}@${q.username}
-                </span>`).join('')
-            : `<span class="text-slate-500 text-[11px]">Queue is empty</span>`;
+        const inQueue = currentUser && (micQueue.includes(currentUser.id) || activeSpeakerId === currentUser.id);
+        document.getElementById('btn-mic-queue-text').textContent = inQueue ? 'Leave' : 'Join Queue';
 
-        document.getElementById('room-users-grid').innerHTML = state.users.map(u => {
-            const onStage = active && active.username.toLowerCase() === u.username.toLowerCase();
-            return `
-            <div class="flex flex-col items-center text-center">
+        document.getElementById('room-queue-count').textContent = `${micQueue.length} waiting`;
+        const qList = document.getElementById('room-queue-list');
+        qList.innerHTML = micQueue.length ? micQueue.map((uid, idx) => {
+            const u = state.users.find(x => x.id === uid);
+            return u ? `<span class="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200">${idx + 1}. ${u.displayName}</span>` : '';
+        }).join('') : `<span class="text-slate-500 text-[11px]">Queue is empty</span>`;
+
+        const grid = document.getElementById('room-users-grid');
+        grid.innerHTML = state.users.map(u => {
+            const isSpeaking = u.id === activeSpeakerId;
+            return `<div class="flex flex-col items-center text-center">
                 <div class="relative">
-                    <img src="${u.avatar}" class="w-12 h-12 rounded-full object-cover border-2 ${onStage ? 'border-emerald-400 active-speaker' : 'border-slate-700'}">
-                    ${onStage ? `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-slate-950 text-[8px] flex items-center justify-center"><i class="fa-solid fa-microphone"></i></span>` : ''}
+                    <img src="${u.avatar}" class="w-12 h-12 rounded-full object-cover border-2 ${isSpeaking ? 'border-cyan-400 active-speaker' : 'border-slate-700'}">
+                    ${isSpeaking ? '<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center text-[8px]"><i class="fa-solid fa-microphone"></i></span>' : ''}
                 </div>
-                <span class="text-[10px] ${onStage ? 'text-emerald-300 font-bold' : 'text-slate-300'} mt-1 truncate w-full">${u.username}</span>
+                <span class="text-[10px] text-slate-300 mt-1 truncate w-full">${u.displayName.split(' ')[0]}</span>
             </div>`;
         }).join('');
 
         const chatBox = document.getElementById('room-chat-list');
-        chatBox.innerHTML = state.roomChat.length
-            ? state.roomChat.map(c => `<div><span class="font-bold text-cyan-400">${c.user}:</span> <span class="text-slate-200">${c.text}</span></div>`).join('')
-            : `<p class="text-[11px] text-slate-500 text-center py-4">Say hello to everyone in the room!</p>`;
+        chatBox.innerHTML = state.roomChat.map(c =>
+            `<div><span class="font-bold text-cyan-400">${c.user}:</span> <span class="text-slate-200">${c.text}</span></div>`
+        ).join('');
         chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    document.getElementById('btn-mic-queue').addEventListener('click', async () => {
+    document.getElementById('btn-mic-queue').addEventListener('click', () => {
         if (!currentUser) return;
-        const alreadyIn = state.queue.some(q => q.username.toLowerCase() === currentUser.username.toLowerCase());
-        if (alreadyIn) return showToast('Aap pehle se Mic Queue mein hain!', 'info');
-        const sel = document.getElementById('sing-song-select');
-        const songTitle = sel.options[sel.selectedIndex]?.text || 'Open Mic';
-        setLoading(true, 'Queue Sheet mein update ho raha hai...');
-        await postToSheet('joinQueue', { id: 'q_' + Date.now(), username: currentUser.username, songTitle, status: 'waiting' });
-        setTimeout(() => syncAll(true), 1200);
+        if (activeSpeakerId === currentUser.id) {
+            activeSpeakerId = micQueue.shift() || null;
+            if (activeSpeakerId) startTurnTimer();
+            showToast('You left the stage mic.', 'info');
+        } else if (micQueue.includes(currentUser.id)) {
+            micQueue = micQueue.filter(id => id !== currentUser.id);
+            showToast('Removed from mic queue.', 'info');
+        } else {
+            micQueue.push(currentUser.id);
+            showToast('Joined the mic queue!', 'success');
+        }
+        renderRoom();
     });
 
     document.getElementById('btn-take-mic').addEventListener('click', () => {
         if (!currentUser) return;
-        const active = state.queue[0];
-        if (!active) return showToast('Pehle Join Queue par click karein!', 'info');
-        if (active.username.toLowerCase() !== currentUser.username.toLowerCase() && currentUser.role !== 'admin') {
-            return showToast(`Abhi @${active.username} ki baari hai!`, 'info');
-        }
-        switchTab('sing');
-        showToast('Stage Live! Record dabakar gaana shuru karein.', 'success');
+        micQueue = micQueue.filter(id => id !== currentUser.id);
+        activeSpeakerId = currentUser.id;
+        startTurnTimer();
+        showToast('You are now LIVE on stage! 🎤', 'success');
+        renderRoom();
     });
 
-    document.getElementById('btn-end-turn').addEventListener('click', async () => {
-        if (!currentUser || !state.queue.length) return;
-        const active = state.queue[0];
-        const canEnd = active.username.toLowerCase() === currentUser.username.toLowerCase() || currentUser.role === 'admin';
-        if (!canEnd) return showToast('Sirf stage singer ya Admin turn khatam kar sakta hai.', 'error');
-        setLoading(true, 'Turn khatam ho raha hai...');
-        await postToSheet('deleteById', { sheet: 'QUEUE', id: active.id });
-        setTimeout(() => syncAll(true), 1200);
+    document.getElementById('btn-end-turn').addEventListener('click', () => {
+        if (micQueue.length > 0) {
+            activeSpeakerId = micQueue.shift();
+            startTurnTimer();
+            showToast('Turn ended — next singer on mic!', 'info');
+        } else {
+            activeSpeakerId = null;
+            showToast('Stage is now open.', 'info');
+        }
+        renderRoom();
     });
 
     document.querySelectorAll('.gift-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
+        btn.addEventListener('click', () => {
             const layer = document.getElementById('room-reactions-layer');
             const el = document.createElement('div');
-            el.className = 'floating-gift'; el.style.left = `${15 + Math.random() * 70}%`; el.textContent = btn.dataset.gift;
-            layer.appendChild(el); setTimeout(() => el.remove(), 2000);
+            el.className = 'floating-gift';
+            el.style.left = `${15 + Math.random() * 70}%`;
+            el.textContent = btn.dataset.gift;
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 2000);
             if (currentUser) {
-                const msgText = `sent ${btn.dataset.gift} ${btn.dataset.giftName}!`;
-                state.roomChat.push({ user: currentUser.displayName, text: msgText });
+                state.roomChat.push({ user: currentUser.displayName, text: `sent ${btn.dataset.gift} ${btn.dataset.giftName}!` });
+                saveState();
                 renderRoom();
-                await postToSheet('addMessage', { id: 'rc_' + Date.now(), fromUser: currentUser.username, toUser: 'ROOM_CHAT', text: msgText });
             }
         });
     });
 
-    document.getElementById('room-chat-form').addEventListener('submit', async (e) => {
+    document.getElementById('room-chat-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const inp = document.getElementById('room-chat-input'); const txt = inp.value.trim();
+        const inp = document.getElementById('room-chat-input');
+        const txt = inp.value.trim();
         if (!txt || !currentUser) return;
-        inp.value = '';
         state.roomChat.push({ user: currentUser.displayName, text: txt });
+        saveState();
+        inp.value = '';
         renderRoom();
-        await postToSheet('addMessage', { id: 'rc_' + Date.now(), fromUser: currentUser.username, toUser: 'ROOM_CHAT', text: txt });
     });
 
-    // ==================== REAL-TIME LIVE VOICE (PEERJS / WEBRTC) ====================
-    function makePeerId(username) {
-        return 'rstarvocals-room-' + String(username || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    }
-
-    function setVoiceStatus(text, colorClass = 'text-slate-400') {
-        const el = document.getElementById('live-audio-status');
-        el.className = `text-[11px] font-semibold truncate ${colorClass}`;
-        el.innerHTML = `<i class="fa-solid fa-tower-broadcast mr-1"></i> ${text}`;
-    }
-
-    function initLivePeer() {
-        if (!currentUser || peer || typeof Peer === 'undefined') return;
-        peer = new Peer(makePeerId(currentUser.username), { debug: 0 });
-        peer.on('open', () => setVoiceStatus('Voice: Ready', 'text-emerald-400'));
-        peer.on('call', (call) => {
-            if (isBroadcasting && liveLocalStream) call.answer(liveLocalStream);
-            else call.answer();
-        });
-        peer.on('error', (err) => {
-            if (err.type === 'unavailable-id') setVoiceStatus('Voice: Connected (Alt)', 'text-cyan-400');
-        });
-    }
-
-    document.getElementById('btn-live-broadcast').addEventListener('click', async () => {
-        if (!currentUser) return;
-        initLivePeer();
-        if (isBroadcasting) {
-            isBroadcasting = false;
-            if (liveLocalStream) { liveLocalStream.getTracks().forEach(t => t.stop()); liveLocalStream = null; }
-            document.getElementById('btn-live-broadcast').innerHTML = `<i class="fa-solid fa-broadcast-tower mr-1"></i> Go Live`;
-            document.getElementById('btn-live-mute').classList.add('hidden');
-            setVoiceStatus('Voice: Stopped', 'text-slate-400');
-            return;
-        }
-        try {
-            liveLocalStream = await navigator.mediaDevices.getUserMedia({
-                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
-            });
-            isBroadcasting = true; isMicMuted = false;
-            document.getElementById('btn-live-broadcast').innerHTML = `<i class="fa-solid fa-stop mr-1"></i> Stop Live`;
-            document.getElementById('btn-live-mute').classList.remove('hidden');
-            document.getElementById('btn-live-mute').innerHTML = `<i class="fa-solid fa-microphone text-emerald-400"></i>`;
-            setVoiceStatus('ON AIR • Live Mic', 'text-rose-400');
-            showToast('Aap Live hain! Baaki users Listen dabakar sun sakte hain.', 'success');
-        } catch { showToast('Mic permission allow karein!', 'error'); }
-    });
-
-    document.getElementById('btn-live-listen').addEventListener('click', () => {
-        if (!currentUser) return;
-        initLivePeer();
-        const active = state.queue[0];
-        if (!active) return showToast('Abhi stage par koi singer live nahi hai.', 'info');
-        if (active.username.toLowerCase() === currentUser.username.toLowerCase()) {
-            return showToast('Aap khud stage par hain! Go Live dabayein.', 'info');
-        }
-        setVoiceStatus(`Connecting to @${active.username}...`, 'text-cyan-400');
-        const call = peer.call(makePeerId(active.username), new MediaStream());
-        call.on('stream', (remoteStream) => {
-            const remoteAudio = document.getElementById('live-remote-audio');
-            remoteAudio.srcObject = remoteStream;
-            remoteAudio.play().catch(() => {});
-            setVoiceStatus(`Listening: @${active.username}`, 'text-emerald-400');
-            showToast(`@${active.username} ki live voice connect ho gayi!`, 'success');
-        });
-        call.on('error', () => setVoiceStatus('Singer offline / not broadcasting', 'text-rose-400'));
-    });
-
-    document.getElementById('btn-live-mute').addEventListener('click', () => {
-        if (!liveLocalStream) return;
-        isMicMuted = !isMicMuted;
-        liveLocalStream.getAudioTracks().forEach(t => { t.enabled = !isMicMuted; });
-        document.getElementById('btn-live-mute').innerHTML = isMicMuted
-            ? `<i class="fa-solid fa-microphone-slash text-rose-400"></i>`
-            : `<i class="fa-solid fa-microphone text-emerald-400"></i>`;
-        setVoiceStatus(isMicMuted ? 'MIC MUTED' : 'ON AIR • Live Mic', isMicMuted ? 'text-amber-400' : 'text-rose-400');
-    });
-
-    // MOMENTS
+    /* ============================================================
+       7. MOMENT TAB (WITH JOIN DUET)
+    ============================================================ */
     function renderMoments() {
         const feed = document.getElementById('moment-feed');
-        if (!state.moments.length) { feed.innerHTML = `<p class="text-xs text-slate-500 text-center py-10">Google Sheet mein abhi koi moment nahi hai.</p>`; return; }
-        feed.innerHTML = [...state.moments].reverse().map(m => `
-            <article class="bg-[#1e293b] border border-slate-700/70 rounded-3xl p-4 space-y-3">
+        if (!state.moments.length) {
+            feed.innerHTML = `<p class="text-xs text-slate-500 text-center py-10">No moments posted yet. Go to Sing tab to post!</p>`;
+            return;
+        }
+        feed.innerHTML = state.moments.map(m => {
+            const author = state.users.find(u => u.id === m.userId) || { displayName: 'Singer', avatar: 'https://placehold.co/80x80/334155/ffffff?text=S' };
+            const liked = currentUser && m.likes.includes(currentUser.id);
+            const following = currentUser && currentUser.following.includes(m.userId);
+            const isSelf = currentUser && m.userId === currentUser.id;
+            const duetBadge = m.isDuet && m.duetPartnerName
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold mt-1">
+                    <i class="fa-solid fa-users text-[9px]"></i> ${m.duetPartnerName} × ${author.displayName} (Duet)
+                   </span>`
+                : '';
+
+            let mediaHtml = '';
+            if (m.mediaUrl && m.mediaType === 'video') {
+                mediaHtml = `<div class="mx-auto w-full max-w-[240px] aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-slate-700">
+                    <video src="${m.mediaUrl}" controls playsinline class="w-full h-full object-cover"></video>
+                </div>`;
+            } else if (m.mediaUrl && m.mediaType === 'audio') {
+                mediaHtml = `<div class="bg-[#0f172a] rounded-2xl p-3 border border-slate-700 space-y-1.5">
+                    <p class="text-xs font-bold text-white truncate">♪ ${m.songTitle}</p>
+                    <audio src="${m.mediaUrl}" controls class="w-full h-9"></audio>
+                </div>`;
+            } else {
+                mediaHtml = `<div class="bg-[#0f172a] rounded-2xl p-3 border border-slate-700 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500 to-emerald-400 text-slate-950 flex items-center justify-center shrink-0"><i class="fa-solid fa-music text-xs"></i></span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-white truncate">♪ ${m.songTitle}</p>
+                        <p class="text-[10px] text-emerald-400">${m.isDuet ? 'Duet Studio Reel' : 'Studio Cover'}</p>
+                    </div>
+                </div>`;
+            }
+
+            return `<article class="bg-[#1e293b] border border-slate-700/70 rounded-3xl p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${avatarFor(m.username)}" class="w-9 h-9 rounded-full object-cover border border-cyan-400/50">
+                        <img src="${author.avatar}" class="w-9 h-9 rounded-full object-cover border border-cyan-400/50">
                         <div class="min-w-0">
-                            <h4 class="text-xs font-bold text-white truncate">@${m.username} ${m.isDuet ? `<span class="text-amber-300">× @${m.duetPartnerName} (Duet)</span>` : ''}</h4>
+                            <h4 class="text-xs font-bold text-white truncate">${author.displayName}</h4>
                             <p class="text-[10px] text-slate-400">${m.createdAt}</p>
                         </div>
                     </div>
-                    <button type="button" data-duet-song="${encodeURIComponent(m.songTitle)}" data-duet-user="${m.username}" class="join-duet-btn px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-users mr-1"></i> Join Duet</button>
+                    ${!isSelf ? `<button type="button" data-follow="${m.userId}" class="moment-follow-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold ${following ? 'bg-slate-700 text-slate-200' : 'bg-cyan-500 text-slate-950'}">${following ? 'Following' : '+ Follow'}</button>` : ''}
                 </div>
-                <div class="bg-[#0f172a] rounded-2xl p-3 border border-slate-700">
-                    <p class="text-xs font-bold text-white truncate mb-1">♪ ${m.songTitle}</p>
-                    ${m.mediaUrl ? `<audio src="${m.mediaUrl}" controls class="w-full h-9"></audio>` : `<p class="text-[10px] text-emerald-400">Studio Cover</p>`}
+                <div>
+                    <p class="text-xs text-slate-200">${m.caption}</p>
+                    ${duetBadge}
                 </div>
-            </article>`).join('');
+                ${mediaHtml}
+                <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+                    <div class="flex items-center gap-4">
+                        <button type="button" data-like="${m.id}" class="moment-like-btn flex items-center gap-1.5 ${liked ? 'text-rose-400 font-bold' : 'hover:text-white'}">
+                            <i class="${liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${m.likes.length}
+                        </button>
+                        <span class="flex items-center gap-1.5"><i class="fa-regular fa-comment"></i> ${m.comments.length}</span>
+                    </div>
+                    <button type="button" data-duet-song="${encodeURIComponent(m.songTitle)}" data-duet-user="${m.userId}" class="join-duet-btn px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold hover:opacity-90 transition">
+                        <i class="fa-solid fa-users mr-1"></i> Join Duet
+                    </button>
+                </div>
+                ${m.comments.length ? `<div class="bg-[#0f172a]/70 rounded-xl p-2.5 space-y-1 text-[11px]">
+                    ${m.comments.map(c => `<p><span class="font-bold text-cyan-400">${c.user}:</span> <span class="text-slate-300">${c.text}</span></p>`).join('')}
+                </div>` : ''}
+                <form data-comment-form="${m.id}" class="moment-comment-form flex gap-2">
+                    <input type="text" placeholder="Write a comment..." class="flex-1 px-3 py-1.5 rounded-xl bg-[#0f172a] border border-slate-700 text-[11px] text-white focus:outline-none focus:border-cyan-400">
+                    <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-700 text-cyan-400 text-[11px] font-bold">Post</button>
+                </form>
+            </article>`;
+        }).join('');
+
+        feed.querySelectorAll('.moment-like-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const m = state.moments.find(x => x.id === btn.dataset.like);
+                if (!m || !currentUser) return;
+                const i = m.likes.indexOf(currentUser.id);
+                if (i >= 0) m.likes.splice(i, 1); else m.likes.push(currentUser.id);
+                saveState();
+                renderMoments();
+            });
+        });
+
+        feed.querySelectorAll('.moment-follow-btn').forEach(btn => {
+            btn.addEventListener('click', () => toggleFollow(btn.dataset.follow));
+        });
+
         feed.querySelectorAll('.join-duet-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                duetPartner = { displayName: '@' + btn.dataset.duetUser, username: btn.dataset.duetUser, avatar: avatarFor(btn.dataset.duetUser) };
-                setDuetMode(true); switchTab('sing');
-                const target = state.songs.find(s => s.title.toLowerCase() === decodeURIComponent(btn.dataset.duetSong).toLowerCase());
-                if (target) { document.getElementById('sing-song-select').value = target.id; loadSelectedSong(); }
+                const partner = state.users.find(u => u.id === btn.dataset.duetUser) || state.users[0];
+                const songTitle = decodeURIComponent(btn.dataset.duetSong);
+                duetPartner = partner;
+                setDuetMode(true);
+                switchTab('sing');
+                const matchedSong = state.songs.find(s => s.title.toLowerCase() === songTitle.toLowerCase());
+                if (matchedSong) {
+                    document.getElementById('sing-song-select').value = matchedSong.id;
+                    loadSelectedSong();
+                }
+                showToast(`Duet Mode ready with ${partner.displayName}! 🎤`, 'success');
+            });
+        });
+
+        feed.querySelectorAll('.moment-comment-form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const m = state.moments.find(x => x.id === form.dataset.commentForm);
+                const input = form.querySelector('input');
+                const txt = input.value.trim();
+                if (!m || !txt || !currentUser) return;
+                m.comments.push({ user: currentUser.displayName, text: txt });
+                saveState();
+                renderMoments();
             });
         });
     }
 
-    // SING & DUET
+    function toggleFollow(targetId) {
+        if (!currentUser || targetId === currentUser.id) return;
+        const target = state.users.find(u => u.id === targetId);
+        if (!target) return;
+        const idx = currentUser.following.indexOf(targetId);
+        if (idx >= 0) {
+            currentUser.following.splice(idx, 1);
+            target.followers = target.followers.filter(id => id !== currentUser.id);
+            showToast(`Unfollowed ${target.displayName}`, 'info');
+        } else {
+            currentUser.following.push(targetId);
+            if (!target.followers.includes(currentUser.id)) target.followers.push(currentUser.id);
+            showToast(`Following ${target.displayName}!`, 'success');
+        }
+        saveState();
+        renderMoments();
+        renderMessagesTab();
+        renderProfile();
+    }
+
+    /* ============================================================
+       8. SING TAB (DUET STAGE + LRC + MIXER + 9:16 REEL)
+    ============================================================ */
     function setDuetMode(enabled) {
         isDuetMode = enabled;
-        document.getElementById('mode-duet-btn').className = `flex-1 py-2 text-xs font-bold rounded-lg ${enabled ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}`;
-        document.getElementById('mode-solo-btn').className = `flex-1 py-2 text-xs font-bold rounded-lg ${!enabled ? 'bg-cyan-500 text-slate-950' : 'text-slate-400'}`;
-        document.getElementById('duet-part-wrap').classList.toggle('hidden', !enabled);
-        document.getElementById('duet-split-stage').classList.toggle('hidden', !enabled);
-        document.getElementById('stage-mode-badge').textContent = enabled ? 'DUET 9:16' : '9:16 REEL';
+        const soloBtn = document.getElementById('mode-solo-btn');
+        const duetBtn = document.getElementById('mode-duet-btn');
+        const partWrap = document.getElementById('duet-part-wrap');
+        const splitStage = document.getElementById('duet-split-stage');
+        const badge = document.getElementById('stage-mode-badge');
+        const postLabel = document.getElementById('post-moment-label');
+
         if (enabled) {
-            const p = duetPartner || { displayName: 'Partner', avatar: avatarFor('P') };
-            document.getElementById('duet-left-avatar').src = p.avatar;
-            document.getElementById('duet-left-name').textContent = p.displayName;
-            if (currentUser) { document.getElementById('duet-right-avatar').src = currentUser.avatar; document.getElementById('duet-right-name').textContent = currentUser.displayName; }
+            duetBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg bg-emerald-500 text-slate-950 transition';
+            soloBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-400 transition';
+            partWrap.classList.remove('hidden');
+            splitStage.classList.remove('hidden');
+            document.getElementById('sing-camera-video-solo').classList.add('hidden');
+            badge.textContent = 'DUET 9:16';
+            postLabel.textContent = 'Post Duet Reel to Moment';
+
+            const partner = duetPartner || state.users.find(u => currentUser && u.id !== currentUser.id) || { displayName: 'Priya Verma', avatar: 'https://placehold.co/120x120/ec4899/ffffff?text=PV' };
+            duetPartner = partner;
+            document.getElementById('duet-partner-pill').textContent = `Partner: ${partner.displayName}`;
+            document.getElementById('duet-left-avatar').src = partner.avatar;
+            document.getElementById('duet-left-name').textContent = partner.displayName;
+            if (currentUser) {
+                document.getElementById('duet-right-avatar').src = currentUser.avatar;
+                document.getElementById('duet-right-name').textContent = currentUser.displayName.split(' ')[0];
+            }
+            if (cameraOn && cameraStream) {
+                const vd = document.getElementById('sing-camera-video-duet');
+                vd.srcObject = cameraStream;
+                vd.classList.remove('hidden');
+                document.getElementById('duet-right-fallback').classList.add('hidden');
+            }
+        } else {
+            soloBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg bg-cyan-500 text-slate-950 transition';
+            duetBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-400 transition';
+            partWrap.classList.add('hidden');
+            splitStage.classList.add('hidden');
+            badge.textContent = '9:16 REEL';
+            postLabel.textContent = 'Post Audio/Video to Moment';
+            if (cameraOn && cameraStream) {
+                const vs = document.getElementById('sing-camera-video-solo');
+                vs.srcObject = cameraStream;
+                vs.classList.remove('hidden');
+            }
         }
     }
+
     document.getElementById('mode-solo-btn').addEventListener('click', () => setDuetMode(false));
     document.getElementById('mode-duet-btn').addEventListener('click', () => setDuetMode(true));
 
+    document.querySelectorAll('.duet-part-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedDuetPart = btn.dataset.part;
+            document.querySelectorAll('.duet-part-btn').forEach(b => {
+                const active = b.dataset.part === selectedDuetPart;
+                b.className = 'duet-part-btn py-1.5 rounded-lg text-[11px] font-bold transition ' + (active
+                    ? (selectedDuetPart === 'A'
+                        ? 'bg-cyan-500/20 border border-cyan-400 text-cyan-300'
+                        : selectedDuetPart === 'B'
+                        ? 'bg-emerald-500/20 border border-emerald-400 text-emerald-300'
+                        : 'bg-amber-500/20 border border-amber-400 text-amber-300')
+                    : 'bg-slate-800 border border-slate-700 text-slate-400');
+            });
+            document.getElementById('duet-right-part-badge').textContent = selectedDuetPart === 'Both' ? 'BOTH' : `PART ${selectedDuetPart}`;
+        });
+    });
+
     function parseLRC(raw) {
-        const textBlock = Array.isArray(raw) ? raw.join('\n') : String(raw || '');
-        return textBlock.split('\n').map((line, i) => {
-            const clean = line.trim(); if (!clean) return null;
+        const lines = Array.isArray(raw) ? raw : String(raw || '').split('\n');
+        return lines.map((line, i) => {
+            const clean = line.trim();
+            if (!clean) return null;
             const m = clean.match(/^\[(\d{1,2}):(\d{2})\]\s*(.*)$/);
-            let time = i * 5, text = clean;
-            if (m) { time = parseInt(m[1], 10) * 60 + parseInt(m[2], 10); text = m[3] || '♪'; }
+            let time = i * 5;
+            let text = clean;
+            if (m) {
+                time = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+                text = m[3] || '♪';
+            }
             let part = 'Both';
             if (/^\[A\]/i.test(text)) { part = 'A'; text = text.replace(/^\[A\]\s*/i, ''); }
             else if (/^\[B\]/i.test(text)) { part = 'B'; text = text.replace(/^\[B\]\s*/i, ''); }
@@ -1079,333 +1286,453 @@ document.addEventListener('DOMContentLoaded', () => {
         }).filter(Boolean).sort((a, b) => a.time - b.time);
     }
 
-    function getActiveClass(p) { return p === 'A' ? 'active-A' : (p === 'B' ? 'active-B' : 'active-Both'); }
-    function renderLRC(list, idx = 0) {
-        parsedLrc = list; activeLrcIdx = idx;
-        const box = document.getElementById('sing-lyrics-scroll');
-        if (!list.length) { box.innerHTML = `<p class="lrc-line active-Both">♪ No LRC lyrics ♪</p>`; return; }
-        box.innerHTML = list.map((it, i) => `<p class="lrc-line ${i === idx ? getActiveClass(it.part) : (i < idx ? 'past' : 'upcoming')}" data-idx="${i}" data-time="${it.time}">${isDuetMode ? `<span class="text-[9px] font-mono opacity-80 mr-1">[${it.part}]</span>` : ''}${it.text}</p>`).join('');
-        box.querySelectorAll('.lrc-line').forEach(el => el.addEventListener('click', () => {
-            const t = parseInt(el.dataset.time, 10) || 0;
-            recSeconds = t;
-            if (kp.src) kp.currentTime = t;
-            updateLrcByTime(t);
-        }));
+    function getActiveClass(part) {
+        if (part === 'A') return 'active-A';
+        if (part === 'B') return 'active-B';
+        return 'active-Both';
     }
+
+    function renderLRC(list, activeIdx = 0) {
+        parsedLrc = list;
+        activeLrcIdx = activeIdx;
+        const box = document.getElementById('sing-lyrics-scroll');
+        if (!list.length) {
+            box.innerHTML = `<p class="lrc-line active-Both">♪ No lyrics available ♪</p>`;
+            return;
+        }
+        box.innerHTML = list.map((item, idx) => {
+            const cls = idx === activeIdx ? getActiveClass(item.part) : (idx < activeIdx ? 'past' : 'upcoming');
+            const cueTag = isDuetMode
+                ? `<span class="text-[9px] font-mono opacity-80 mr-1">[${item.part}]</span>`
+                : '';
+            return `<p class="lrc-line ${cls}" data-idx="${idx}" data-time="${item.time}">${cueTag}${item.text}</p>`;
+        }).join('');
+        box.querySelectorAll('.lrc-line').forEach(el => {
+            el.addEventListener('click', () => seekSingTime(parseInt(el.dataset.time, 10) || 0));
+        });
+        scrollLrcTo(activeIdx);
+    }
+
+    function scrollLrcTo(idx) {
+        const box = document.getElementById('sing-lyrics-scroll');
+        const el = box.querySelector(`.lrc-line[data-idx="${idx}"]`);
+        if (el) box.scrollTo({ top: Math.max(0, el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2), behavior: 'smooth' });
+    }
+
     function updateLrcByTime(sec) {
-        let idx = 0; for (let i = 0; i < parsedLrc.length; i++) { if (sec >= parsedLrc[i].time) idx = i; }
+        if (!parsedLrc.length) return;
+        let idx = 0;
+        for (let i = 0; i < parsedLrc.length; i++) {
+            if (sec >= parsedLrc[i].time) idx = i;
+            else break;
+        }
         if (idx !== activeLrcIdx) {
             activeLrcIdx = idx;
             document.querySelectorAll('#sing-lyrics-scroll .lrc-line').forEach((el, i) => {
                 el.classList.remove('past', 'upcoming', 'active-A', 'active-B', 'active-Both');
                 el.classList.add(i === idx ? getActiveClass(parsedLrc[i].part) : (i < idx ? 'past' : 'upcoming'));
-                if (i === idx) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
+            scrollLrcTo(idx);
         }
     }
 
-    function toPlayableAudioUrl(url) {
-        if (!url) return '';
-        const clean = String(url).trim();
-        if (clean.includes('dropbox.com')) {
-            return clean.replace(/[?&]dl=0/, '').includes('?') ? clean.replace('dl=0', 'dl=1') : clean + '?dl=1';
-        }
-        const match = clean.match(/[-\w]{25,}/);
-        if (clean.includes('drive.google.com') && match) {
-            return `https://docs.google.com/uc?export=open&id=${match[0]}`;
-        }
-        return clean;
+    function seekSingTime(sec) {
+        recSeconds = Math.max(0, Math.min(trackDuration, sec));
+        document.getElementById('sing-time-current').textContent = `00:${String(recSeconds).padStart(2, '0')}`;
+        document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (recSeconds / trackDuration) * 100)}%`;
+        updateLrcByTime(recSeconds);
     }
 
     function populateSongs() {
         const sel = document.getElementById('sing-song-select');
         const prev = sel.value;
-        if (!state.songs.length) { sel.innerHTML = '<option value="">No songs in Sheet</option>'; return; }
         sel.innerHTML = state.songs.map(s => `<option value="${s.id}">${s.title} — ${s.artist}</option>`).join('');
-        if (prev && state.songs.some(s => s.id === prev)) sel.value = prev;
+        if (state.songs.some(s => s.id === prev)) sel.value = prev;
         loadSelectedSong();
     }
 
     function loadSelectedSong() {
         const song = state.songs.find(s => s.id === document.getElementById('sing-song-select').value) || state.songs[0];
         if (!song) return;
+        trackDuration = Number(song.duration) || 30;
         document.getElementById('reel-song-title').textContent = song.title;
         document.getElementById('reel-singer-handle').textContent = currentUser ? `@${currentUser.username}` : '@singer';
-        document.getElementById('audio-error-hint').classList.add('hidden');
-        const playUrl = toPlayableAudioUrl(song.audioUrl);
-        if (playUrl) {
-            kp.src = playUrl;
-            kp.volume = (parseInt(document.getElementById('music-vol-slider').value, 10) || 75) / 100;
-            kp.load();
-            kp.classList.remove('hidden');
-        } else {
-            kp.pause(); kp.removeAttribute('src'); kp.classList.add('hidden');
-        }
+        document.getElementById('sing-time-total').textContent = `00:${String(Math.min(59, trackDuration)).padStart(2, '0')}`;
+        recSeconds = 0;
+        document.getElementById('sing-time-current').textContent = '00:00';
+        document.getElementById('sing-progress-bar').style.width = '0%';
         renderLRC(parseLRC(song.lyrics), 0);
     }
 
     document.getElementById('sing-song-select').addEventListener('change', loadSelectedSong);
 
-    kp.addEventListener('timeupdate', () => {
-        if (!kp.duration) return;
-        const sec = Math.floor(kp.currentTime);
-        document.getElementById('sing-time-current').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-        const tot = Math.floor(kp.duration);
-        document.getElementById('sing-time-total').textContent = `${String(Math.floor(tot / 60)).padStart(2, '0')}:${String(tot % 60).padStart(2, '0')}`;
-        document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (kp.currentTime / kp.duration) * 100)}%`;
-        updateLrcByTime(sec);
-    });
-    kp.addEventListener('error', () => {
-        if (kp.src) {
-            document.getElementById('audio-error-hint').classList.remove('hidden');
-            showToast('Audio load failed! Direct MP3 link use karein.', 'error');
-        }
-    });
+    function applyMixer() {
+        const micV = parseInt(document.getElementById('mic-vol-slider').value, 10);
+        const musV = parseInt(document.getElementById('music-vol-slider').value, 10);
+        const echoV = parseInt(document.getElementById('echo-vol-slider').value, 10);
+        document.getElementById('mic-vol-val').textContent = `${micV}%`;
+        document.getElementById('music-vol-val').textContent = `${musV}%`;
+        document.getElementById('echo-vol-val').textContent = `${echoV}%`;
+        if (micGain) micGain.gain.value = micV / 100;
+        if (echoGain) echoGain.gain.value = (echoV / 100) * 0.7;
+        if (feedbackGain) feedbackGain.gain.value = Math.min(0.65, (echoV / 100) * 0.6);
+    }
 
-    document.getElementById('music-vol-slider').addEventListener('input', (e) => {
-        const v = parseInt(e.target.value, 10) || 0;
-        document.getElementById('music-vol-val').textContent = `${v}%`;
-        kp.volume = v / 100;
+    ['mic-vol-slider', 'music-vol-slider', 'echo-vol-slider'].forEach(id => {
+        document.getElementById(id).addEventListener('input', applyMixer);
     });
 
     document.getElementById('btn-vocal-monitor').addEventListener('click', () => {
         vocalMonitorOn = !vocalMonitorOn;
         if (monitorGain) monitorGain.gain.value = vocalMonitorOn ? 0.65 : 0;
-        document.getElementById('monitor-desc').textContent = vocalMonitorOn ? 'ON (Use headphones)' : 'OFF (Recommended to prevent feedback)';
-        document.getElementById('monitor-desc').className = `text-[10px] ${vocalMonitorOn ? 'text-emerald-400' : 'text-rose-400'}`;
-        document.getElementById('monitor-pill').className = `w-10 h-5 rounded-full p-0.5 flex items-center transition ${vocalMonitorOn ? 'bg-emerald-500' : 'bg-slate-700'}`;
-        document.getElementById('monitor-knob').className = `w-4 h-4 rounded-full transition-transform ${vocalMonitorOn ? 'bg-white translate-x-5' : 'bg-slate-400'}`;
+        const desc = document.getElementById('monitor-desc');
+        const pill = document.getElementById('monitor-pill');
+        const knob = document.getElementById('monitor-knob');
+        if (vocalMonitorOn) {
+            desc.textContent = 'ON (Use headphones to avoid echo loop)';
+            desc.className = 'text-[10px] text-emerald-400';
+            pill.className = 'w-10 h-5 rounded-full bg-emerald-500 p-0.5 flex items-center transition';
+            knob.className = 'w-4 h-4 rounded-full bg-white translate-x-5 transition-transform';
+        } else {
+            desc.textContent = 'OFF (Recommended to prevent feedback)';
+            desc.className = 'text-[10px] text-rose-400';
+            pill.className = 'w-10 h-5 rounded-full bg-slate-700 p-0.5 flex items-center transition';
+            knob.className = 'w-4 h-4 rounded-full bg-slate-400 transition-transform';
+        }
     });
 
-    let mediaRecorder = null, recordedChunks = [], recordedBlob = null;
+    async function stopCamera() {
+        if (cameraStream) {
+            try { cameraStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            cameraStream = null;
+        }
+        cameraOn = false;
+        ['sing-camera-video-solo', 'sing-camera-video-duet'].forEach(id => {
+            const v = document.getElementById(id);
+            v.srcObject = null;
+            v.classList.add('hidden');
+        });
+        document.getElementById('duet-right-fallback').classList.remove('hidden');
+        document.getElementById('camera-icon').className = 'fa-solid fa-video-slash text-slate-400';
+        document.getElementById('camera-label').textContent = 'Camera OFF';
+    }
+
+    document.getElementById('btn-toggle-camera').addEventListener('click', async () => {
+        if (cameraOn) return stopCamera();
+        try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('No camera API');
+            cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+            cameraOn = true;
+            if (isDuetMode) {
+                const vd = document.getElementById('sing-camera-video-duet');
+                vd.srcObject = cameraStream;
+                vd.classList.remove('hidden');
+                document.getElementById('duet-right-fallback').classList.add('hidden');
+            } else {
+                const vs = document.getElementById('sing-camera-video-solo');
+                vs.srcObject = cameraStream;
+                vs.classList.remove('hidden');
+            }
+            document.getElementById('camera-icon').className = 'fa-solid fa-video text-cyan-400';
+            document.getElementById('camera-label').textContent = 'Camera ON';
+            showToast('Live camera enabled', 'success');
+        } catch (err) {
+            showToast('Camera unavailable — using studio visualizer', 'info');
+        }
+    });
+
+    document.getElementById('sing-file-upload').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        pendingMediaUrl = URL.createObjectURL(file);
+        pendingMediaType = file.type.startsWith('video/') ? 'video' : 'audio';
+        const pv = document.getElementById('sing-preview-video');
+        const pa = document.getElementById('sing-preview-audio');
+        if (pendingMediaType === 'video') {
+            pv.src = pendingMediaUrl;
+            pv.classList.remove('hidden');
+            pa.classList.add('hidden');
+        } else {
+            pa.src = pendingMediaUrl;
+            pa.classList.remove('hidden');
+            pv.classList.add('hidden');
+        }
+        document.getElementById('btn-post-moment').classList.remove('hidden');
+        document.getElementById('record-hint').textContent = `Loaded: ${file.name}`;
+        showToast('File loaded! Tap Post to Moment.', 'success');
+    });
 
     function stopRecording() {
-        kp.pause();
         isRecording = false;
         clearInterval(recTimer);
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-            mediaRecorder.stop();
-        }
-        if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-        if (audioCtx) { audioCtx.close(); audioCtx = null; }
+        try { if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); } catch (e) {}
+        try { if (micStream) micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        try { if (audioCtx) audioCtx.close(); } catch (e) {}
+        micStream = audioCtx = micGain = delayNode = feedbackGain = echoGain = monitorGain = null;
         document.getElementById('record-btn-icon').className = 'fa-solid fa-microphone';
+        document.getElementById('sing-rec-dot').className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
         document.getElementById('sing-rec-status').textContent = 'READY';
+        document.getElementById('mic-level-bar').style.width = '0%';
     }
 
     document.getElementById('btn-record-toggle').addEventListener('click', async () => {
         if (!isRecording) {
-            try {
-                micStream = await navigator.mediaDevices.getUserMedia({
-                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-                });
-                recordedChunks = [];
-                recordedBlob = null;
+            isRecording = true;
+            recSeconds = 0;
+            recordedChunks = [];
+            document.getElementById('sing-preview-video').classList.add('hidden');
+            document.getElementById('sing-preview-audio').classList.add('hidden');
+            document.getElementById('btn-post-moment').classList.add('hidden');
+            document.getElementById('record-btn-icon').className = 'fa-solid fa-stop';
+            document.getElementById('sing-rec-dot').className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping';
+            document.getElementById('sing-rec-status').textContent = 'RECORDING';
+            document.getElementById('record-hint').textContent = 'Singing live... Tap stop to finish';
 
-                mediaRecorder = new MediaRecorder(micStream);
-                mediaRecorder.ondataavailable = (e) => {
-                    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-                };
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('No mic API');
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+                const src = audioCtx.createMediaStreamSource(micStream);
+                micGain = audioCtx.createGain();
+                delayNode = audioCtx.createDelay(1.0);
+                delayNode.delayTime.value = 0.28;
+                feedbackGain = audioCtx.createGain();
+                echoGain = audioCtx.createGain();
+                monitorGain = audioCtx.createGain();
+
+                src.connect(micGain);
+                micGain.connect(monitorGain);
+                micGain.connect(delayNode);
+                delayNode.connect(feedbackGain);
+                feedbackGain.connect(delayNode);
+                delayNode.connect(echoGain);
+                echoGain.connect(monitorGain);
+                monitorGain.gain.value = vocalMonitorOn ? 0.65 : 0;
+                monitorGain.connect(audioCtx.destination);
+                applyMixer();
+
+                const recStream = (cameraOn && cameraStream)
+                    ? new MediaStream([...cameraStream.getVideoTracks(), ...micStream.getAudioTracks()])
+                    : micStream;
+                pendingMediaType = (cameraOn && cameraStream) ? 'video' : 'audio';
+                mediaRecorder = new MediaRecorder(recStream);
+                mediaRecorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data); };
                 mediaRecorder.onstop = () => {
-                    recordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-                    const preview = document.getElementById('sing-preview-audio');
-                    preview.src = URL.createObjectURL(recordedBlob);
-                    preview.classList.remove('hidden');
+                    if (recordedChunks.length > 0) {
+                        const blob = new Blob(recordedChunks, { type: pendingMediaType === 'video' ? 'video/webm' : 'audio/webm' });
+                        pendingMediaUrl = URL.createObjectURL(blob);
+                        if (pendingMediaType === 'video') {
+                            const pv = document.getElementById('sing-preview-video');
+                            pv.src = pendingMediaUrl;
+                            pv.classList.remove('hidden');
+                        } else {
+                            const pa = document.getElementById('sing-preview-audio');
+                            pa.src = pendingMediaUrl;
+                            pa.classList.remove('hidden');
+                        }
+                    }
                 };
                 mediaRecorder.start();
-
-                if (kp.src) {
-                    kp.currentTime = 0;
-                    kp.play().catch(() => showToast('Player par Play button dabayein', 'info'));
-                }
-                isRecording = true; recSeconds = 0;
-                document.getElementById('btn-post-moment').classList.add('hidden');
-                document.getElementById('record-btn-icon').className = 'fa-solid fa-stop';
-                document.getElementById('sing-rec-status').textContent = 'RECORDING';
-                recTimer = setInterval(() => {
-                    if (kp.src && !kp.paused) return;
-                    recSeconds++;
-                    document.getElementById('sing-time-current').textContent = `00:${String(recSeconds % 60).padStart(2, '0')}`;
-                    document.getElementById('sing-progress-bar').style.width = `${Math.min(100, (recSeconds / trackDuration) * 100)}%`;
-                    updateLrcByTime(recSeconds);
-                }, 1000);
-            } catch {
-                showToast('Microphone permission allow karein!', 'error');
+                document.getElementById('mic-mode-pill').textContent = 'LIVE MIC';
+            } catch (err) {
+                pendingMediaType = 'simulated';
+                pendingMediaUrl = '';
+                document.getElementById('mic-mode-pill').textContent = 'SIMULATED';
+                showToast('Mic unavailable — using studio simulation', 'info');
             }
+
+            recTimer = setInterval(() => {
+                recSeconds++;
+                const pct = Math.min(100, (recSeconds / trackDuration) * 100);
+                document.getElementById('sing-progress-bar').style.width = `${pct}%`;
+                document.getElementById('sing-time-current').textContent = `00:${String(recSeconds).padStart(2, '0')}`;
+                document.getElementById('mic-level-bar').style.width = `${25 + Math.random() * 65}%`;
+                updateLrcByTime(recSeconds);
+                if (recSeconds >= trackDuration) {
+                    stopRecording();
+                    document.getElementById('btn-post-moment').classList.remove('hidden');
+                    document.getElementById('record-hint').textContent = 'Take complete! Tap Post to Moment.';
+                }
+            }, 1000);
         } else {
             stopRecording();
             document.getElementById('btn-post-moment').classList.remove('hidden');
+            document.getElementById('record-hint').textContent = 'Recording saved! Tap Post to Moment.';
+            showToast('Recording ready to post!', 'success');
         }
     });
 
-    function blobToBase64(blob) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(reader.result);
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-        });
-    }
-
-    document.getElementById('btn-post-moment').addEventListener('click', async () => {
+    document.getElementById('btn-post-moment').addEventListener('click', () => {
         if (!currentUser) return;
-        const song = state.songs.find(s => s.id === document.getElementById('sing-song-select').value) || { id: '', title: 'Live Cover' };
-        setLoading(true, 'Recording Google Drive mein save ho rahi hai...');
-
-        let mediaBase64 = '';
-        let mediaMime = 'audio/webm';
-        if (recordedBlob) {
-            mediaMime = recordedBlob.type || 'audio/webm';
-            mediaBase64 = await blobToBase64(recordedBlob);
-        }
-
-        await postToSheet('addMoment', {
+        const song = state.songs.find(s => s.id === document.getElementById('sing-song-select').value);
+        state.moments.unshift({
             id: 'm_' + Date.now(),
             userId: currentUser.id,
-            username: currentUser.username,
-            songId: song.id,
-            songTitle: song.title,
+            songTitle: song ? song.title : 'Live Cover',
+            caption: isDuetMode && duetPartner
+                ? `Duet session with ${duetPartner.displayName} (Part ${selectedDuetPart})! 🎤✨`
+                : `Fresh 9:16 vocal reel from RSTARVOCALS Studio! 🎤`,
+            mediaUrl: pendingMediaUrl,
+            mediaType: pendingMediaUrl ? pendingMediaType : 'simulated',
             isDuet: isDuetMode,
-            partnerUsername: isDuetMode && duetPartner ? (duetPartner.username || duetPartner.displayName) : '',
-            mediaBase64,
-            mediaMime,
-            mediaUrl: '',
-            likes: [],
-            comments: []
+            duetPartnerName: isDuetMode && duetPartner ? duetPartner.displayName : '',
+            likes: [], comments: [], createdAt: 'Just now'
         });
-
-        recordedBlob = null;
+        saveState();
+        pendingMediaUrl = '';
+        pendingMediaType = 'simulated';
         document.getElementById('btn-post-moment').classList.add('hidden');
-        setTimeout(() => { syncAll(true); switchTab('moment'); }, 1800);
+        document.getElementById('sing-preview-video').classList.add('hidden');
+        document.getElementById('sing-preview-audio').classList.add('hidden');
+        switchTab('moment');
+        showToast(isDuetMode ? 'Duet Reel posted to Moment!' : 'Posted to Moment feed!', 'success');
     });
 
-    // MESSAGES
+    /* ============================================================
+       9. MESSAGE TAB (FOLLOWING ONLY)
+    ============================================================ */
     function renderMessagesTab() {
+        if (!currentUser) return;
         const list = document.getElementById('msg-following-list');
-        const others = state.users.filter(u => currentUser && u.username.toLowerCase() !== currentUser.username.toLowerCase());
-        list.innerHTML = others.length ? others.map(u => `
-            <button type="button" data-peer="${u.username}" class="open-chat-btn w-full flex items-center gap-3 p-3 rounded-2xl bg-[#1e293b] border border-slate-700/70 text-left">
+        const followed = state.users.filter(u => currentUser.following.includes(u.id));
+        const unfollowed = state.users.filter(u => u.id !== currentUser.id && !currentUser.following.includes(u.id));
+
+        list.innerHTML = followed.length ? followed.map(u => `
+            <button type="button" data-peer="${u.id}" class="open-chat-btn w-full flex items-center gap-3 p-3 rounded-2xl bg-[#1e293b] border border-slate-700/70 hover:bg-slate-800 transition text-left">
                 <img src="${u.avatar}" class="w-10 h-10 rounded-full object-cover border border-cyan-400/50">
-                <div class="flex-1 min-w-0"><p class="text-sm font-bold text-white truncate">${u.displayName}</p><p class="text-xs text-slate-400">@${u.username}</p></div>
-            </button>`).join('') : `<p class="text-xs text-slate-400 text-center py-6">No other users in Sheet yet.</p>`;
-        list.querySelectorAll('.open-chat-btn').forEach(btn => btn.addEventListener('click', () => {
-            activePeerId = btn.dataset.peer;
-            document.getElementById('msg-list-view').classList.add('hidden');
-            document.getElementById('msg-thread-view').classList.remove('hidden');
-            document.getElementById('thread-peer-name').textContent = '@' + activePeerId;
-            renderThread();
-        }));
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-white truncate">${u.displayName}</p>
+                    <p class="text-xs text-slate-400">Tap to chat</p>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-500 text-xs"></i>
+            </button>
+        `).join('') : `<p class="text-xs text-slate-400 text-center py-6">You aren't following anyone yet.</p>`;
+
+        list.querySelectorAll('.open-chat-btn').forEach(btn => {
+            btn.addEventListener('click', () => openChat(btn.dataset.peer));
+        });
+
+        const discBox = document.getElementById('discover-follow-box');
+        const chips = document.getElementById('discover-follow-chips');
+        if (unfollowed.length > 0 && followed.length === 0) {
+            discBox.classList.remove('hidden');
+            chips.innerHTML = unfollowed.map(u => `
+                <button type="button" data-disc="${u.id}" class="disc-follow-btn px-3 py-1.5 rounded-full bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-semibold">
+                    + Follow ${u.displayName}
+                </button>
+            `).join('');
+            chips.querySelectorAll('.disc-follow-btn').forEach(b => {
+                b.addEventListener('click', () => toggleFollow(b.dataset.disc));
+            });
+        } else {
+            discBox.classList.add('hidden');
+        }
     }
+
+    function openChat(peerId) {
+        activePeerId = peerId;
+        const peer = state.users.find(u => u.id === peerId);
+        if (!peer) return;
+        document.getElementById('msg-list-view').classList.add('hidden');
+        document.getElementById('msg-thread-view').classList.remove('hidden');
+        document.getElementById('thread-peer-avatar').src = peer.avatar;
+        document.getElementById('thread-peer-name').textContent = peer.displayName;
+        renderThread();
+    }
+
     function renderThread() {
-        const me = currentUser.username.toLowerCase(), peer = String(activePeerId || '').toLowerCase();
-        const msgs = state.messages.filter(m => (m.from.toLowerCase() === me && m.to.toLowerCase() === peer) || (m.from.toLowerCase() === peer && m.to.toLowerCase() === me));
-        document.getElementById('thread-messages').innerHTML = msgs.map(m => `
-            <div class="flex ${m.from.toLowerCase() === me ? 'justify-end' : 'justify-start'}">
-                <div class="max-w-[78%] px-3.5 py-2 rounded-2xl text-xs ${m.from.toLowerCase() === me ? 'bg-cyan-500 text-slate-950 font-medium' : 'bg-slate-700 text-white'}">${m.text}</div>
-            </div>`).join('');
+        const box = document.getElementById('thread-messages');
+        const msgs = state.messages.filter(m =>
+            (m.from === currentUser.id && m.to === activePeerId) ||
+            (m.from === activePeerId && m.to === currentUser.id)
+        );
+        box.innerHTML = msgs.length ? msgs.map(m => {
+            const mine = m.from === currentUser.id;
+            return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[78%] px-3.5 py-2 rounded-2xl text-xs ${mine ? 'bg-cyan-500 text-slate-950 font-medium rounded-br-sm' : 'bg-slate-700 text-white rounded-bl-sm'}">
+                    <p>${m.text}</p>
+                    <span class="block text-[9px] opacity-70 mt-1 text-right">${m.time}</span>
+                </div>
+            </div>`;
+        }).join('') : `<p class="text-xs text-slate-500 text-center py-6">Say hi to start chatting!</p>`;
+        box.scrollTop = box.scrollHeight;
     }
+
     document.getElementById('btn-close-thread').addEventListener('click', () => {
+        activePeerId = null;
         document.getElementById('msg-thread-view').classList.add('hidden');
         document.getElementById('msg-list-view').classList.remove('hidden');
     });
-    document.getElementById('thread-form').addEventListener('submit', async (e) => {
+
+    document.getElementById('thread-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const inp = document.getElementById('thread-input'); const text = inp.value.trim();
-        if (!text || !activePeerId) return; inp.value = '';
-        await postToSheet('addMessage', { id: 'msg_' + Date.now(), fromUser: currentUser.username, toUser: activePeerId, text });
-        setTimeout(() => { syncAll(false).then(renderThread); }, 1000);
+        const inp = document.getElementById('thread-input');
+        const txt = inp.value.trim();
+        if (!txt || !activePeerId || !currentUser) return;
+        state.messages.push({
+            id: 'msg_' + Date.now(), from: currentUser.id, to: activePeerId, text: txt,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        saveState();
+        inp.value = '';
+        renderThread();
     });
-
-    // PROFILE PHOTO EDIT (Outside renderProfile so it always works once)
-    document.getElementById('me-avatar-input').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file || !currentUser) return;
-
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = async () => {
-                // Resize to 200x200 square
-                const size = 200;
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                const min = Math.min(img.width, img.height);
-                const sx = (img.width - min) / 2;
-                const sy = (img.height - min) / 2;
-                ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
-
-                const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-                currentUser.avatar = dataUrl;
-                document.getElementById('me-avatar').src = dataUrl;
-
-                // Update local state immediately
-                const uObj = state.users.find(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
-                if (uObj) uObj.avatar = dataUrl;
-
-                setLoading(true, 'Profile photo save ho rahi hai...');
-                await postToSheet('updateUserAvatar', {
-                    id: currentUser.id,
-                    username: currentUser.username,
-                    avatar: dataUrl
-                });
-                setLoading(false);
-                showToast('Profile photo updated!', 'success');
-            };
-            img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-    });
-
-    // PROFILE (1x1 Square Song Cover Grid)
-    function renderProfile() {
-        if (!currentUser) return;
-        const myM = state.moments.filter(m => m.username.toLowerCase() === currentUser.username.toLowerCase());
-        document.getElementById('me-avatar').src = currentUser.avatar;
-        document.getElementById('me-displayname').textContent = currentUser.displayName;
-        document.getElementById('me-username').textContent = '@' + currentUser.username;
-        document.getElementById('me-bio').textContent = currentUser.bio;
-        document.getElementById('me-stat-posts').textContent = myM.length;
-        document.getElementById('me-stat-following').textContent = currentUser.following.length;
-
-        const listEl = document.getElementById('me-moments-list');
-        if (!myM.length) {
-            listEl.className = 'space-y-2.5';
-            listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Abhi koi song post nahi kiya hai.</p>`;
-            return;
-        }
-
-        // 1x1 Square Cover Card Grid
-        listEl.className = 'grid grid-cols-3 gap-2';
-        listEl.innerHTML = [...myM].reverse().map(m => {
-            const coverLabel = encodeURIComponent((m.songTitle || 'SONG').slice(0, 12));
-            const coverUrl = m.coverUrl || `https://placehold.co/300x300/0f172a/06b6d4?text=${coverLabel}`;
-            return `
-            <div class="group relative aspect-square rounded-xl overflow-hidden bg-[#1e293b] border border-slate-700/80">
-                <img src="${coverUrl}" alt="${m.songTitle}" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/15 to-transparent flex flex-col justify-between p-1.5">
-                    <div class="flex justify-between items-start">
-                        <span class="px-1 py-0.5 rounded bg-slate-950/75 text-[8px] font-bold ${m.isDuet ? 'text-amber-300' : 'text-cyan-300'}">
-                            ${m.isDuet ? 'DUET' : 'SOLO'}
-                        </span>
-                        <span class="w-5 h-5 rounded-full bg-cyan-500/90 text-slate-950 flex items-center justify-center">
-                            <i class="fa-solid fa-play text-[8px] ml-0.5"></i>
-                        </span>
-                    </div>
-                    <p class="text-[10px] font-bold text-white truncate">♪ ${m.songTitle}</p>
-                </div>
-            </div>`;
-        }).join('');
-    }
 
     /* ============================================================
-       ADMIN DASHBOARD (Users, Songs & Drive, Sync Studio, Moments)
+       10. ME TAB (PROFILE)
+    ============================================================ */
+    function renderProfile() {
+        if (!currentUser) return;
+        const myMoments = state.moments.filter(m => m.userId === currentUser.id);
+        document.getElementById('me-avatar').src = currentUser.avatar;
+        document.getElementById('me-displayname').textContent = currentUser.displayName;
+        document.getElementById('me-username').textContent = `@${currentUser.username}`;
+        document.getElementById('me-bio').textContent = currentUser.bio || '';
+        document.getElementById('me-stat-posts').textContent = myMoments.length;
+        document.getElementById('me-stat-followers').textContent = currentUser.followers.length;
+        document.getElementById('me-stat-following').textContent = currentUser.following.length;
+
+        const list = document.getElementById('me-moments-list');
+        list.innerHTML = myMoments.length ? myMoments.map(m => `
+            <div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700/70 flex items-center justify-between">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-white truncate">♪ ${m.songTitle} ${m.isDuet ? '<span class="text-amber-300">(Duet)</span>' : ''}</p>
+                    <p class="text-[10px] text-slate-400">${m.createdAt} • ${m.likes.length} likes</p>
+                </div>
+                <i class="fa-solid fa-music text-cyan-400 text-sm shrink-0"></i>
+            </div>
+        `).join('') : `<p class="text-xs text-slate-500 text-center py-6">No moments posted yet.</p>`;
+    }
+
+    document.getElementById('btn-edit-profile').addEventListener('click', () => {
+        document.getElementById('edit-me-name').value = currentUser.displayName;
+        document.getElementById('edit-me-bio').value = currentUser.bio || '';
+        document.getElementById('edit-profile-inline').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-profile').addEventListener('click', () => {
+        document.getElementById('edit-profile-inline').classList.add('hidden');
+    });
+
+    document.getElementById('btn-save-profile').addEventListener('click', () => {
+        currentUser.displayName = document.getElementById('edit-me-name').value.trim() || currentUser.displayName;
+        currentUser.bio = document.getElementById('edit-me-bio').value.trim();
+        saveState();
+        document.getElementById('edit-profile-inline').classList.add('hidden');
+        document.getElementById('header-user-badge').textContent = `${currentUser.displayName} (@${currentUser.username})`;
+        renderProfile();
+        showToast('Profile updated!', 'success');
+    });
+    /* ============================================================
+       11. ADMIN DASHBOARD MODAL (Users, Songs, Sync Studio, Moments)
     ============================================================ */
     document.getElementById('header-admin-btn').addEventListener('click', () => {
         if (!currentUser || currentUser.role !== 'admin') return;
         document.getElementById('admin-modal').classList.remove('hidden');
         setAdminTab('users');
     });
+
     document.getElementById('btn-close-admin').addEventListener('click', () => {
         document.getElementById('admin-modal').classList.add('hidden');
         const p = document.getElementById('sync-orig-player');
@@ -1415,70 +1742,108 @@ document.addEventListener('DOMContentLoaded', () => {
     function setAdminTab(tab) {
         currentAdminTab = tab;
         document.querySelectorAll('.adm-tab').forEach(btn => {
-            btn.className = `adm-tab flex-1 py-3 border-b-2 ${btn.dataset.admtab === tab ? 'border-cyan-400 text-cyan-400' : 'border-transparent text-slate-400'}`;
+            const active = btn.dataset.admtab === tab;
+            btn.className = `adm-tab flex-1 py-3 border-b-2 ${active ? 'border-cyan-400 text-cyan-400' : 'border-transparent text-slate-400'}`;
         });
         renderAdminBody();
     }
-    document.querySelectorAll('.adm-tab').forEach(btn => btn.addEventListener('click', () => setAdminTab(btn.dataset.admtab)));
+
+    document.querySelectorAll('.adm-tab').forEach(btn => {
+        btn.addEventListener('click', () => setAdminTab(btn.dataset.admtab));
+    });
 
     function renderAdminBody() {
         const body = document.getElementById('admin-modal-body');
 
         if (currentAdminTab === 'users') {
-            body.innerHTML = state.users.map(u => {
-                const isAdm = u.role === 'admin';
-                return `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex justify-between items-center gap-2">
-                    <div class="min-w-0">
-                        <p class="text-xs font-bold text-white truncate">@${u.username} <span class="${isAdm ? 'text-emerald-400' : 'text-slate-400'}">(${u.role})</span></p>
-                        <p class="text-[10px] text-slate-400 truncate">${u.displayName}</p>
+            body.innerHTML = state.users.map(u => `
+                <div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${u.avatar}" class="w-9 h-9 rounded-full object-cover">
+                        <div class="truncate">
+                            <p class="text-xs font-bold text-white truncate">${u.displayName} ${u.role === 'admin' ? '<span class="text-emerald-400">(Admin)</span>' : ''}</p>
+                            <p class="text-[10px] text-slate-400">@${u.username}</p>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" data-role-id="${u.id}" data-next-role="${isAdm ? 'user' : 'admin'}"
-                            class="adm-role-btn px-2 py-1 rounded-lg text-[10px] font-bold border ${isAdm ? 'bg-slate-800 border-slate-600 text-slate-300' : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'}">
-                            ${isAdm ? 'Make User' : 'Make Admin'}
-                        </button>
-                        <button type="button" data-del="USERS" data-id="${u.id}" class="adm-del px-2 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold">Delete</button>
-                    </div>
-                </div>`;
-            }).join('');
-            body.querySelectorAll('.adm-role-btn').forEach(btn => btn.addEventListener('click', async () => {
-                setLoading(true, 'User role update ho raha hai...');
-                await postToSheet('updateUserRole', { id: btn.dataset.roleId, role: btn.dataset.nextRole });
-                setTimeout(() => syncAll(true).then(renderAdminBody), 1200);
-            }));
+                    ${u.role !== 'admin' ? `<button type="button" data-deluser="${u.id}" class="adm-del-user px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold">Delete</button>` : ''}
+                </div>
+            `).join('');
+
+            body.querySelectorAll('.adm-del-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.users = state.users.filter(u => u.id !== btn.dataset.deluser);
+                    saveState();
+                    renderAdminBody();
+                    showToast('User account deleted', 'info');
+                });
+            });
 
         } else if (currentAdminTab === 'songs') {
             body.innerHTML = `
-                <form id="adm-drive-form" class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 space-y-2 mb-3">
+                <form id="adm-add-song-form" class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 space-y-2 mb-3">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs font-bold text-cyan-400">+ Add Song (GitHub / Dropbox MP3)</p>
+                        <p class="text-xs font-bold text-cyan-400">+ Add Karaoke Song</p>
                         <label class="text-[10px] font-semibold text-emerald-400 bg-[#0f172a] border border-emerald-500/40 px-2 py-1 rounded-lg cursor-pointer">
                             <i class="fa-solid fa-file-import mr-1"></i> Import .lrc/.txt
                             <input id="adm-lrc-import" type="file" accept=".lrc,.txt" class="hidden">
                         </label>
                     </div>
                     <input id="adm-s-title" required placeholder="Song Title" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
-                    <input id="adm-s-artist" required placeholder="Artist" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
-                    <input id="adm-s-audio" placeholder="Direct MP3 URL / Dropbox / Drive ID" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
-                    <input id="adm-s-lrcid" placeholder="Optional: Drive .lrc/.txt File ID" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
-                    <textarea id="adm-s-lrc" rows="3" placeholder="[00:00] [Both] ♪ Intro ♪" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white font-mono"></textarea>
-                    <button type="submit" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold text-xs">Save to Google Sheet</button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="adm-s-artist" required placeholder="Artist / Style" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                        <input id="adm-s-dur" type="number" value="30" min="10" max="600" placeholder="Sec" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                    </div>
+                    <input id="adm-s-url" placeholder="Audio URL (GitHub / Dropbox MP3)" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
+                    <textarea id="adm-s-lrc" rows="4" placeholder="[00:00] [Both] ♪ Intro ♪&#10;[00:05] [A] Line 1...&#10;[00:10] [B] Line 2..." class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white font-mono"></textarea>
+                    <button type="submit" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold text-xs">Save Song</button>
                 </form>
-                <div class="space-y-2">${state.songs.map(s => `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex justify-between items-center"><span class="text-xs font-bold text-white truncate">${s.title}</span><button type="button" data-del="SONGS" data-id="${s.id}" class="adm-del px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold">Delete</button></div>`).join('')}</div>`;
+                <div class="space-y-2">
+                    ${state.songs.map(s => `
+                        <div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-white truncate">${s.title}</p>
+                                <p class="text-[10px] text-slate-400">${s.artist} • ${s.duration || 30}s</p>
+                            </div>
+                            <button type="button" data-delsong="${s.id}" class="adm-del-song px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold shrink-0">Delete</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
             document.getElementById('adm-lrc-import').addEventListener('change', (e) => {
-                const file = e.target.files[0]; if (!file) return;
+                const file = e.target.files[0];
+                if (!file) return;
                 const reader = new FileReader();
-                reader.onload = ev => { document.getElementById('adm-s-lrc').value = ev.target.result || ''; showToast(`Imported ${file.name}`, 'success'); };
+                reader.onload = ev => {
+                    document.getElementById('adm-s-lrc').value = ev.target.result || '';
+                    showToast(`Imported lyrics from ${file.name}`, 'success');
+                };
                 reader.readAsText(file);
             });
-            document.getElementById('adm-drive-form').addEventListener('submit', async (e) => {
-                e.preventDefault(); setLoading(true, 'Song save ho raha hai...');
-                await postToSheet('importSongFromDrive', {
-                    id: 's_' + Date.now(), title: document.getElementById('adm-s-title').value.trim(),
-                    artist: document.getElementById('adm-s-artist').value.trim(), audioFileId: document.getElementById('adm-s-audio').value.trim(),
-                    lyricsFileId: document.getElementById('adm-s-lrcid').value.trim(), lrcLyrics: document.getElementById('adm-s-lrc').value.trim()
+
+            document.getElementById('adm-add-song-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('adm-s-title').value.trim();
+                const artist = document.getElementById('adm-s-artist').value.trim();
+                const duration = parseInt(document.getElementById('adm-s-dur').value, 10) || 30;
+                const audioUrl = document.getElementById('adm-s-url').value.trim();
+                const rawLrc = document.getElementById('adm-s-lrc').value.trim();
+                const lyrics = rawLrc ? rawLrc.split('\n').map(l => l.trim()).filter(Boolean) : ['[00:00] [Both] ♪ Music ♪', `[00:05] [A] ${title}`];
+                state.songs.push({ id: 's_' + Date.now(), title, artist, duration, audioUrl, lyrics });
+                saveState();
+                renderAdminBody();
+                populateSongs();
+                showToast('Song added!', 'success');
+            });
+
+            body.querySelectorAll('.adm-del-song').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.songs = state.songs.filter(s => s.id !== btn.dataset.delsong);
+                    saveState();
+                    renderAdminBody();
+                    populateSongs();
+                    showToast('Song deleted', 'info');
                 });
-                setTimeout(() => syncAll(true).then(renderAdminBody), 1200);
             });
 
         } else if (currentAdminTab === 'sync') {
@@ -1489,11 +1854,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         <input id="sync-title" placeholder="Song Title (e.g., Dil Ibadat)" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                         <input id="sync-artist" placeholder="Artist Name (e.g., KK)" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                         <div>
-                            <label class="text-[10px] text-emerald-400 font-semibold block mb-1">Karaoke Track URL (GitHub/Dropbox MP3 - Library mein save hoga)</label>
+                            <label class="text-[10px] text-emerald-400 font-semibold block mb-1">Karaoke Track URL (GitHub/Dropbox MP3)</label>
                             <input id="sync-karaoke-url" placeholder="https://.../karaoke.mp3" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                         </div>
                         <div>
-                            <label class="text-[10px] text-cyan-300 font-semibold block mb-1">Original Track (Timing Sync ke liye - File ya URL)</label>
+                            <label class="text-[10px] text-cyan-300 font-semibold block mb-1">Original Track (Timing Sync ke liye - File upload ya URL)</label>
                             <input id="sync-orig-file" type="file" accept="audio/*" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500/20 file:text-cyan-300 file:font-bold">
                             <input id="sync-orig-url" placeholder="Ya Original MP3 URL paste karein" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-white">
                         </div>
@@ -1517,7 +1882,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class="fa-solid fa-hand-pointer mr-1"></i> STAMP LINE (ya SPACEBAR dabayein)
                         </button>
                         <div class="grid grid-cols-2 gap-2">
-                            <button type="button" id="btn-sync-reset" class="py-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-xs font-bold">Reset Timing</button>
+                            <button type="button" id="btn-sync-reset" class="py-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-xs font-bold">Reset</button>
                             <button type="button" id="btn-sync-save" class="py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Save to Library</button>
                         </div>
                     </div>
@@ -1559,10 +1924,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!file && !url) return showToast('Original Track file ya URL dalein.', 'error');
                 syncLines = raw.split('\n').map(l => l.trim()).filter(Boolean);
                 syncIdx = 0; stampedLrc = [];
-                origPlayer.src = file ? URL.createObjectURL(file) : toPlayableAudioUrl(url);
+                origPlayer.src = file ? URL.createObjectURL(file) : url;
                 document.getElementById('sync-step-2').classList.remove('hidden');
                 drawSyncWindow();
-                showToast('Original Track play karein aur Spacebar dabate jayein!', 'success');
             });
 
             document.getElementById('btn-sync-tap').addEventListener('click', stampCurrentLine);
@@ -1582,31 +1946,44 @@ document.addEventListener('DOMContentLoaded', () => {
                 syncIdx = 0; stampedLrc = []; origPlayer.currentTime = 0; drawSyncWindow();
             });
 
-            document.getElementById('btn-sync-save').addEventListener('click', async () => {
+            document.getElementById('btn-sync-save').addEventListener('click', () => {
                 const title = document.getElementById('sync-title').value.trim();
                 const artist = document.getElementById('sync-artist').value.trim() || 'Unknown';
-                const karaokeUrl = document.getElementById('sync-karaoke-url').value.trim();
-                if (!title || !karaokeUrl) return showToast('Song Title aur Karaoke Track URL zaroori hai.', 'error');
-                const finalLrc = stampedLrc.filter(Boolean).map(it => `[${it.ts}] [Both] ${it.text}`).join('\n');
-                if (!finalLrc) return showToast('Kam se kam 1 line stamp karein.', 'error');
+                const audioUrl = document.getElementById('sync-karaoke-url').value.trim();
+                if (!title || !audioUrl) return showToast('Song Title aur Karaoke Track URL zaroori hai.', 'error');
+                const lyrics = stampedLrc.filter(Boolean).map(it => `[${it.ts}] [Both] ${it.text}`);
+                if (!lyrics.length) return showToast('Kam se kam 1 line stamp karein.', 'error');
+                const duration = Math.max(30, Math.round(origPlayer.duration || 180));
 
-                setLoading(true, 'Karaoke + Synced Lyrics Library mein save ho raha hai...');
-                await postToSheet('importSongFromDrive', {
-                    id: 's_' + Date.now(), title, artist, audioFileId: karaokeUrl, lyricsFileId: '', lrcLyrics: finalLrc
-                });
+                state.songs.push({ id: 's_' + Date.now(), title, artist, duration, audioUrl, lyrics });
                 origPlayer.pause();
-                setTimeout(() => { syncAll(true); setAdminTab('songs'); }, 1300);
+                saveState();
+                populateSongs();
+                setAdminTab('songs');
+                showToast('Karaoke + Synced Lyrics saved to Library!', 'success');
             });
 
         } else {
-            body.innerHTML = state.moments.map(m => `<div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex justify-between items-center"><span class="text-xs font-bold text-white truncate">${m.songTitle} (@${m.username})</span><button type="button" data-del="MOMENTS" data-id="${m.id}" class="adm-del px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold">Delete</button></div>`).join('');
-        }
+            body.innerHTML = state.moments.length ? state.moments.map(m => `
+                <div class="p-3 rounded-2xl bg-[#1e293b] border border-slate-700 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-white truncate">♪ ${m.songTitle}</p>
+                        <p class="text-[10px] text-slate-400 truncate">${m.caption}</p>
+                    </div>
+                    <button type="button" data-delmom="${m.id}" class="adm-del-mom px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[10px] font-bold shrink-0">Delete</button>
+                </div>
+            `).join('') : `<p class="text-xs text-slate-500 text-center py-6">No moments posted.</p>`;
 
-        body.querySelectorAll('.adm-del').forEach(btn => btn.addEventListener('click', async () => {
-            setLoading(true, 'Delete ho raha hai...');
-            await postToSheet('deleteById', { sheet: btn.dataset.del, id: btn.dataset.id });
-            setTimeout(() => syncAll(true).then(renderAdminBody), 1200);
-        }));
+            body.querySelectorAll('.adm-del-mom').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.moments = state.moments.filter(m => m.id !== btn.dataset.delmom);
+                    saveState();
+                    renderAdminBody();
+                    renderMoments();
+                    showToast('Moment deleted', 'info');
+                });
+            });
+        }
     }
 });
 </script>

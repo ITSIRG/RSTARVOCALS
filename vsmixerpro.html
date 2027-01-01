@@ -483,7 +483,13 @@
                 </div>
                 <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;">
                     <div id="inputGainKnobContainer"></div>
-                    <canvas id="vocalMeterCanvas"></canvas>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted);">
+                            <span>Input Waveform & dB</span>
+                            <span id="dbReadout" class="font-hud" style="color:var(--cyan);font-weight:700;">-∞ dB</span>
+                        </div>
+                        <canvas id="vocalMeterCanvas"></canvas>
+                    </div>
                 </div>
                 <div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
